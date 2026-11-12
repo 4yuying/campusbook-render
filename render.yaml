@@ -1,9 +1,9 @@
-# One instance only: SQLite uses a persistent disk. Creating this incurs Render charges.
+# Free web service; all shared records live in external PostgreSQL.
 services:
   - type: web
-    name: campusbook
+    name: campusbook-render
     runtime: node
-    plan: starter
+    plan: free
     region: singapore
     buildCommand: npm ci && npm run build
     startCommand: npm start
@@ -14,9 +14,5 @@ services:
         value: 24.18.0
       - key: NODE_ENV
         value: production
-      - key: CAMPUSBOOK_DATA_DIR
-        value: /var/data
-    disk:
-      name: campusbook-data
-      mountPath: /var/data
-      sizeGB: 1
+      - key: DATABASE_URL
+        sync: false

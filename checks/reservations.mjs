@@ -4,14 +4,19 @@ import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {randomUUID} from 'node:crypto';
 import {openStore} from '../server/store.mjs';
+import {openPostgresStore} from '../server/store-postgres.mjs';
 import {createApp} from '../server/app.mjs';
 const rooms=JSON.parse(await readFile(new URL('../src/rooms.json',import.meta.url)));
 const dir=await mkdtemp(join(tmpdir(),'campusbook-tests-')),path=join(dir,'shared.sqlite');
-let store=openStore(path,rooms),server,url;
+const cloud=process.env.CAMPUSBOOK_TEST_POSTGRES==='1';
+const databaseUrl=cloud?await readFile(new URL('../.local/render-database-url.txt',import.meta.url),'utf8'):null;
+const makeStore=()=>cloud?openPostgresStore(databaseUrl,rooms):openStore(path,rooms);
+let store=await makeStore(),server,url;
 const users={a:{username:'student-a',password:'SyntheticTestPass-A1!'},b:{username:'student-b',password:'SyntheticTestPass-B2!'},reviewer:{username:'test-reviewer',password:'SyntheticTestPass-R3!'}};
-store.createUser(users.reviewer.username,users.reviewer.password,'reviewer');
+if(cloud)for(const u of Object.values(users))u.username+='-'+randomUUID().slice(0,8);
+await store.createUser(users.reviewer.username,users.reviewer.password,'reviewer');
 async function start(){server=createApp(store,{dist:new URL('../dist/',import.meta.url).pathname,origin:()=>url});await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));url=`http://127.0.0.1:${server.address().port}`}
-async function stop(){await new Promise(resolve=>server.close(resolve));store.close()}
+async function stop(){await new Promise(resolve=>server.close(resolve));await store.close()}
 const jars={};async function call(who,path,method='GET',body,key,extra={}){
  const response=await fetch(url+'/api/'+path,{method,headers:{Origin:url,'Content-Type':'application/json','X-CampusBook-Request':'1',...(jars[who]?{Cookie:jars[who]}:{}),...(key?{'Idempotency-Key':key}:{}),...extra},...(body?{body:JSON.stringify(body)}:{})});
  if(response.headers.get('set-cookie'))jars[who]=response.headers.get('set-cookie').split(';')[0];return {status:response.status,data:await response.json(),headers:response.headers};
@@ -50,7 +55,7 @@ try{
  const expected=(await call('reviewer','requests')).data.requests;
  assert.ok(expected.find(r=>r.id===later.id).reason);assert.equal(expected.filter(r=>r.status==='approved').length,1);
  const privateResponse=await call('a','requests');assert.equal(privateResponse.headers.get('cache-control'),'no-store');assert.ok(privateResponse.data.requests.every(r=>!('user_id' in r)&&!('retry_key' in r)));
- await stop();store=openStore(path,rooms);await start();
+ await stop();store=await makeStore();await start();
  assert.equal((await call('reviewer','requests')).data.requests.length,expected.length,'Records and roles survive process restart');
  assert.equal((await call('a','requests','POST',payload,key)).data.request.id,a.id,'Retry returns original durable record');
  await call('a','logout','POST',{});assert.equal((await call('a','requests')).status,401);

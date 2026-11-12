@@ -12,6 +12,7 @@
   },
   "dependencies": {
     "astro": "7.4.8",
+    "pg": "8.23.1",
     "three": "^0.186.1"
   },
   "engines": {

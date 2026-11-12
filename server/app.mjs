@@ -12,14 +12,14 @@ export function createApp(store,{dist,origin:configuredOrigin}){
   res.setHeader('Content-Security-Policy',"default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; worker-src 'self'; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'");
   try{
    const origin=typeof configuredOrigin==='function'?configuredOrigin():configuredOrigin;
-   if(req.url==='/healthz'&&req.method==='GET'){store.db.prepare('SELECT 1').get();return json(res,200,{ok:true})}
+   if(req.url==='/healthz'&&req.method==='GET'){await (store.health?.()??store.db.prepare('SELECT 1').get());return json(res,200,{ok:true})}
    if(origin.startsWith('https:'))res.setHeader('Strict-Transport-Security','max-age=31536000');
    if(req.headers.host!==new URL(origin).host)throw new AppError(403,'Unexpected host.');
    const url=new URL(req.url,origin);
    if(url.pathname.startsWith('/api/')){
     if(req.method!=='GET'&&(req.headers.origin!==origin||req.headers['x-campusbook-request']!=='1'||!req.headers['content-type']?.startsWith('application/json')))throw new AppError(403,'This request must come from CampusBook.');
     const token=(req.headers.cookie??'').split(';').map(x=>x.trim()).find(x=>x.startsWith('campusbook_session='))?.slice(19);
-    const user=store.me(token);
+    const user=await store.me(token);
     const cookie=value=>res.setHeader('Set-Cookie',`campusbook_session=${value}; HttpOnly; SameSite=Strict; Path=/; Max-Age=${value?28800:0}${origin.startsWith('https:')?'; Secure':''}`);
     if(req.method==='GET'&&url.pathname==='/api/me')return json(res,200,{user,mode:origin.startsWith('https:')?'hosted-prototype':'local-prototype'});
     if(req.method==='POST'&&['/api/login','/api/register'].includes(url.pathname)){
@@ -28,14 +28,14 @@ export function createApp(store,{dist,origin:configuredOrigin}){
      if(attempts.size>1000)attempts.delete(attempts.keys().next().value);
      const input=await body(req),key=`${req.socket.remoteAddress}:${String(input.username).toLowerCase()}`;
      const recent=(attempts.get(key)??[]).filter(t=>Date.now()-t<15*60e3);attempts.set(key,[...recent,Date.now()]);if(recent.length>=15)throw new AppError(429,'Too many sign-in attempts. Try again in 15 minutes.');
-     const account=url.pathname==='/api/register'?store.createUser(input.username,input.password,'student'):store.login(input.username,input.password);
-     if(token)store.logout(token);cookie(store.session(account));return json(res,200,{user:account});
+     const account=url.pathname==='/api/register'?await store.createUser(input.username,input.password,'student'):await store.login(input.username,input.password);
+     if(token)await store.logout(token);cookie(await store.session(account));return json(res,200,{user:account});
     }
-    if(req.method==='POST'&&url.pathname==='/api/logout'){if(token)store.logout(token);cookie('');return json(res,200,{ok:true})}
-    if(req.method==='GET'&&url.pathname==='/api/requests')return json(res,200,{user,requests:store.list(user),checkedAt:new Date().toISOString()});
-    if(req.method==='POST'&&url.pathname==='/api/requests')return json(res,201,store.submit(user,await body(req),req.headers['idempotency-key']));
+    if(req.method==='POST'&&url.pathname==='/api/logout'){if(token)await store.logout(token);cookie('');return json(res,200,{ok:true})}
+    if(req.method==='GET'&&url.pathname==='/api/requests')return json(res,200,{user,requests:await store.list(user),checkedAt:new Date().toISOString()});
+    if(req.method==='POST'&&url.pathname==='/api/requests')return json(res,201,await store.submit(user,await body(req),req.headers['idempotency-key']));
     const match=url.pathname.match(/^\/api\/requests\/([a-zA-Z0-9-]+)$/);
-    if(req.method==='PATCH'&&match)return json(res,200,{request:store.change(user,match[1],await body(req))});
+    if(req.method==='PATCH'&&match)return json(res,200,{request:await store.change(user,match[1],await body(req))});
     throw new AppError(404,'Not found.');
    }
    if(req.method!=='GET'&&req.method!=='HEAD')throw new AppError(405,'Method not allowed.');

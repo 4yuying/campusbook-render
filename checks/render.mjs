@@ -6,6 +6,7 @@ const root=new URL('../',import.meta.url).pathname;
 const local=runtimeConfig(root,{});assert.equal(local.host,'127.0.0.1');assert.equal(local.port,4183);
 assert.throws(()=>runtimeConfig(root,{NODE_ENV:'production'}),/HTTPS/);
 assert.throws(()=>runtimeConfig(root,{RENDER:'true',RENDER_EXTERNAL_URL:'https://example.onrender.com'}),/persistent disk/);
+const external=runtimeConfig(root,{RENDER:'true',RENDER_EXTERNAL_URL:'https://example.onrender.com',DATABASE_URL:'postgresql://private.example/postgres'});assert.equal(external.host,'0.0.0.0');assert.ok(external.databaseUrl);
 const config=runtimeConfig(root,{RENDER:'true',PORT:'10000',RENDER_EXTERNAL_URL:'https://example.onrender.com',CAMPUSBOOK_DATA_DIR:'/var/data'});
 assert.equal(config.host,'0.0.0.0');assert.equal(config.database,'/var/data/campusbook.sqlite');assert.equal(config.port,10000);
 assert.throws(()=>runtimeConfig(root,{APP_ORIGIN:'https://example.onrender.com/path'}),/without a path/);
