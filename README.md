@@ -1,13 +1,7 @@
-# CampusBook Render deployment
+# CampusBook
 
-Astro frontend and Node 24/SQLite request server. School-project prototype, not PAS SSO or official room authorization.
+An interactive Astro PWA with a Node 24 reservation API. The hosted version uses a private Supabase PostgreSQL database; local development can use SQLite. This is a school-project prototype, with PAS booking rules and official reviewer authorization still pending.
 
-Build: npm ci && npm run build
-Start: npm start
-Health: /healthz
-Persistent disk: /var/data
-Environment: NODE_ENV=production, CAMPUSBOOK_DATA_DIR=/var/data. Render supplies PORT and RENDER_EXTERNAL_URL.
+Build with `npm ci && npm run build`, then start with `npm start`. Render Free supplies the public HTTPS URL and port. Set DATABASE_URL privately in Render; do not attach a disk or choose paid compute. See [deployment and verification](DEPLOYMENT.md).
 
-One instance and a persistent disk are required. No local users, requests, credentials, research PDFs or unrelated projects are included. The first reviewer login is generated privately on the persistent disk outside the served frontend.
-
-Tests: npm run test:reservation
+The package excludes local users, credentials, research documents, and unrelated projects. Reviewer provisioning is a separate one-time local administrative step, never a public registration choice or startup password reset.
