@@ -24,11 +24,11 @@ import photos from '../room-photos.json';
     mountSceneGestures();
   </script>
 </head>
-<body>
+<body data-screen="landing">
   <a class="skip" href="#main">Skip to content</a>
   <header class="masthead">
     <div class="wrap top">
-      <a class="brand" href="#map"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 4v16M4 12h16"/></svg></span><span>CampusBook<small>Pacific American School</small></span></a>
+      <a class="brand" href="#home" aria-label="Home"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 4v16M4 12h16"/></svg></span><span>CampusBook<small>Pacific American School</small></span></a>
       <div class="header-actions">
         <button type="button" id="install" aria-label="Install CampusBook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M5 16v4h14v-4" /></svg></button>
         <a class="action" href="#requests" id="my-requests" aria-label="My requests"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4" width="12" height="17" rx="3"/><path d="M9 4V2h6v2M9 10h6M9 14h6"/></svg><span id="pending-count" class="nav-count" hidden></span></a>
@@ -37,7 +37,23 @@ import photos from '../room-photos.json';
   </header>
   <main id="main" class="wrap" tabindex="-1">
     <div id="connection" class="notice" role="status" hidden></div>
-    <section id="floor-home" aria-labelledby="home-title">
+    <section id="start-screen" aria-labelledby="start-title">
+      <div class="start-intro"><span class="school-name">Pacific American School</span><h1 id="start-title" tabindex="-1">Your campus.<br />Your space.</h1><p>Choose how you’d like to find a room.</p></div>
+      <nav class="start-choices" aria-label="Choose an experience">
+        <a href="#directory" class="experience experience-book"><span class="experience-art" aria-hidden="true"><svg viewBox="0 0 160 100" fill="none"><rect x="36" y="15" width="88" height="74" rx="13"/><path d="M36 36h88M58 8v17M102 8v17"/><rect class="calendar-day" x="55" y="49" width="18" height="18" rx="5"/><path d="m88 57 5 5 12-13"/></svg></span><span class="experience-copy"><strong>Book a classroom</strong><span>Find a room in the directory</span></span><svg class="experience-arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+        <a href="#map" class="experience experience-map"><span class="experience-art" aria-hidden="true"><svg viewBox="0 0 160 100" fill="none"><path d="m24 25 38-12 36 12 38-12v62L98 87 62 75 24 87Z"/><path d="M62 13v62M98 25v62"/><circle class="map-point" cx="81" cy="48" r="9"/><path d="m81 57 0 12"/></svg></span><span class="experience-copy"><strong>Explore campus</strong><span>Step inside the interactive map</span></span><svg class="experience-arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+      </nav>
+      <a class="start-requests" href="#requests">My requests <span aria-hidden="true">→</span></a>
+    </section>
+    <section id="directory-screen" hidden aria-labelledby="directory-title">
+      <div class="directory-intro"><h1 id="directory-title" tabindex="-1">Classroom booking</h1><p>Choose a room, then review its details and send a request.</p></div>
+      <div class="directory-controls"><label class="directory-search">Search rooms<input type="search" id="room-search" placeholder="Room number or room name" /></label><label>Floor<select id="directory-floor" aria-label="Floor"><option value="all">All floors</option><option value="1">First floor</option><option value="2">Second floor</option></select></label><label class="directory-check"><input type="checkbox" id="requestable-only" checked /> Prototype requestable only</label></div>
+      <p class="directory-note">School booking eligibility and capacity are still awaiting confirmation. Requests here are for the project prototype.</p>
+      <p id="directory-count" role="status" aria-live="polite"></p>
+      <div class="directory-list">{rooms.map(room => <a class="directory-room" href={`#book/${encodeURIComponent(room.id)}`} data-search={`${room.code ?? ''} ${room.name} ${room.type}`.toLowerCase()} data-floor={room.floor} data-requestable={String(room.requestable)}><span class="directory-code">{room.code ?? room.name}</span><span class="directory-room-name"><strong>{room.name}</strong><span>{room.floor}F · {room.type}</span></span><span class:list={['directory-status',{'can-request':room.requestable}]}>{room.requestable ? 'Request' : 'View details'}</span><span class="directory-arrow" aria-hidden="true">›</span></a>)}</div>
+      <div id="directory-empty" hidden><p>No rooms match your search.</p><button type="button" id="clear-room-filters">Show all rooms</button></div>
+    </section>
+    <section id="floor-home" hidden aria-labelledby="home-title">
       <h1 id="home-title" class="visually-hidden" tabindex="-1">Campus map</h1>
       <p id="floor-status" class="visually-hidden" role="status" aria-live="polite"></p>
       <button type="button" id="fit-campus" aria-label="Fit campus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4M8 12h8m-4-4v8"/></svg></button>
@@ -48,8 +64,8 @@ import photos from '../room-photos.json';
     </section>
     <section id="booking-screen" hidden aria-labelledby="booking-title">
       <div class="detail-heading">
-        <a id="booking-back" class="round-back" href="#map" aria-label="Back to floor maps">‹</a>
-        <div><p class="eyebrow" id="booking-floor"></p><h1 id="booking-title" tabindex="-1"></h1><p id="room-summary"></p></div>
+        <a id="booking-back" class="round-back" href="#home" aria-label="Home">‹</a>
+        <div><p class="eyebrow" id="booking-floor"></p><h1 id="booking-title" tabindex="-1"></h1><p id="room-summary"></p><a id="room-context-back" href="#directory">Back to classrooms</a></div>
       </div>
       <div class="booking-layout">
         <figure id="room-preview" class="room-preview">
@@ -85,7 +101,7 @@ import photos from '../room-photos.json';
       </div>
     </section>
     <section id="requests-screen" hidden aria-labelledby="requests-title">
-      <div class="detail-heading"><a class="round-back" href="#map" aria-label="Back to floor maps">‹</a><div><p class="eyebrow">SHARED PROJECT PROTOTYPE</p><h1 id="requests-title" tabindex="-1">My requests</h1><p>Pending is not permission to enter. Approved here means approved in this project prototype, not by PAS.</p></div></div>
+      <div class="detail-heading"><a class="round-back" href="#home" aria-label="Home">‹</a><div><p class="eyebrow">SHARED PROJECT PROTOTYPE</p><h1 id="requests-title" tabindex="-1">My requests</h1><p>Pending is not permission to enter. Approved here means approved in this project prototype, not by PAS.</p></div></div>
       <div id="account-panel"></div>
       <p><a href="./evidence.html" class="evidence-link">Project sources, scope &amp; verification</a></p>
       <div id="view"></div>

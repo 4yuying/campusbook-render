@@ -1,6 +1,9 @@
 const rooms = new Map(JSON.parse(document.querySelector('#room-data').textContent).map(room => [room.id, room]));
 const photos = JSON.parse(document.querySelector('#photo-data').textContent);
 const home = document.querySelector('#floor-home');
+const start = document.querySelector('#start-screen');
+const directory = document.querySelector('#directory-screen');
+let bookingOrigin = '#directory';
 const booking = document.querySelector('#booking-screen');
 const requests = document.querySelector('#requests-screen');
 const form = document.querySelector('#request-form');
@@ -20,7 +23,7 @@ const escapeHtml = value => String(value).replace(/[&<>"']/g, char => ({
   '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;',
 }[char]));
 const statuses = { pending: 'Pending', approved: 'Approved', declined: 'Declined', cancelled: 'Cancelled' };
-let current = 'home';
+let current = 'landing';
 let activeRoom;
 let lastRoom;
 let mapScroll = 0;
@@ -52,7 +55,7 @@ function renderRequests() {
  const cards=sharedRecords.map(r=>`<article class="request-row" data-record-id="${escapeHtml(r.id)}"><div><h3>${escapeHtml(rooms.get(r.room)?.name??'Room')} · ${escapeHtml(rooms.get(r.room)?.code??r.room)}</h3><p>${escapeHtml(r.date)} · ${escapeHtml(r.start)}–${escapeHtml(r.end)} · ${escapeHtml(r.size)} people</p>${account.role==='reviewer'?`<p>Requester: ${escapeHtml(r.requester??account.username)}</p>`:''}<p>${escapeHtml(r.purpose)}</p><p class="note">${r.status==='pending'?'Waiting for review. The room is not reserved.':r.status==='approved'?'Approved in this project prototype. Confirm school permission with a teacher before using the space.':r.status==='declined'?'Declined: '+escapeHtml(r.reason):'Cancelled. This request no longer reserves a prototype time.'}</p><p class="note">Request ${escapeHtml(r.id.slice(0,8))} · Updated ${escapeHtml(new Date(r.updated_at).toLocaleString())}</p>
  ${fresh&&navigator.onLine&&account.role==='reviewer'&&r.status==='pending'?`<div class="review-actions"><label>Reason if declining<textarea data-reason maxlength="300" rows="2"></textarea></label><button type="button" data-action="approve" data-id="${escapeHtml(r.id)}" data-version="${r.version}">Approve</button><button type="button" data-action="decline" data-id="${escapeHtml(r.id)}" data-version="${r.version}">Decline</button></div>`:''}
  ${fresh&&navigator.onLine&&r.canCancel?`<button type="button" data-action="cancel" data-id="${escapeHtml(r.id)}" data-version="${r.version}">Cancel my request</button>`:''}</div><span class="badge ${escapeHtml(r.status)}">${fresh?'':'Last known '}${statuses[r.status]??'Unknown'}</span></article>`).join('');
- view.innerHTML=`${receipt?`<p class="inline-message" role="status">${escapeHtml(receipt)}</p>`:''}<div class="request-tools"><p class="note">${fresh?'Checked against shared records at '+escapeHtml(new Date(checkedAt).toLocaleTimeString()):'Not freshly verified. Cached status is not a current confirmation.'}</p><button type="button" id="refresh-requests">Refresh status</button></div>${sharedError?`<p class="error" role="alert">${escapeHtml(sharedError)}</p>`:''}${cards?`<div class="request-list">${cards}</div>`:'<p>No shared requests yet. <a href="#map">Choose a room</a>.</p>'}`;
+ view.innerHTML=`${receipt?`<p class="inline-message" role="status">${escapeHtml(receipt)}</p>`:''}<div class="request-tools"><p class="note">${fresh?'Checked against shared records at '+escapeHtml(new Date(checkedAt).toLocaleTimeString()):'Not freshly verified. Cached status is not a current confirmation.'}</p><button type="button" id="refresh-requests">Refresh status</button></div>${sharedError?`<p class="error" role="alert">${escapeHtml(sharedError)}</p>`:''}${cards?`<div class="request-list">${cards}</div>`:'<p>No shared requests yet. <a href="#directory">Choose a room</a>.</p>'}`;
 }
 async function refreshRequests() {
  if(!account)return;const epoch=authEpoch;try {const data=await api('requests');if(epoch!==authEpoch)return;if(data.user&&data.user.id!==account?.id){account=data.user;renderAccount();if(activeRoom)updateBookingAccess()}sharedRecords=data.requests;checkedAt=data.checkedAt;fresh=true;sharedError=''}catch(e){if(epoch!==authEpoch)return;fresh=false;sharedError=e.message;if(e.status===401){account=null;sharedRecords=[];renderAccount()}}renderRequests();
@@ -71,6 +74,8 @@ function updateBookingAccess(){
 function getRoute() {
   const hash = location.hash;
   if (hash === '#requests') return { name: 'requests' };
+  if (hash === '#directory') return { name: 'directory' };
+  if (!hash || hash === '#home') return { name: 'landing' };
   if (hash.startsWith('#book/')) {
     try {
       const room = rooms.get(decodeURIComponent(hash.slice(6)));
@@ -147,13 +152,15 @@ function showBooking(room) {
   const anchor = roomElement(room.id);
   markRoom(anchor);
   document.querySelector('#booking-title').textContent = room.name;
+  const contextBack=document.querySelector('#room-context-back');
+  contextBack.href=bookingOrigin;contextBack.textContent=bookingOrigin==='#map'?'Back to campus map':'Back to classrooms';
   document.querySelector('#booking-floor').textContent = `FLOOR ${String(room.floor).padStart(2,'0')}`;
   document.querySelector('#room-summary').textContent = [room.code, `${room.floor}F`, room.type].filter(Boolean).join(' · ');
   document.querySelector('#booking-action-title').textContent = room.requestable ? 'Request this room' : 'Room information';
   document.querySelector('#room-unavailable').hidden = room.requestable;
   updateBookingAccess();
   document.querySelector('#room-facts').innerHTML = `<p><strong>${escapeHtml(room.code??room.name)} · Floor ${room.floor}</strong></p><p>Room use: ${escapeHtml(room.name)} — project-owner information.</p><p>Capacity: not confirmed. PAS booking eligibility: not confirmed.</p><p class="note">${room.requestable?'Enabled for project prototype requests only.':'Navigation only in this prototype.'} Furnishings are illustrative; ask a teacher about rules and suitability.</p>`;
-  document.querySelector('.booking-sheet').open = !room.requestable;
+  document.querySelector('.booking-sheet').open = !room.requestable || bookingOrigin === '#directory';
   document.querySelector('#booking-prompt').textContent = room.requestable ? 'Choose a date and time' : 'Ask a teacher about access';
   form.reset();
   form.elements.date.min = today();
@@ -177,14 +184,19 @@ function selectFloor(floor) {
 function updateScreen(route, focus) {
   const previous = current;
   if (previous === 'home' && route.name !== 'home') mapScroll = scrollY;
+  if(route.name==='booking' && previous!=='booking') bookingOrigin=history.state?.bookingOrigin??(previous==='home'?'#map':'#directory');
   current = route.name;
   document.body.dataset.screen = current;
   home.hidden = current !== 'home';
+  start.hidden = current !== 'landing';
+  directory.hidden = current !== 'directory';
+  document.querySelector('.brand').setAttribute('aria-label',current==='landing'?'CampusBook':'Home');
   booking.hidden = current !== 'booking';
   requests.hidden = current !== 'requests';
   if (current === 'booking') showBooking(route.room);
   if (current === 'home') selectFloor(route.stair ? route.floor : activeFloor);
   if (current === 'requests') { renderRequests();void refreshRequests(); }
+  if (current === 'directory') filterDirectory();
   updateConnection();
   if (current !== 'home') scrollTo(0, 0);
   else if (route.stair) {
@@ -201,6 +213,8 @@ function updateScreen(route, focus) {
   if (!focus) return;
   const target = current === 'booking' ? document.querySelector('#booking-title') :
     current === 'requests' ? document.querySelector('#requests-title') :
+    current === 'landing' ? document.querySelector('#start-title') :
+    current === 'directory' ? document.querySelector('#directory-title') :
     (previous === 'booking' && !lastRoom?.closest('.floor-plan')?.hidden ? lastRoom : document.querySelector('#home-title'));
   target?.focus({ preventScroll: true });
 }
@@ -210,7 +224,7 @@ async function routeTo(hash, { push = true, focus = true, stairLink = null } = {
 
   if (push && hash !== location.hash) {
     history.replaceState({ ...history.state, campusFloor: activeFloor }, '', location.href);
-    history.pushState({ campusFloor: activeFloor }, '', hash);
+    history.pushState({ campusFloor: activeFloor, ...(hash.startsWith('#book/')?{bookingOrigin:current==='home'?'#map':current==='directory'?'#directory':bookingOrigin}:{}) }, '', hash);
   }
   const route = authorized ? {name:'home',floor:Number(match[1]),stair:match[2]} : getRoute();
   const sameScreen = route.name === current && (current !== 'booking' || activeRoom?.id === route.room.id) && (current !== 'home' || !route.stair && route.floor === activeFloor);
@@ -223,12 +237,13 @@ async function routeTo(hash, { push = true, focus = true, stairLink = null } = {
   pendingHash = undefined;
   if (sameScreen) return;
   pendingHash = location.hash;
-  const entering = current === 'home' && route.name === 'booking';
+  const entering = (current === 'home' || current === 'directory') && route.name === 'booking';
   const leaving = current === 'booking' && route.name === 'home';
   if (entering) {
     const anchor = roomElement(route.room.id);
     markRoom(anchor);
-    const rect = anchor.querySelector('.room-tag').getBoundingClientRect();
+    const origin = current==='directory' ? [...directory.querySelectorAll('a')].find(a=>a.getAttribute('href')===hash) : anchor.querySelector('.room-tag');
+    const rect = (origin??anchor).getBoundingClientRect();
     document.documentElement.style.setProperty('--origin-x', `${rect.width ? rect.x + rect.width/2 : innerWidth/2}px`);
     document.documentElement.style.setProperty('--origin-y', `${rect.height ? rect.y + rect.height/2 : innerHeight/2}px`);
   }
@@ -324,6 +339,17 @@ installButton.addEventListener('click', async () => {
 });
 window.addEventListener('appinstalled', () => { installButton.hidden = true; install = undefined; });
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(console.error);
+function filterDirectory(){
+ const term=document.querySelector('#room-search').value.trim().toLowerCase();
+ const floor=document.querySelector('#directory-floor').value;
+ const only=document.querySelector('#requestable-only').checked;
+ let count=0;
+ directory.querySelectorAll('.directory-room').forEach(card=>{const visible=(!term||card.dataset.search.includes(term))&&(floor==='all'||card.dataset.floor===floor)&&(!only||card.dataset.requestable==='true');card.hidden=!visible;if(visible)count++});
+ document.querySelector('#directory-count').textContent=`${count} ${count===1?'room':'rooms'}`;
+ document.querySelector('#directory-empty').hidden=count!==0;
+}
+for(const id of ['room-search','directory-floor','requestable-only'])document.querySelector('#'+id).addEventListener('input',filterDirectory);
+document.querySelector('#clear-room-filters').addEventListener('click',()=>{document.querySelector('#room-search').value='';document.querySelector('#directory-floor').value='all';document.querySelector('#requestable-only').checked=false;filterDirectory();document.querySelector('#room-search').focus()});
 renderAccount();renderRequests();
 updateScreen(getRoute(), false);
 void restoreAccount();
