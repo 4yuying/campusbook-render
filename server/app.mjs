@@ -42,8 +42,13 @@ export function createApp(store,{dist,origin:configuredOrigin}){
    const path=resolve(dist,'.'+decodeURIComponent(url.pathname==='/'?'/index.html':url.pathname));
    if(!path.startsWith(resolve(dist)+sep))throw new AppError(404,'Not found.');
    let target;try{target=await realpath(path);if(!target.startsWith(resolve(dist)+sep)||!(await stat(target)).isFile())throw 0}catch{throw new AppError(404,'Not found.')}
-   res.writeHead(200,{'Content-Type':mime[extname(target)]??'application/octet-stream','Cache-Control':'no-cache'});
-   res.end(req.method==='HEAD'?undefined:await readFile(target));
+   const headers={'Content-Type':mime[extname(target)]??'application/octet-stream','Cache-Control':'no-cache','Vary':'Accept-Encoding'};
+   let payload=target;
+   if(extname(target)==='.glb'&&/(?:^|,)\s*br(?:\s*;q=(?!0(?:\.0*)?(?:,|$))[0-9.]+)?\s*(?:,|$)/.test(req.headers['accept-encoding']??'')){
+    try{if((await stat(target+'.br')).isFile()){payload=target+'.br';headers['Content-Encoding']='br'}}catch{}
+   }
+   res.writeHead(200,headers);
+   res.end(req.method==='HEAD'?undefined:await readFile(payload));
   }catch(error){json(res,error.status??500,{error:error.status?error.message:'The server could not verify the outcome. Refresh before retrying.'})}
  });
 }

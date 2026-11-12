@@ -2,12 +2,13 @@
 import { floorPlans, planViewBox } from '../floor-plans.js';
 import { floorStaircases } from '../staircases.js';
 import buildingLayout from '../building-layout.json';
+import blenderAssets from '../blender-assets.json';
 const { floor } = Astro.props;
 const plan = floorPlans[floor];
 const landings = floorStaircases(floor);
 const ordinal = floor === 1 ? 'First' : 'Second';
 ---
-<section class="floor-plan" id={`floor-${floor}`} aria-labelledby={`floor-title-${floor}`} hidden={floor !== 1} data-building-src={`./models/building-shell-${floor}.glb`}>
+<section class="floor-plan" id={`floor-${floor}`} aria-labelledby={`floor-title-${floor}`} hidden={floor !== 1} data-building-src={blenderAssets.floors[floor].file}>
   <div class="floor-heading">
     <div class="floor-number" aria-hidden="true">{String(floor).padStart(2, '0')}</div>
     <div><h2 id={`floor-title-${floor}`}>{ordinal} floor</h2><p>Tap a room · Use stairs to change floors</p></div>
@@ -66,5 +67,6 @@ const ordinal = floor === 1 ? 'First' : 'Second';
       </g>
     </svg>
   </div>
-  <p class="environment-note">Building details and furnishings are illustrative</p>
+  <div class="spatial-hint" aria-hidden="true"><span>Tap a room to step inside</span><small>Use the stairs to move between floors</small></div>
+  <p class="environment-note">Illustrative school environment</p>
 </section>

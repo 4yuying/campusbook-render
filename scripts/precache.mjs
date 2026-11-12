@@ -9,14 +9,14 @@ const worker = new URL('sw.js', root);
 const paths = (await readdir(root, { recursive: true, withFileTypes: true }))
   .filter(entry => entry.isFile() && entry.name !== 'sw.js')
   .map(entry => relative(fileURLToPath(root), join(entry.parentPath, entry.name)))
-  .filter(path => !path.startsWith('models/') || /^models\/building-shell-[12]\.glb$/.test(path))
+  .filter(path => !path.startsWith('models/') || /^models\/spatial\/campus-floor-[12]-[a-f0-9]+\.glb$/.test(path))
   .sort();
 const hash = createHash('sha256');
 for (const path of paths) hash.update(path).update(await readFile(new URL(path, root)));
 const version = hash.digest('hex').slice(0, 12);
 const cache = `campusbook-shell-${version}`;
 const page = new URL('index.html', root);
-const assets = new Set(['campus.css', 'campus.js', 'models/building-shell-1.glb', 'models/building-shell-2.glb']);
+const assets = new Set(['campus.css', 'spatial.css', 'campus.js']);
 const assetUrl = path => `./${path}?v=${version}`;
 // An older worker may still control an open PWA window during an update.
 // Use new URLs so the new page cannot receive its old styles or scripts.

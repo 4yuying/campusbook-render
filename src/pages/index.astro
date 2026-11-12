@@ -8,17 +8,20 @@ import photos from '../room-photos.json';
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
-  <meta name="theme-color" content="#d4d8ce" />
+  <meta name="theme-color" content="#a3b5c4" />
   <meta name="description" content="Find rooms on the PAS floor plans and send a prototype request for review." />
   <title>CampusBook | PAS spaces & requests</title>
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="icon" href="./icon.svg" />
   <link rel="apple-touch-icon" href="./icon-192.png" />
   <link rel="stylesheet" href="./campus.css" />
+  <link rel="stylesheet" href="./spatial.css" />
   <script is:inline type="module" src="./campus.js"></script>
   <script>
     import { mountEnvironment } from '../environment.js';
     mountEnvironment();
+    import {mountSceneGestures} from '../scene-gestures.js';
+    mountSceneGestures();
   </script>
 </head>
 <body>
@@ -37,6 +40,7 @@ import photos from '../room-photos.json';
     <section id="floor-home" aria-labelledby="home-title">
       <h1 id="home-title" class="visually-hidden" tabindex="-1">Campus map</h1>
       <p id="floor-status" class="visually-hidden" role="status" aria-live="polite"></p>
+      <button type="button" id="fit-campus" aria-label="Fit campus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4M8 12h8m-4-4v8"/></svg></button>
       <div class="floor-grid">
         <FloorPlan floor={1} />
         <FloorPlan floor={2} />

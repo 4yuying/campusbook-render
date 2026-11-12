@@ -148,7 +148,7 @@ function showBooking(room) {
   markRoom(anchor);
   document.querySelector('#booking-title').textContent = room.name;
   document.querySelector('#booking-floor').textContent = `FLOOR ${String(room.floor).padStart(2,'0')}`;
-  document.querySelector('#room-summary').textContent = [room.code, room.type].filter(Boolean).join(' · ');
+  document.querySelector('#room-summary').textContent = [room.code, `${room.floor}F`, room.type].filter(Boolean).join(' · ');
   document.querySelector('#booking-action-title').textContent = room.requestable ? 'Request this room' : 'Room information';
   document.querySelector('#room-unavailable').hidden = room.requestable;
   updateBookingAccess();
@@ -204,7 +204,7 @@ function updateScreen(route, focus) {
     (previous === 'booking' && !lastRoom?.closest('.floor-plan')?.hidden ? lastRoom : document.querySelector('#home-title'));
   target?.focus({ preventScroll: true });
 }
-function routeTo(hash, { push = true, focus = true, stairLink = null } = {}) {
+async function routeTo(hash, { push = true, focus = true, stairLink = null } = {}) {
   const match = stairLink?.getAttribute('href')?.match(/^#floor\/([12])\/([a-z-]+)$/);
   const authorized = current === 'home' && stairLink?.matches('.plan-stair') && stairLink.closest('.floor-plan')?.id === `floor-${activeFloor}` && match && Number(match[1]) === 3-activeFloor;
 
@@ -215,6 +215,8 @@ function routeTo(hash, { push = true, focus = true, stairLink = null } = {}) {
   const route = authorized ? {name:'home',floor:Number(match[1]),stair:match[2]} : getRoute();
   const sameScreen = route.name === current && (current !== 'booking' || activeRoom?.id === route.room.id) && (current !== 'home' || !route.stair && route.floor === activeFloor);
   if (pendingHash === location.hash || (pendingHash === undefined && sameScreen)) return;
+  document.body.classList.remove('approaching-room');
+  document.dispatchEvent(new Event('campusbook:cancel-prepare'));
   const turn = ++navigation;
   transition?.skipTransition();
   transition = undefined;
@@ -229,6 +231,14 @@ function routeTo(hash, { push = true, focus = true, stairLink = null } = {}) {
     const rect = anchor.querySelector('.room-tag').getBoundingClientRect();
     document.documentElement.style.setProperty('--origin-x', `${rect.width ? rect.x + rect.width/2 : innerWidth/2}px`);
     document.documentElement.style.setProperty('--origin-y', `${rect.height ? rect.y + rect.height/2 : innerHeight/2}px`);
+  }
+  if (entering && !reducedMotion.matches) {
+    const preparation={room:route.room,ready:Promise.resolve()};
+    document.dispatchEvent(new CustomEvent('campusbook:prepare-room',{detail:preparation}));
+    document.body.classList.add('approaching-room');
+    await Promise.race([preparation.ready.catch(()=>{}),new Promise(resolve=>setTimeout(resolve,1600))]);
+    if(turn!==navigation)return;
+    document.body.classList.remove('approaching-room');
   }
   if (authorized) {
     const rect=stairLink.getBoundingClientRect();
