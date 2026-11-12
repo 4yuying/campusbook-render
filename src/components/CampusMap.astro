@@ -1,0 +1,42 @@
+---
+import rooms from '../rooms.json';
+---
+<section id="map" class="page-section" aria-labelledby="map-heading">
+  <div class="section map-heading"><div><span class="eyebrow">EXPLORE THE BUILDING</span><h2 id="map-heading" tabindex="-1">Campus map</h2></div><span class="map-label">3D cutaway</span></div>
+  <div class="map-toolbar">
+    <div class="map-floors segmented" role="group" aria-label="Campus map floor" style="--segments:2;--active-index:0">
+      <button type="button" data-map-floor="1" aria-pressed="true">1st floor</button>
+      <button type="button" data-map-floor="2" aria-pressed="false">2nd floor</button>
+    </div>
+    <div class="camera-controls" role="group" aria-label="Map camera">
+      <button id="map-rotate-left" type="button" aria-label="Rotate map left" title="Rotate left" disabled>↶</button>
+      <button id="map-rotate-right" type="button" aria-label="Rotate map right" title="Rotate right" disabled>↷</button>
+      <button id="map-zoom-out" type="button" aria-label="Zoom out" title="Zoom out" disabled>−</button>
+      <button id="map-zoom-in" type="button" aria-label="Zoom in" title="Zoom in" disabled>+</button>
+      <button id="map-reset" type="button" disabled>Overview</button>
+    </div>
+  </div>
+  <div class="map-layout">
+    <div class="map-viewport" id="map-viewport">
+      <div id="map-canvas" aria-hidden="true"></div>
+      <div id="map-pins" aria-label="Rooms on the map"></div>
+      <p id="map-status" role="status">Loading campus model…</p>
+      <p id="map-guide" hidden>Drag to rotate · Pinch to zoom</p>
+    </div>
+    <div class="card map-details">
+      <span class="eyebrow">ROOM SELECTION</span>
+      <div id="map-room-details" aria-live="polite"><h2>Select a room</h2><p class="muted">Select a map marker or a room below to focus the map.</p></div>
+      <button type="button" id="map-request" class="primary" hidden>Request room <span aria-hidden="true">↗</span></button>
+      <label class="map-search">Find on this floor<input id="map-room-search" type="search" placeholder="Room name or code"></label>
+      <div id="map-room-list" aria-label="Choose a room">
+        {rooms.map(room => <button type="button" class="map-list-button" data-map-room={room.id} data-map-room-floor={room.floor} data-map-search={`${room.name} ${room.code ?? ""}`.toLowerCase()} aria-pressed="false" hidden={room.floor !== 1}>{room.code && <strong>{room.code}</strong>}<span>{room.name}</span></button>)}
+      </div>
+      <div id="map-empty" hidden><p class="muted">No matching rooms on this floor.</p><button id="clear-map-search" type="button">Clear search</button></div>
+    </div>
+  </div>
+  <p class="note">Schematic cutaway from the PAS floor drawings. Heights are illustrative. Ask a teacher to confirm room access.</p>
+</section>
+<script>
+  import { mountMap } from '../map-panel.js';
+  mountMap();
+</script>

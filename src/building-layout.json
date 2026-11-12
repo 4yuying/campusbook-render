@@ -1,0 +1,117 @@
+{
+  "1": {
+    "plazas": [
+      {
+        "name": "Plaza A",
+        "x": 396.0,
+        "y": 452.5
+      },
+      {
+        "name": "Plaza B",
+        "x": 396.0,
+        "y": 1050.0
+      }
+    ],
+    "walls": [
+      {
+        "x": 273,
+        "y": 168,
+        "width": 36,
+        "height": 12
+      },
+      {
+        "x": 273,
+        "y": 180,
+        "width": 36,
+        "height": 12
+      }
+    ],
+    "bridges": [],
+    "voids": [],
+    "stairHoles": [],
+    "source": "L10/L20 trace; plaza uses confirmed by user; finishes illustrative"
+  },
+  "2": {
+    "plazas": [
+      {
+        "name": "Plaza A",
+        "x": 396.0,
+        "y": 452.5
+      },
+      {
+        "name": "Plaza B",
+        "x": 396.0,
+        "y": 1050.0
+      }
+    ],
+    "walls": [
+      {
+        "x": 457,
+        "y": 1272,
+        "width": 24,
+        "height": 12
+      }
+    ],
+    "bridges": [
+      {
+        "x": 286,
+        "y": 590,
+        "width": 174,
+        "height": 44
+      },
+      {
+        "x": 286,
+        "y": 891,
+        "width": 174,
+        "height": 44
+      },
+      {
+        "x": 286,
+        "y": 1088,
+        "width": 174,
+        "height": 44
+      }
+    ],
+    "voids": [
+      {
+        "x": 291,
+        "y": 260,
+        "width": 160,
+        "height": 1000
+      }
+    ],
+    "stairHoles": [
+      {
+        "x": 375.0,
+        "y": 171.0,
+        "width": 70.0,
+        "height": 66.0
+      },
+      {
+        "x": 208.0,
+        "y": 577.0,
+        "width": 66.0,
+        "height": 70.0
+      },
+      {
+        "x": 208.0,
+        "y": 878.0,
+        "width": 66.0,
+        "height": 70.0
+      },
+      {
+        "x": 355.0,
+        "y": 1077.0,
+        "width": 70.0,
+        "height": 66.0
+      },
+      {
+        "x": 547.0,
+        "y": 577.0,
+        "width": 66.0,
+        "height": 70.0
+      }
+    ],
+    "source": "L10/L20 trace; plaza uses confirmed by user; finishes illustrative"
+  }
+}

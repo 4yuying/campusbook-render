@@ -1,0 +1,70 @@
+---
+import { floorPlans, planViewBox } from '../floor-plans.js';
+import { floorStaircases } from '../staircases.js';
+import buildingLayout from '../building-layout.json';
+const { floor } = Astro.props;
+const plan = floorPlans[floor];
+const landings = floorStaircases(floor);
+const ordinal = floor === 1 ? 'First' : 'Second';
+---
+<section class="floor-plan" id={`floor-${floor}`} aria-labelledby={`floor-title-${floor}`} hidden={floor !== 1} data-building-src={`./models/building-shell-${floor}.glb`}>
+  <div class="floor-heading">
+    <div class="floor-number" aria-hidden="true">{String(floor).padStart(2, '0')}</div>
+    <div><h2 id={`floor-title-${floor}`}>{ordinal} floor</h2><p>Tap a room · Use stairs to change floors</p></div>
+  </div>
+  <div class="plan-scroll">
+    <svg class="plan-drawing" viewBox={planViewBox} aria-label={`${ordinal} floor plan, ${plan.rooms.length} selectable spaces`}>
+      <defs><mask id={`stair-cut-${floor}`} maskUnits="userSpaceOnUse" x="0" y="0" width="860" height="1330"><rect width="860" height="1330" fill="white"/>{(buildingLayout[floor].stairHoles ?? []).map(hole=><rect x={hole.x} y={hole.y} width={hole.width} height={hole.height} fill="black"/>)}</mask></defs>
+      <g class="plan-slabs" aria-hidden="true">
+        {plan.slabs.map(s => <rect x={s.x} y={s.y} width={s.width} height={s.height} />)}
+      </g>
+      <g class="structural-fallback" aria-hidden="true">
+        {(buildingLayout[floor].walls ?? []).map(wall => <rect x={wall.x} y={wall.y} width={wall.width} height={wall.height} />)}
+      </g>
+      <g class="bridge-fallback" mask={`url(#stair-cut-${floor})`} aria-label={floor === 2 ? 'Bridges over the open courtyards' : undefined}>
+        {(buildingLayout[floor].bridges ?? []).map(bridge => <g><rect x={bridge.x} y={bridge.y} width={bridge.width} height={bridge.height}/><path d={`M${bridge.x} ${bridge.y}h${bridge.width}M${bridge.x} ${bridge.y+bridge.height}h${bridge.width}`}/></g>)}
+      </g>
+      <path class="plan-outline" d={plan.outlinePath} aria-hidden="true" />
+      <g class="plaza-labels" aria-label="Campus plazas">
+        {buildingLayout[floor].plazas.map(plaza => <text class="plaza-label" x={plaza.x} y={plaza.y + (floor === 1 && plaza.name === 'Plaza B' ? -65 : 0)}>{floor === 2 ? 'Open to below' : plaza.name}</text>)}
+      </g>
+      <g class="plan-context" aria-hidden="true">
+        {plan.footprints.filter(r => !r.roomId).map(r => <rect x={r.x} y={r.y} width={r.width} height={r.height} rx="3" data-space-ids={plan.rooms.filter(room => room.x >= r.x && room.x <= r.x+r.width && room.y >= r.y && room.y <= r.y+r.height).map(room => room.id).join('|')} />)}
+      </g>
+      {plan.rooms.map(room => {
+        const label = room.label;
+        const w = room.labelWidth;
+        const h = room.labelHeight;
+        const fullLabel = [room.name,room.code,`Floor ${floor}`].filter(Boolean).join(', ');
+        return (
+          <a href={`#book/${encodeURIComponent(room.id)}`} class:list={['plan-room',{'bookable-room':room.requestable}]} data-room-id={room.id} aria-label={fullLabel}>
+            <title>{fullLabel}</title>
+            {room.footprint && <rect class="room-footprint" x={room.footprint.x} y={room.footprint.y} width={room.footprint.width} height={room.footprint.height} rx="5" />}
+            {(room.x !== room.labelX || room.y !== room.labelY) && <path class="room-leader" d={`M${room.x} ${room.y} L${room.labelX} ${room.labelY}`} />}
+            <rect class="room-tag" x={room.labelX-w/2} y={room.labelY-h/2} width={w} height={h} rx="7" />
+            <text class="room-text" x={room.labelX} y={room.labelY}>{label}</text>
+          </a>
+        );
+      })}
+      <g class="plan-staircases">
+        {landings.map(stair => <a tabindex="0" class="plan-stair" href={`#floor/${floor === 1 ? 2 : 1}/${stair.id}`} data-stair-id={stair.id} data-x={stair.x} data-y={stair.y} data-angle={stair.angle} data-floor={floor} aria-label={`${floor === 1 ? 'Go upstairs to floor 2' : 'Go downstairs to floor 1'}, ${stair.location}`}>
+          <title>{floor === 1 ? 'Up to 2F' : 'Down to 1F'} · {stair.location}</title>
+          <rect class="stair-hit" x={stair.x-45} y={stair.y-44} width="90" height="90" rx="5" />
+          <g class:list={['stair-architecture', floor === 2 ? 'descending' : 'ascending']} transform={`translate(${stair.x} ${stair.y}) rotate(${stair.angle})`} aria-hidden="true">
+            <rect class="stair-well" x="-34" y="-32" width="68" height="64" />
+            <rect class="stair-landing" x="-30" y="-29" width="60" height="12" />
+            {Array.from({length:8},(_,i)=><g>
+              <rect class="stair-step" style={`--step:${floor===1?i:7-i}`} x="-28" y={17-i*4.2} width="23" height="4.2" />
+              <rect class="stair-step" style={`--step:${floor===1?7-i:i}`} x="5" y={17-i*4.2} width="23" height="4.2" />
+            </g>)}
+            <path class="stair-stringer" d="M-32 29V-31H32V29M0-16V23" />
+            <path class="stair-rail" d="M-29 23V-26H29V23M-2-16V23M2-16V23" />
+            <path class="stair-direction" d={floor===1?'M-16 14V-10m-4 5 4-5 4 5':'M16 14V-10m-4 5 4-5 4 5'} />
+          </g>
+          <text class="stair-text" x={stair.x} y={stair.y+43}>{floor === 1 ? '↗ 2F' : '↙ 1F'}</text>
+        </a>)}
+      </g>
+    </svg>
+  </div>
+  <p class="environment-note">Building details and furnishings are illustrative</p>
+</section>

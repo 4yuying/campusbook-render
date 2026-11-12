@@ -1,0 +1,19 @@
+---
+interface Props {
+  room: { id: string; name: string; floor: number; type: string; code: string | null; requestable: boolean };
+}
+const { room } = Astro.props;
+---
+<article class="card room-card" data-floor-card={room.floor} data-requestable={String(room.requestable)} data-search={`${room.name} ${room.code ?? ""} ${room.type}`.toLowerCase()}>
+  <div class="room-head">
+    <span class="room-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 20h18M5 20V7l7-4 7 4v13M9 20v-5h6v5M9 9h.01M15 9h.01"/>
+      </svg>
+    </span>
+    <div><span class="room-meta">{room.floor === 1 ? '1st' : '2nd'} floor{room.code ? ` · ${room.code}` : ''}</span><h3>{room.name}</h3></div>
+  </div>
+  <p class="muted">{room.type}<br />{room.requestable ? 'Capacity unconfirmed' : 'Map listing only'}</p>
+  <button type="button" class="show-on-map" data-show-room={room.id} aria-label={`Show ${room.name}${room.code ? ` ${room.code}` : ""} on map`}>Show on map</button>
+  {room.requestable && <button class="primary" data-room={room.id} aria-label={`Request ${room.name} ${room.id}`}>Request room <span aria-hidden="true">↗</span></button>}
+</article>

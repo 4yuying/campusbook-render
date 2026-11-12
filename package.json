@@ -1,0 +1,20 @@
+{
+  "name": "campusbook-pas",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build && node scripts/precache.mjs",
+    "preview": "node server/start.mjs",
+    "preview:static": "astro preview",
+    "test:reservation": "node checks/reservations.mjs",
+    "start": "node server/start.mjs"
+  },
+  "dependencies": {
+    "astro": "7.4.8",
+    "three": "^0.186.1"
+  },
+  "engines": {
+    "node": ">=24.0.0 <25.0.0"
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "1": [
+    {
+      "id": "entrance",
+      "x": 390,
+      "y": 224,
+      "location": "behind M160",
+      "angle": 0
+    },
+    {
+      "id": "north-c",
+      "x": 254,
+      "y": 602,
+      "location": "between C102 and C103",
+      "angle": -90
+    },
+    {
+      "id": "south-c",
+      "x": 254,
+      "y": 900,
+      "location": "between C104 and C105",
+      "angle": -90
+    },
+    {
+      "id": "east-c",
+      "x": 390,
+      "y": 1070,
+      "location": "between C106 and E101",
+      "angle": 0
+    },
+    {
+      "id": "s-wing",
+      "x": 650,
+      "y": 602,
+      "location": "by S102",
+      "angle": 90
+    }
+  ],
+  "2": [
+    {
+      "id": "entrance",
+      "x": 410,
+      "y": 204,
+      "location": "behind M202 and M203",
+      "angle": 0
+    },
+    {
+      "id": "north-c",
+      "x": 241,
+      "y": 612,
+      "location": "between C202 and C203",
+      "angle": -90
+    },
+    {
+      "id": "south-c",
+      "x": 241,
+      "y": 913,
+      "location": "between C204 and C205",
+      "angle": -90
+    },
+    {
+      "id": "east-c",
+      "x": 390,
+      "y": 1110,
+      "location": "between C206 and E201",
+      "angle": 0
+    },
+    {
+      "id": "s-wing",
+      "x": 580,
+      "y": 612,
+      "location": "between S206 and A201",
+      "angle": 90
+    }
+  ]
+}

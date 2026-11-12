@@ -1,0 +1,698 @@
+{
+  "101 M": {
+    "code": "101 M",
+    "name": "Lecture Room",
+    "type": "Lecture room",
+    "kind": "lecture"
+  },
+  "floor-1-300-792": {
+    "code": "120 C",
+    "name": "Robotics Workshop",
+    "type": "Robotics classroom",
+    "kind": "robotics"
+  },
+  "floor-1-369-792": {
+    "code": "119 C",
+    "name": "Robotics Workshop",
+    "type": "Robotics classroom",
+    "kind": "robotics"
+  },
+  "floor-1-434-792": {
+    "code": "118 C",
+    "name": "Robotics Workshop",
+    "type": "Robotics classroom",
+    "kind": "robotics"
+  },
+  "floor-1-499-792": {
+    "code": "117 C",
+    "name": "Robotics Workshop",
+    "type": "Robotics classroom",
+    "kind": "robotics"
+  },
+  "floor-1-580-792": {
+    "code": "116 C",
+    "name": "Robotics Workshop",
+    "type": "Robotics classroom",
+    "kind": "robotics"
+  },
+  "floor-1-415-661": {
+    "code": "101 C",
+    "name": "Exam Room",
+    "type": "Exam classroom",
+    "kind": "exam"
+  },
+  "floor-1-518-661": {
+    "code": "102 C",
+    "name": "Exam Room",
+    "type": "Exam classroom",
+    "kind": "exam"
+  },
+  "floor-1-709-661": {
+    "code": "103 C",
+    "name": "Exam Room",
+    "type": "Exam classroom",
+    "kind": "exam"
+  },
+  "floor-1-812-661": {
+    "code": "104 C",
+    "name": "Exam Room",
+    "type": "Exam classroom",
+    "kind": "exam"
+  },
+  "floor-1-693-792": {
+    "code": "115 C",
+    "name": "Exam Room",
+    "type": "Exam classroom",
+    "kind": "exam"
+  },
+  "floor-1-758-792": {
+    "code": "114 C",
+    "name": "Exam Room",
+    "type": "Exam classroom",
+    "kind": "exam"
+  },
+  "floor-1-825-792": {
+    "code": "113 C",
+    "name": "Exam Room",
+    "type": "Exam classroom",
+    "kind": "exam"
+  },
+  "floor-1-1000-661": {
+    "code": "105 C",
+    "name": "Storage Room",
+    "type": "Student projects and sports equipment",
+    "kind": "storage"
+  },
+  "floor-1-1101-661": {
+    "code": "106 C",
+    "name": "Storage Room",
+    "type": "Student projects and sports equipment",
+    "kind": "storage"
+  },
+  "floor-1-938-792": {
+    "code": "112 C",
+    "name": "Storage Room",
+    "type": "Student projects and sports equipment",
+    "kind": "storage"
+  },
+  "floor-1-1019-792": {
+    "code": "111 C",
+    "name": "Storage Room",
+    "type": "Student projects and sports equipment",
+    "kind": "storage"
+  },
+  "floor-1-1082-792": {
+    "code": "110 C",
+    "name": "Storage Room",
+    "type": "Student projects and sports equipment",
+    "kind": "storage"
+  },
+  "floor-1-1149-792": {
+    "code": "109 C",
+    "name": "Storage Room",
+    "type": "Student projects and sports equipment",
+    "kind": "storage"
+  },
+  "floor-1-1215-792": {
+    "code": "108 C",
+    "name": "Storage Room",
+    "type": "Student projects and sports equipment",
+    "kind": "storage"
+  },
+  "floor-1-1065-397": {
+    "code": "101 E",
+    "name": "Health Office",
+    "type": "School clinic",
+    "kind": "clinic"
+  },
+  "floor-1-993-397": {
+    "code": "102 E",
+    "name": "Kindergarten Classroom",
+    "type": "Kindergarten learning and play",
+    "kind": "kindergarten"
+  },
+  "floor-1-986-315": {
+    "code": "103 E",
+    "name": "Kindergarten Classroom",
+    "type": "Kindergarten learning and play",
+    "kind": "kindergarten"
+  },
+  "floor-1-985-253": {
+    "code": "104 E",
+    "name": "Kindergarten Classroom",
+    "type": "Kindergarten learning and play",
+    "kind": "kindergarten"
+  },
+  "floor-1-999-179": {
+    "code": "105 E",
+    "name": "Kindergarten Classroom",
+    "type": "Kindergarten learning and play",
+    "kind": "kindergarten"
+  },
+  "floor-1-1082-179": {
+    "code": "106 E",
+    "name": "Kindergarten Classroom",
+    "type": "Kindergarten learning and play",
+    "kind": "kindergarten"
+  },
+  "floor-1-1215-179": {
+    "code": "107 E",
+    "name": "Kindergarten Classroom",
+    "type": "Kindergarten learning and play",
+    "kind": "kindergarten"
+  },
+  "floor-1-1221-278": {
+    "code": "108 E",
+    "name": "Kindergarten Classroom",
+    "type": "Kindergarten learning and play",
+    "kind": "kindergarten"
+  },
+  "floor-1-1221-321": {
+    "code": "109 E",
+    "name": "Kindergarten Classroom",
+    "type": "Kindergarten learning and play",
+    "kind": "kindergarten"
+  },
+  "floor-1-1199-384": {
+    "code": "110 E",
+    "name": "Kindergarten Office",
+    "type": "Kindergarten staff office",
+    "kind": "office"
+  },
+  "103 A": {
+    "code": "103 A",
+    "name": "Library",
+    "type": "School library",
+    "kind": "library"
+  },
+  "floor-1-705-278": {
+    "code": "102 A",
+    "name": "Music Room",
+    "type": "Music classroom",
+    "kind": "music"
+  },
+  "floor-1-815-278": {
+    "code": "104 A",
+    "name": "Dance Room",
+    "type": "Dance classroom",
+    "kind": "dance"
+  },
+  "floor-1-718-383": {
+    "code": "101 A",
+    "name": "Podcast Studio",
+    "type": "Podcast recording studio",
+    "kind": "podcast"
+  },
+  "floor-1-824-382": {
+    "code": "105 A",
+    "name": "Rock Band Room",
+    "type": "Band rehearsal room",
+    "kind": "band"
+  },
+  "floor-1-1264-669": {
+    "code": null,
+    "name": "Engine Room",
+    "type": "Facilities",
+    "kind": "mechanical"
+  },
+  "floor-1-1204-670": {
+    "code": null,
+    "name": "Mop Room",
+    "type": "Facilities",
+    "kind": "utility"
+  },
+  "floor-1-1182-628": {
+    "code": null,
+    "name": "Bathroom",
+    "type": "Facilities",
+    "kind": "bathroom"
+  },
+  "floor-1-1183-694": {
+    "code": null,
+    "name": "Bathroom",
+    "type": "Facilities",
+    "kind": "bathroom"
+  },
+  "floor-1-1181-583": {
+    "code": null,
+    "name": "Engine Room",
+    "type": "Facilities",
+    "kind": "mechanical"
+  },
+  "floor-1-126-365": {
+    "code": "102 M",
+    "name": "Art Room",
+    "type": "Art and exhibition space",
+    "kind": "gallery"
+  },
+  "floor-1-193-274": {
+    "code": null,
+    "name": "Engine Room",
+    "type": "Facilities",
+    "kind": "mechanical"
+  },
+  "floor-1-213-315": {
+    "code": null,
+    "name": "Bathroom",
+    "type": "Facilities",
+    "kind": "bathroom"
+  },
+  "floor-1-416-301": {
+    "code": "101 S",
+    "name": "Cafeteria",
+    "type": "School dining hall",
+    "kind": "cafeteria"
+  },
+  "floor-1-619-261": {
+    "code": "102 S",
+    "name": "Recycling Room",
+    "type": "Recycling and sorting area",
+    "kind": "recycling"
+  },
+  "floor-1-603-321": {
+    "code": null,
+    "name": "Bathroom",
+    "type": "Facilities",
+    "kind": "bathroom"
+  },
+  "floor-1-628-387": {
+    "code": null,
+    "name": "Bathroom",
+    "type": "Facilities",
+    "kind": "bathroom"
+  },
+  "floor-1-129-525": {
+    "code": "160 M",
+    "name": "Main Entrance",
+    "type": "Entrance hall",
+    "kind": "entrance"
+  },
+  "floor-1-126-255": {
+    "code": "161 M",
+    "name": "Art Room",
+    "type": "Art and exhibition space",
+    "kind": "gallery"
+  },
+  "floor-1-303-697": {
+    "code": null,
+    "name": "Bathroom",
+    "type": "Facilities",
+    "kind": "bathroom"
+  },
+  "floor-1-297-670": {
+    "code": "151 C",
+    "name": "Accessible Bathroom",
+    "type": "Accessible restroom",
+    "kind": "accessible-bathroom"
+  },
+  "floor-1-307-633": {
+    "code": null,
+    "name": "Bathroom",
+    "type": "Facilities",
+    "kind": "bathroom"
+  },
+  "160 E": {
+    "code": "160 E",
+    "name": "Kindergarten Library",
+    "type": "Kindergarten library and interaction space",
+    "kind": "kindergarten-library"
+  },
+  "floor-1-1272-221": {
+    "code": null,
+    "name": "Bathroom",
+    "type": "Facilities",
+    "kind": "bathroom"
+  },
+  "floor-1-1170-169": {
+    "code": null,
+    "name": "Bathroom",
+    "type": "Facilities",
+    "kind": "bathroom"
+  },
+  "floor-1-1168-217": {
+    "code": null,
+    "name": "Bathroom",
+    "type": "Facilities",
+    "kind": "bathroom"
+  },
+  "floor-2-302-808": {
+    "code": "220 C",
+    "name": "Classroom",
+    "type": "Classroom",
+    "kind": "classroom"
+  },
+  "floor-2-372-808": {
+    "code": "219 C",
+    "name": "Classroom",
+    "type": "Classroom",
+    "kind": "classroom"
+  },
+  "floor-2-438-808": {
+    "code": "218 C",
+    "name": "Classroom",
+    "type": "Classroom",
+    "kind": "classroom"
+  },
+  "floor-2-506-808": {
+    "code": "217 C",
+    "name": "Classroom",
+    "type": "Classroom",
+    "kind": "classroom"
+  },
+  "floor-2-588-808": {
+    "code": "216 C",
+    "name": "Classroom",
+    "type": "Classroom",
+    "kind": "classroom"
+  },
+  "floor-2-419-674": {
+    "code": "201 C",
+    "name": "Large Classroom",
+    "type": "Large Classroom",
+    "kind": "large-classroom"
+  },
+  "floor-2-525-674": {
+    "code": "202 C",
+    "name": "Large Classroom",
+    "type": "Large Classroom",
+    "kind": "large-classroom"
+  },
+  "floor-2-721-674": {
+    "code": "203 C",
+    "name": "Large Classroom",
+    "type": "Large Classroom",
+    "kind": "large-classroom"
+  },
+  "floor-2-827-674": {
+    "code": "204 C",
+    "name": "Large Classroom",
+    "type": "Large Classroom",
+    "kind": "large-classroom"
+  },
+  "floor-2-704-808": {
+    "code": "215 C",
+    "name": "Classroom",
+    "type": "Classroom",
+    "kind": "classroom"
+  },
+  "floor-2-771-808": {
+    "code": "214 C",
+    "name": "Classroom",
+    "type": "Classroom",
+    "kind": "classroom"
+  },
+  "floor-2-840-808": {
+    "code": "213 C",
+    "name": "Classroom",
+    "type": "Classroom",
+    "kind": "classroom"
+  },
+  "floor-2-1019-674": {
+    "code": "205 C",
+    "name": "Large Classroom",
+    "type": "Large Classroom",
+    "kind": "large-classroom"
+  },
+  "floor-2-1122-674": {
+    "code": "206 C",
+    "name": "Large Classroom",
+    "type": "Large Classroom",
+    "kind": "large-classroom"
+  },
+  "floor-2-955-808": {
+    "code": "212 C",
+    "name": "Classroom",
+    "type": "Classroom",
+    "kind": "classroom"
+  },
+  "floor-2-1038-808": {
+    "code": "211 C",
+    "name": "Classroom",
+    "type": "Classroom",
+    "kind": "classroom"
+  },
+  "floor-2-1103-808": {
+    "code": "210 C",
+    "name": "Classroom",
+    "type": "Classroom",
+    "kind": "classroom"
+  },
+  "floor-2-1172-808": {
+    "code": "209 C",
+    "name": "Classroom",
+    "type": "Classroom",
+    "kind": "classroom"
+  },
+  "floor-2-1239-808": {
+    "code": "208 C",
+    "name": "Classroom",
+    "type": "Classroom",
+    "kind": "classroom"
+  },
+  "floor-2-1289-682": {
+    "code": null,
+    "name": "Engine Room",
+    "type": "Engine Room",
+    "kind": "mechanical"
+  },
+  "floor-2-1228-684": {
+    "code": null,
+    "name": "Mop Room",
+    "type": "Mop Room",
+    "kind": "utility"
+  },
+  "floor-2-1206-641": {
+    "code": null,
+    "name": "Bathroom",
+    "type": "Bathroom",
+    "kind": "bathroom"
+  },
+  "floor-2-1207-708": {
+    "code": null,
+    "name": "Bathroom",
+    "type": "Bathroom",
+    "kind": "bathroom"
+  },
+  "floor-2-612-326": {
+    "code": null,
+    "name": "Bathroom",
+    "type": "Bathroom",
+    "kind": "bathroom"
+  },
+  "floor-2-637-393": {
+    "code": null,
+    "name": "Bathroom",
+    "type": "Bathroom",
+    "kind": "bathroom"
+  },
+  "floor-2-305-712": {
+    "code": null,
+    "name": "Bathroom",
+    "type": "Bathroom",
+    "kind": "bathroom"
+  },
+  "floor-2-298-684": {
+    "code": "251 C",
+    "name": "Accessible Bathroom",
+    "type": "Accessible Bathroom",
+    "kind": "accessible-bathroom"
+  },
+  "floor-2-309-646": {
+    "code": null,
+    "name": "Bathroom",
+    "type": "Bathroom",
+    "kind": "bathroom"
+  },
+  "floor-2-1123-394": {
+    "code": "201 E",
+    "name": "Elementary Classroom",
+    "type": "Elementary Classroom",
+    "kind": "elementary"
+  },
+  "floor-2-1023-394": {
+    "code": "202 E",
+    "name": "Elementary Classroom",
+    "type": "Elementary Classroom",
+    "kind": "elementary"
+  },
+  "floor-2-1007-312": {
+    "code": "203 E",
+    "name": "Elementary Classroom",
+    "type": "Elementary Classroom",
+    "kind": "elementary"
+  },
+  "floor-2-1005-203": {
+    "code": "204 E",
+    "name": "Elementary Classroom",
+    "type": "Elementary Classroom",
+    "kind": "elementary"
+  },
+  "floor-2-1091-194": {
+    "code": "205 E",
+    "name": "Elementary Classroom",
+    "type": "Elementary Classroom",
+    "kind": "elementary"
+  },
+  "floor-2-1256-188": {
+    "code": "206 E",
+    "name": "Elementary Classroom",
+    "type": "Elementary Classroom",
+    "kind": "elementary"
+  },
+  "floor-2-1240-313": {
+    "code": "207 E",
+    "name": "Elementary Classroom",
+    "type": "Elementary Classroom",
+    "kind": "elementary"
+  },
+  "floor-2-1240-394": {
+    "code": "208 E",
+    "name": "Elementary Classroom",
+    "type": "Elementary Classroom",
+    "kind": "elementary"
+  },
+  "floor-2-1186-219": {
+    "code": null,
+    "name": "Bathroom",
+    "type": "Bathroom",
+    "kind": "bathroom"
+  },
+  "floor-2-1189-175": {
+    "code": null,
+    "name": "Bathroom",
+    "type": "Bathroom",
+    "kind": "bathroom"
+  },
+  "floor-2-896-398": {
+    "code": null,
+    "name": "Engine Room",
+    "type": "Engine Room",
+    "kind": "mechanical"
+  },
+  "floor-2-918-350": {
+    "code": null,
+    "name": "Bathroom",
+    "type": "Bathroom",
+    "kind": "bathroom"
+  },
+  "floor-2-929-314": {
+    "code": null,
+    "name": "Bathroom",
+    "type": "Bathroom",
+    "kind": "bathroom"
+  },
+  "floor-2-772-363": {
+    "code": "201 A",
+    "name": "Art Studio",
+    "type": "Art Studio",
+    "kind": "art-studio"
+  },
+  "floor-2-520-391": {
+    "code": "207 S",
+    "name": "Science Materials Storage",
+    "type": "Science Materials Storage",
+    "kind": "science-storage"
+  },
+  "floor-2-515-319": {
+    "code": "206 S",
+    "name": "Biology Lab",
+    "type": "Biology Lab",
+    "kind": "biology"
+  },
+  "floor-2-523-211": {
+    "code": "205 S",
+    "name": "Chemistry Lab",
+    "type": "Chemistry Lab",
+    "kind": "chemistry"
+  },
+  "floor-2-424-192": {
+    "code": "204 S",
+    "name": "Plastic Recycling Workshop",
+    "type": "Plastic Recycling Workshop",
+    "kind": "plastic-workshop"
+  },
+  "floor-2-324-208": {
+    "code": "203 S",
+    "name": "Physics Lab",
+    "type": "Physics Lab",
+    "kind": "physics"
+  },
+  "floor-2-330-312": {
+    "code": "202 S",
+    "name": "Computer Classroom",
+    "type": "Computer Classroom",
+    "kind": "computer"
+  },
+  "floor-2-330-391": {
+    "code": "201 S",
+    "name": "Storage Room",
+    "type": "Storage Room",
+    "kind": "storage"
+  },
+  "260 E": {
+    "code": "260 E",
+    "name": "Elementary Plaza",
+    "type": "Elementary Plaza",
+    "kind": "elementary-plaza"
+  },
+  "floor-2-106-209": {
+    "code": "206 M",
+    "name": "Head of School\u2019s Office",
+    "type": "Head of School\u2019s Office",
+    "kind": "office"
+  },
+  "floor-2-167-142": {
+    "code": null,
+    "name": "Bathroom",
+    "type": "Bathroom",
+    "kind": "bathroom"
+  },
+  "floor-2-119-358": {
+    "code": "205 M",
+    "name": "Meeting Room 4",
+    "type": "Meeting Room 4",
+    "kind": "meeting"
+  },
+  "202 M": {
+    "code": "202 M",
+    "name": "Meeting Room 1",
+    "type": "Meeting Room 1",
+    "kind": "meeting"
+  },
+  "floor-2-152-756": {
+    "code": "201 M",
+    "name": "Faculty Office",
+    "type": "Faculty Office",
+    "kind": "office"
+  },
+  "floor-2-222-396": {
+    "code": null,
+    "name": "Engine Room",
+    "type": "Engine Room",
+    "kind": "mechanical"
+  },
+  "floor-2-618-876": {
+    "code": "241 C",
+    "name": "Floating Box I",
+    "type": "Floating Box I",
+    "kind": "classroom"
+  },
+  "floor-2-906-872": {
+    "code": "242 C",
+    "name": "Floating Box II",
+    "type": "Floating Box II",
+    "kind": "classroom"
+  },
+  "204 M": {
+    "code": "204 M",
+    "name": "Meeting Room 3",
+    "type": "Meeting Room 3",
+    "kind": "meeting"
+  },
+  "203 M": {
+    "code": "203 M",
+    "name": "Meeting Room 2",
+    "type": "Meeting Room 2",
+    "kind": "meeting"
+  }
+}

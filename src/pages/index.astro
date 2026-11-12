@@ -1,0 +1,106 @@
+---
+import FloorPlan from '../components/FloorPlan.astro';
+import rooms from '../rooms.json';
+import photos from '../room-photos.json';
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#d4d8ce" />
+  <meta name="description" content="Find rooms on the PAS floor plans and send a prototype request for review." />
+  <title>CampusBook | PAS spaces & requests</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" href="./icon.svg" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <link rel="stylesheet" href="./campus.css" />
+  <script is:inline type="module" src="./campus.js"></script>
+  <script>
+    import { mountEnvironment } from '../environment.js';
+    mountEnvironment();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <div class="wrap top">
+      <a class="brand" href="#map"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 4v16M4 12h16"/></svg></span><span>CampusBook<small>Pacific American School</small></span></a>
+      <div class="header-actions">
+        <button type="button" id="install" aria-label="Install CampusBook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M5 16v4h14v-4" /></svg></button>
+        <a class="action" href="#requests" id="my-requests" aria-label="My requests"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4" width="12" height="17" rx="3"/><path d="M9 4V2h6v2M9 10h6M9 14h6"/></svg><span id="pending-count" class="nav-count" hidden></span></a>
+      </div>
+    </div>
+  </header>
+  <main id="main" class="wrap" tabindex="-1">
+    <div id="connection" class="notice" role="status" hidden></div>
+    <section id="floor-home" aria-labelledby="home-title">
+      <h1 id="home-title" class="visually-hidden" tabindex="-1">Campus map</h1>
+      <p id="floor-status" class="visually-hidden" role="status" aria-live="polite"></p>
+      <div class="floor-grid">
+        <FloorPlan floor={1} />
+        <FloorPlan floor={2} />
+      </div>
+    </section>
+    <section id="booking-screen" hidden aria-labelledby="booking-title">
+      <div class="detail-heading">
+        <a id="booking-back" class="round-back" href="#map" aria-label="Back to floor maps">‹</a>
+        <div><p class="eyebrow" id="booking-floor"></p><h1 id="booking-title" tabindex="-1"></h1><p id="room-summary"></p></div>
+      </div>
+      <div class="booking-layout">
+        <figure id="room-preview" class="room-preview">
+          <div id="room-preview-content"></div>
+          <div class="room-view-tools" hidden>
+            <button type="button" id="room-look-reset" aria-label="Reset room view">↺</button>
+            <span>Drag to look around</span>
+          </div>
+          <figcaption id="preview-caption">Floor-plan preview</figcaption>
+        </figure>
+        <details class="booking-sheet">
+          <summary class="booking-handle"><span class="sheet-grip" aria-hidden="true"></span><span class="sheet-label"><span id="booking-action-title">Request this room</span><span id="booking-prompt">Choose a date and time</span></span><span class="sheet-chevron" aria-hidden="true">⌃</span></summary>
+          <div class="sheet-body">
+          <div id="room-facts" class="room-facts"></div>
+          <p id="room-unavailable" class="note" hidden>This space is not enabled for prototype requests. Ask a teacher to confirm access and suitability.</p>
+          <form id="request-form" aria-labelledby="booking-action-title">
+            <div class="fields">
+              <label>Date<input required type="date" name="date" /></label>
+              <label>Group size<input required type="number" name="size" min="1" max="100" value="4" /></label>
+              <label>Start time<input required type="time" name="start" /></label>
+              <label>End time<input required type="time" name="end" /></label>
+            </div>
+            <label>Purpose<textarea required name="purpose" maxlength="200" placeholder="What will your group work on?"></textarea></label>
+            <p class="note">Pending is not a reservation. This is a shared project prototype; school eligibility and room capacity still need confirmation. Drafts stay on this device.</p>
+            <p id="error" class="error" role="alert"></p>
+            <button class="primary" id="submit" type="submit">Review request <span aria-hidden="true">↗</span></button>
+          <button type="button" id="reset-draft" class="text-button">Start a new draft</button>
+          </form>
+          <p id="sign-in-required" class="note" hidden><a href="#requests">Sign in</a> to send a prototype request. You can still explore every room.</p>
+          <details class="teacher-help"><summary>Ask a teacher</summary><p>Ask your supervising teacher which space your group may use, its capacity, available times and who should approve the request. This app does not grant PAS access.</p></details>
+          </div>
+        </details>
+      </div>
+    </section>
+    <section id="requests-screen" hidden aria-labelledby="requests-title">
+      <div class="detail-heading"><a class="round-back" href="#map" aria-label="Back to floor maps">‹</a><div><p class="eyebrow">SHARED PROJECT PROTOTYPE</p><h1 id="requests-title" tabindex="-1">My requests</h1><p>Pending is not permission to enter. Approved here means approved in this project prototype, not by PAS.</p></div></div>
+      <div id="account-panel"></div>
+      <p><a href="./evidence.html" class="evidence-link">Project sources, scope &amp; verification</a></p>
+      <div id="view"></div>
+    </section>
+    <script type="application/json" id="room-data" set:html={JSON.stringify(rooms)} />
+    <script type="application/json" id="photo-data" set:html={JSON.stringify(photos)} />
+  </main>
+  <dialog id="request-confirmation" aria-labelledby="confirmation-title">
+    <h2 id="confirmation-title">Review your request</h2>
+    <div id="confirmation-details"></div>
+    <p class="note">Sending creates Pending only. An authorized prototype reviewer must decide; even prototype approval is not PAS access permission.</p>
+    <div class="dialog-actions"><form method="dialog"><button>Edit details</button></form><button type="button" class="primary" id="confirm-request">Send request</button></div>
+  </dialog>
+  <dialog id="install-help" aria-labelledby="install-title">
+    <div class="dialog-top"><h2 id="install-title">Install CampusBook</h2><form method="dialog"><button aria-label="Close install instructions">✕</button></form></div>
+    <p><strong>iPhone or iPad:</strong> In Safari, tap Share, then Add to Home Screen.</p>
+    <p><strong>Android:</strong> In Chrome, open the menu, then tap Install app or Add to Home screen.</p>
+    <p><strong>Desktop:</strong> Use the install icon in the address bar or browser menu.</p>
+    <form method="dialog"><button class="primary">Done</button></form>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,22 @@
+# One instance only: SQLite uses a persistent disk. Creating this incurs Render charges.
+services:
+  - type: web
+    name: campusbook
+    runtime: node
+    plan: starter
+    region: singapore
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    healthCheckPath: /healthz
+    autoDeployTrigger: off
+    envVars:
+      - key: NODE_VERSION
+        value: 24.18.0
+      - key: NODE_ENV
+        value: production
+      - key: CAMPUSBOOK_DATA_DIR
+        value: /var/data
+    disk:
+      name: campusbook-data
+      mountPath: /var/data
+      sizeGB: 1
