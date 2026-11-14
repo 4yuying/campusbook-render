@@ -1,21 +1,22 @@
+import {orientRoomLabels} from './map-labels.js';
 // Gestures, search and zoom never switch floors. Only staircase navigation does.
 export function mountSceneGestures(){
  const fit=document.querySelector('#fit-campus'),states=new Map(),search=document.querySelector('#map-search'),results=document.querySelector('#map-results'),status=document.querySelector('#map-search-status');
+ const searchToggle=document.querySelector('#toggle-map-search'),searchPanel=document.querySelector('#map-search-panel');
+ const closeSearch=()=>{searchPanel.hidden=true;searchToggle.setAttribute('aria-expanded','false')};
+ searchToggle.addEventListener('click',()=>{const opening=searchPanel.hidden;searchPanel.hidden=!opening;searchToggle.setAttribute('aria-expanded',String(opening));if(opening){searchRooms();search.focus()}});
+ document.addEventListener('pointerdown',event=>{if(!searchPanel.hidden&&!searchPanel.contains(event.target)&&!searchToggle.contains(event.target))closeSearch()});
  const allRooms=JSON.parse(document.querySelector('#room-data').textContent);
  const active=()=>[...states.keys()].find(p=>!p.hidden);
  const normalize=s=>s.toLowerCase().replace(/\s+/g,'');
  function matches(room,term){const code=normalize(room.code??''),alias=code.replace(/^(\d+)([a-z])$/,'$2$1');return normalize(`${room.name} ${room.type}`).includes(term)||code.includes(term)||alias.includes(term)}
- function searchRooms(){const plan=active();if(!plan)return;const floor=Number(plan.id.slice(-1)),term=normalize(search.value.trim());results.replaceChildren();results.hidden=!term;if(!term){status.textContent='';return}const found=allRooms.filter(r=>r.floor===floor&&matches(r,term));for(const room of found.slice(0,8)){const button=document.createElement('button');button.type='button';button.textContent=`${room.code??room.name} · ${room.name}`;button.addEventListener('click',()=>{states.get(plan).locate(room.id);results.hidden=true;status.textContent=`Located ${room.code??room.name} on floor ${floor}. Tap its label to open.`});results.append(button)}status.textContent=found.length?`${found.length} ${found.length===1?'room':'rooms'} on this floor${found.length>8?' · refine your search':''}`:'No match on this floor. Use the stairs to search the other floor.';}
+ function searchRooms(){const plan=active();if(!plan)return;const floor=Number(plan.id.slice(-1)),term=normalize(search.value.trim());results.replaceChildren();results.hidden=!term;if(!term){status.textContent='';return}const found=allRooms.filter(r=>r.floor===floor&&matches(r,term));for(const room of found.slice(0,8)){const button=document.createElement('button');button.type='button';button.textContent=`${room.code??room.name} · ${room.name}`;button.addEventListener('click',()=>{states.get(plan).locate(room.id);results.hidden=true;closeSearch();status.textContent=`Located ${room.code??room.name} on floor ${floor}. Tap its label to open.`});results.append(button)}status.textContent=found.length?`${found.length} ${found.length===1?'room':'rooms'} on this floor${found.length>8?' · refine your search':''}`:'No match on this floor. Use the stairs to search the other floor.';}
  for(const plan of document.querySelectorAll('.floor-plan')){
   const surface=plan.querySelector('.plan-scroll'),drawing=plan.querySelector('svg');const state={zoom:1,x:0,y:0};
   const points=new Map();let drag,pinch,blockUntil=0,lastDesktop;
   function orientLabels(desktop){
    if(lastDesktop===desktop)return;lastDesktop=desktop;plan.dataset.orientation=desktop?'landscape':'portrait';
-   for(const group of drawing.querySelectorAll('.room-label')){
-    const x=Number(group.dataset.labelX),y=Number(group.dataset.labelY),text=group.querySelector('text'),tag=group.querySelector('rect');
-    const width=desktop?Math.max(32,text.textContent.length*9+12):Number(group.dataset.labelWidth),height=desktop?26:Number(group.dataset.labelHeight);
-    group.setAttribute('transform',desktop?`rotate(90 ${x} ${y})`:'');tag.setAttribute('x',x-width/2);tag.setAttribute('y',y-height/2);tag.setAttribute('width',width);tag.setAttribute('height',height);text.style.fontSize=desktop?'16px':'';
-   }
+   orientRoomLabels(drawing,desktop);
    for(const text of drawing.querySelectorAll('.plaza-label,.stair-text')){
     if(!text.dataset.baseX){text.dataset.baseX=text.getAttribute('x');text.dataset.baseY=text.getAttribute('y')}
     const stair=text.classList.contains('stair-text'),x=Number(text.dataset.baseX)+(desktop&&stair?43:0),y=Number(text.dataset.baseY)-(desktop&&stair?43:0);
@@ -39,7 +40,7 @@ export function mountSceneGestures(){
   window.addEventListener('resize',apply);apply();
  }
  for(const [id,mult] of [['map-zoom-in',1.4],['map-zoom-out',1/1.4]])document.querySelector('#'+id).addEventListener('click',()=>states.get(active())?.zoom(mult));
- search.addEventListener('input',searchRooms);search.addEventListener('keydown',e=>{if(e.key==='Escape'){results.hidden=true;search.blur()}if(e.key==='ArrowDown'){e.preventDefault();results.querySelector('button')?.focus()}});
- document.addEventListener('campusbook:floor',()=>{search.value='';results.hidden=true;status.textContent='';requestAnimationFrame(()=>states.get(active())?.apply())});
- document.addEventListener('campusbook:map-visible',()=>{states.get(active())?.apply();searchRooms()});
+ search.addEventListener('input',searchRooms);search.addEventListener('keydown',e=>{if(e.key==='Escape'){results.hidden=true;closeSearch();searchToggle.focus()}if(e.key==='ArrowDown'){e.preventDefault();results.querySelector('button')?.focus()}});
+ document.addEventListener('campusbook:floor',()=>{closeSearch();search.value='';results.hidden=true;status.textContent='';requestAnimationFrame(()=>states.get(active())?.apply())});
+ document.addEventListener('campusbook:map-visible',()=>{closeSearch();states.get(active())?.apply();searchRooms()});
 }

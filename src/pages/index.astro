@@ -64,7 +64,8 @@ import schoolRules from '../school-rules.json';
     <section id="floor-home" hidden aria-labelledby="home-title">
       <h1 id="home-title" class="visually-hidden" tabindex="-1">Campus map</h1>
       <p id="floor-status" class="visually-hidden" role="status" aria-live="polite"></p>
-      <div class="map-search"><label for="map-search">Find a room on this floor</label><input id="map-search" type="search" placeholder="Try C120 or art" autocomplete="off" aria-controls="map-results"/><div id="map-results" hidden></div><p id="map-search-status" role="status" aria-live="polite"></p></div>
+      <button type="button" id="toggle-map-search" aria-label="Search campus rooms" aria-expanded="false" aria-controls="map-search-panel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></button>
+      <div class="map-search" id="map-search-panel" hidden><label for="map-search">Find a room on this floor</label><input id="map-search" type="search" placeholder="Try C120 or art" autocomplete="off" aria-controls="map-results"/><div id="map-results" hidden></div><p id="map-search-status" role="status" aria-live="polite"></p></div>
       <div class="map-tools" aria-label="Map controls"><button type="button" id="map-zoom-in" aria-label="Zoom in">+</button><button type="button" id="map-zoom-out" aria-label="Zoom out">−</button><span id="map-zoom-value">100%</span></div>
       <button type="button" id="fit-campus" aria-label="Fit campus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4M8 12h8m-4-4v8"/></svg></button>
       <div class="floor-grid">

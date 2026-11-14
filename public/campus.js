@@ -135,7 +135,7 @@ function drawPreview(room, anchor) {
     const width = Math.max(224, roomWidth * 1.4, roomHeight * 1.4 * aspect, tagWidth + 32);
     const height = width / aspect;
     svg.setAttribute('viewBox', `${x - width / 2} ${y - height / 2} ${width} ${height}`);
-    selected.querySelector('.room-leader')?.remove();
+    selected.querySelectorAll('.room-leader').forEach(leader=>leader.remove());
     tag.setAttribute('x', x - tagWidth / 2);
     tag.setAttribute('y', y - tagHeight / 2);
     const label = selected.querySelector('.room-text');

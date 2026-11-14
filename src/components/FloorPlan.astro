@@ -39,7 +39,7 @@ const ordinal = floor === 1 ? 'First' : 'Second';
         const h = room.labelHeight;
         const fullLabel = [room.name,room.code,`Floor ${floor}`].filter(Boolean).join(', ');
         return (
-          <a href={`#book/${encodeURIComponent(room.id)}`} class:list={['plan-room',{'bookable-room':room.requestable}]} data-room-id={room.id} aria-label={fullLabel}>
+          <a href={`#book/${encodeURIComponent(room.id)}`} class:list={['plan-room',{'bookable-room':room.requestable}]} data-room-id={room.id} data-room-x={room.x} data-room-y={room.y} aria-label={fullLabel}>
             <title>{fullLabel}</title>
             {room.footprint && <rect class="room-footprint" x={room.footprint.x} y={room.footprint.y} width={room.footprint.width} height={room.footprint.height} rx="5" />}
             {(room.x !== room.labelX || room.y !== room.labelY) && <path class="room-leader" d={`M${room.x} ${room.y} L${room.labelX} ${room.labelY}`} />}
