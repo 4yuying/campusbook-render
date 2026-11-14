@@ -284,7 +284,7 @@ async function routeTo(hash, { push = true, focus = true, stairLink = null } = {
     pendingHash = undefined;
     updateScreen(route, focus);
   };
-  if (!reducedMotion.matches && document.startViewTransition) {
+  if (!reducedMotion.matches && document.startViewTransition && (authorized || (entering && current==='home') || leaving)) {
     transition = document.startViewTransition(update);
     transition.ready.catch(() => {});
     transition.finished.catch(() => {}).finally(() => { if (turn === navigation) transition = undefined; });
