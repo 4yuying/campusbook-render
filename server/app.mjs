@@ -4,7 +4,7 @@ import {resolve,sep,extname} from 'node:path';
 import {AppError} from './store.mjs';
 export function createApp(store,{dist,origin:configuredOrigin}){
  const attempts=new Map(),authWindow=[];
- const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json','.webmanifest':'application/manifest+json','.svg':'image/svg+xml','.png':'image/png','.webp':'image/webp','.glb':'model/gltf-binary'};
+ const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json','.webmanifest':'application/manifest+json','.svg':'image/svg+xml','.png':'image/png','.webp':'image/webp','.glb':'model/gltf-binary','.csv':'text/csv; charset=utf-8'};
  function json(res,status,value){res.writeHead(status,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store'});res.end(JSON.stringify(value))}
  async function body(req){const chunks=[];let size=0;for await(const part of req){size+=part.length;if(size>8192)throw new AppError(413,'Request is too large.');chunks.push(part)}try{const value=JSON.parse(Buffer.concat(chunks).toString('utf8'));if(!value||typeof value!=='object'||Array.isArray(value))throw new Error();return value}catch{throw new AppError(400,'Send valid JSON.')}}
  return createServer(async(req,res)=>{
@@ -43,6 +43,7 @@ export function createApp(store,{dist,origin:configuredOrigin}){
    if(!path.startsWith(resolve(dist)+sep))throw new AppError(404,'Not found.');
    let target;try{target=await realpath(path);if(!target.startsWith(resolve(dist)+sep)||!(await stat(target)).isFile())throw 0}catch{throw new AppError(404,'Not found.')}
    const headers={'Content-Type':mime[extname(target)]??'application/octet-stream','Cache-Control':'no-cache','Vary':'Accept-Encoding'};
+   if(extname(target)==='.glb')headers['X-File-Size']=String((await stat(target)).size);
    let payload=target;
    if(extname(target)==='.glb'&&/(?:^|,)\s*br(?:\s*;q=(?!0(?:\.0*)?(?:,|$))[0-9.]+)?\s*(?:,|$)/.test(req.headers['accept-encoding']??'')){
     try{if((await stat(target+'.br')).isFile()){payload=target+'.br';headers['Content-Encoding']='br'}}catch{}

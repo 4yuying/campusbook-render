@@ -5,9 +5,18 @@ import assets from './blender-assets.json';
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const loading=new Map();
 function disposeAsset(model){const geometries=new Set(),materials=new Set(),textures=new Set();model.traverse(n=>{if(n.isMesh){geometries.add(n.geometry);for(const m of Array.isArray(n.material)?n.material:[n.material]){materials.add(m);for(const v of Object.values(m))if(v?.isTexture)textures.add(v)}}});geometries.forEach(x=>x.dispose());materials.forEach(x=>x.dispose());textures.forEach(x=>x.dispose())}
-function acquireAsset(path){
+function assetFeedback(panel,state,event){
+ if(!panel)return;
+ panel.hidden=state==='ready';panel.dataset.state=state;
+ const text=panel.querySelector('span'),bar=panel.querySelector('progress'),retry=panel.querySelector('button');
+ retry.hidden=state!=='failed';bar.hidden=state==='failed';
+ if(state==='failed'){text.textContent='3D unavailable. The floor-plan preview is still usable.';return}
+ if(event?.lengthComputable&&event.total>0){bar.max=event.total;bar.value=Math.min(event.loaded,event.total);text.textContent=`Downloading 3D · ${Math.round(bar.value/event.total*100)}%`}
+ else {bar.removeAttribute('value');text.textContent='Loading 3D scene…'}
+}
+function acquireAsset(path,onProgress){
  const url=new URL(path,document.baseURI).href;let entry=loading.get(url);
- if(!entry){entry={refs:0,model:null};loading.set(url,entry);entry.promise=new GLTFLoader().loadAsync(url).then(g=>{entry.model=g.scene;if(entry.refs===0)disposeAsset(entry.model);return entry.model}).catch(error=>{if(loading.get(url)===entry)loading.delete(url);throw error})}
+ if(!entry){entry={refs:0,model:null};loading.set(url,entry);entry.promise=new GLTFLoader().loadAsync(url,onProgress).then(g=>{entry.model=g.scene;if(entry.refs===0)disposeAsset(entry.model);return entry.model}).catch(error=>{if(loading.get(url)===entry)loading.delete(url);throw error})}
  entry.refs++;let released=false,instance;
  return {ready:entry.promise.then(base=>{if(released)return null;instance=base.clone(true);return instance}),release(){if(released)return;released=true;instance?.removeFromParent();if(--entry.refs===0){if(loading.get(url)===entry)loading.delete(url);if(entry.model)disposeAsset(entry.model)}}};
 }
@@ -15,7 +24,7 @@ let prepared;
 function cancelPrepared(){prepared?.lease.release();prepared=undefined}
 function createEnvironment(build){
  const scene=new Scene();scene.add(new AmbientLight('#e8eef4',.55));scene.add(new HemisphereLight('#e5edf6','#617381',1.7));
- const sun=new DirectionalLight('#fff2dd',3.2);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);sun.shadow.normalBias=.04;scene.add(sun);
+ const sun=new DirectionalLight('#fff2dd',3.2);sun.castShadow=true;sun.shadow.mapSize.set(innerWidth>=900?2048:1024,innerWidth>=900?2048:1024);sun.shadow.normalBias=.04;scene.add(sun);
  let renderer;try{renderer=new WebGLRenderer({antialias:true,alpha:true,powerPreference:'low-power'});renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.outputColorSpace='srgb';renderer.shadowMap.enabled=true;renderer.shadowMap.type=PCFSoftShadowMap;renderer.toneMapping=ACESFilmicToneMapping;renderer.toneMappingExposure=1;renderer.domElement.setAttribute('aria-hidden','true');return build({scene,sun,dispose:()=>scene.clear()},renderer)}catch(e){renderer?.dispose();throw e}
 }
 function makeFloor(plan){return createEnvironment((world,renderer)=>{
@@ -23,6 +32,7 @@ function makeFloor(plan){return createEnvironment((world,renderer)=>{
  const camera=new OrthographicCamera(-430,430,665,-665,.1,3000);camera.up.set(0,0,-1);camera.position.set(430,1800,665);camera.lookAt(430,0,665);
  sun.position.set(-100,900,-100);sun.target.position.set(430,0,665);scene.add(sun.target);Object.assign(sun.shadow.camera,{left:-900,right:900,top:1100,bottom:-1100,far:2400});sun.shadow.camera.updateProjectionMatrix();sun.shadow.normalBias=1.1;
  const canvas=renderer.domElement;canvas.className='floor-environment';viewport.prepend(canvas);
+ viewport.classList.remove('environment-ready','building-ready');
  const path=assets.floors[Number(plan.id.slice(-1))].file;plan.dataset.building='loading';plan.dataset.modelSource=path;
  const hover=new PointLight('#fff1d6',350,210,1);scene.add(hover);hover.visible=false;
  let alive=true,model,frame=0,selected;
@@ -32,7 +42,8 @@ function makeFloor(plan){return createEnvironment((world,renderer)=>{
  function clear(){selected?.classList.remove('is-hovered');selected=undefined;hover.visible=false;queue()}
  drawing.addEventListener('pointerover',highlight);drawing.addEventListener('focusin',highlight);drawing.addEventListener('pointerleave',clear);drawing.addEventListener('focusout',clear);
  const observer=new ResizeObserver(queue);observer.observe(viewport);const routes=new MutationObserver(queue);routes.observe(document.body,{attributes:true,attributeFilter:['data-screen']});document.addEventListener('campusbook:floor',queue);
- const lease=acquireAsset(path);lease.ready.then(instance=>{if(!alive||!instance){lease.release();return}model=instance;model.traverse(n=>{if(n.isMesh)n.castShadow=n.receiveShadow=true});scene.add(model);plan.dataset.building='ready';viewport.classList.add('environment-ready','building-ready');queue()}).catch(()=>{plan.dataset.building='fallback'});
+ const feedback=plan.querySelector('.asset-feedback');assetFeedback(feedback,'loading');
+ const lease=acquireAsset(path,e=>{if(alive)assetFeedback(feedback,'loading',e)});lease.ready.then(instance=>{if(!alive||!instance){lease.release();return}model=instance;model.traverse(n=>{if(n.isMesh)n.castShadow=n.receiveShadow=true});scene.add(model);plan.dataset.building='ready';assetFeedback(feedback,'ready');viewport.classList.add('environment-ready','building-ready');queue()}).catch(()=>{plan.dataset.building='fallback';assetFeedback(feedback,'failed')});
  canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();viewport.classList.remove('environment-ready','building-ready')});canvas.addEventListener('webglcontextrestored',()=>{if(model){viewport.classList.add('environment-ready','building-ready');queue()}});
  queue();return()=>{alive=false;cancelAnimationFrame(frame);observer.disconnect();routes.disconnect();document.removeEventListener('campusbook:floor',queue);drawing.removeEventListener('pointerover',highlight);drawing.removeEventListener('focusin',highlight);drawing.removeEventListener('pointerleave',clear);drawing.removeEventListener('focusout',clear);lease.release();canvas.remove();world.dispose();renderer.dispose();renderer.forceContextLoss()};
 })}
@@ -43,7 +54,8 @@ function makeInterior(content,room){return createEnvironment((world,renderer)=>{
  const view=renderer.domElement;view.className='interior-canvas';view.dataset.windowSide=windowPolicy.side??'none';view.dataset.windowView=windowPolicy.view;view.dataset.floorElevation=String(windowPolicy.elevation);view.dataset.groundY=String(windowPolicy.groundY);view.dataset.modelSource=asset.file;view.tabIndex=0;view.setAttribute('role','img');view.removeAttribute('aria-hidden');view.setAttribute('aria-label',`Illustrative ${room.name} interior. Drag or use arrow keys to look around.`);content.append(view);
  let model,alive=true;
  content.dataset.modelState='loading';
- const lease=prepared?.path===asset.file?prepared.lease:acquireAsset(asset.file);if(prepared?.lease===lease)prepared=undefined;lease.ready.then(instance=>{if(!alive||!instance){lease.release();return}model=instance;model.traverse(n=>{if(n.isMesh)n.castShadow=n.receiveShadow=true});scene.add(model);content.dataset.modelState='ready';content.classList.add('interior-ready');document.querySelector('.room-view-tools').hidden=false;introStart=performance.now();queue()}).catch(()=>{if(alive){content.dataset.modelState='unavailable';document.querySelector('#preview-caption').textContent='Floor-plan preview · 3D scene unavailable'}});
+ const feedback=document.querySelector('#room-asset-feedback');assetFeedback(feedback,'loading');
+ const lease=prepared?.path===asset.file?prepared.lease:acquireAsset(asset.file,e=>{if(alive)assetFeedback(feedback,'loading',e)});if(prepared?.lease===lease)prepared=undefined;lease.ready.then(instance=>{if(!alive||!instance){lease.release();return}model=instance;model.traverse(n=>{if(n.isMesh)n.castShadow=n.receiveShadow=true});scene.add(model);content.dataset.modelState='ready';assetFeedback(feedback,'ready');content.classList.add('interior-ready');document.querySelector('.room-view-tools').hidden=false;introStart=performance.now();queue()}).catch(()=>{if(alive){content.dataset.modelState='unavailable';assetFeedback(feedback,'failed');document.querySelector('#preview-caption').textContent='Floor-plan preview · 3D scene unavailable'}});
     const initialYaw = (windowPolicy.side === 'left' ? -.38 : windowPolicy.side === 'right' ? .32 : 0) + ({
       clinic: -.25, robotics: .35, storage: .4, music: -.3, band: .25,
       library: .4, 'kindergarten-library': .25, office: -.2, utility: .25, cafeteria: .25, computer: .25, physics: .2, chemistry: .2, biology: .25, 'plastic-workshop': .25, 'science-storage': .4, 'art-studio': .2,
@@ -132,12 +144,14 @@ function makeInterior(content,room){return createEnvironment((world,renderer)=>{
   });
 }
 export function mountEnvironment() {
-  const disposers = [];
+  const disposers = new Map();
+  const mountFloor=plan=>{disposers.get(plan)?.();try{disposers.set(plan,makeFloor(plan))}catch{plan.dataset.building='fallback';assetFeedback(plan.querySelector('.asset-feedback'),'failed')}};
+  document.querySelectorAll('.retry-floor-scene').forEach(button=>button.addEventListener('click',()=>mountFloor(button.closest('.floor-plan'))));
   const floorObserver = new IntersectionObserver(entries => {
     for (const entry of entries) {
       if (!entry.isIntersecting) continue;
       floorObserver.unobserve(entry.target);
-      try { disposers.push(makeFloor(entry.target)); } catch { /* The original SVG remains available. */ }
+      mountFloor(entry.target);
     }
   }, { rootMargin: '500px' });
   document.querySelectorAll('.floor-plan').forEach(plan => floorObserver.observe(plan));
@@ -148,6 +162,7 @@ export function mountEnvironment() {
   let disposeInterior;
   function showInterior() {
     disposeInterior?.(); disposeInterior = undefined; tools.hidden = true;
+    if (document.querySelector('#booking-screen').dataset.preview!=='3d') {document.querySelector('#room-asset-feedback').hidden=true;return;}
     if (content.querySelector('img')) return;
     const room = rooms.find(room => room.id === content.dataset.roomId);
     if (!room) return;
@@ -155,9 +170,10 @@ export function mountEnvironment() {
       disposeInterior = makeInterior(content, room);
       tools.hidden = content.dataset.modelState !== 'ready';
       document.querySelector('#preview-caption').textContent = 'Illustrative interior · Classroom photos coming later';
-    } catch { content.classList.remove('interior-ready'); }
+    } catch { content.classList.remove('interior-ready');content.dataset.modelState='unavailable';assetFeedback(document.querySelector('#room-asset-feedback'),'failed');document.querySelector('#preview-caption').textContent='Floor-plan preview · 3D scene unavailable'; }
   }
   document.addEventListener('campusbook:room', showInterior);
+  document.querySelector('#retry-room-scene').addEventListener('click',showInterior);
   if (content.dataset.roomId) showInterior();
   window.addEventListener('pagehide', event => {
     if (event.persisted) return;

@@ -2,6 +2,7 @@
 import FloorPlan from '../components/FloorPlan.astro';
 import rooms from '../rooms.json';
 import photos from '../room-photos.json';
+import schoolRules from '../school-rules.json';
 ---
 <!doctype html>
 <html lang="en">
@@ -18,17 +19,23 @@ import photos from '../room-photos.json';
   <link rel="stylesheet" href="./spatial.css" />
   <script is:inline type="module" src="./campus.js"></script>
   <script>
-    import { mountEnvironment } from '../environment.js';
-    mountEnvironment();
     import {mountSceneGestures} from '../scene-gestures.js';
     mountSceneGestures();
+    let sceneModule;
+    async function requestScene(){
+      if(!sceneModule) sceneModule=import('../environment.js').then(m=>m.mountEnvironment()).catch(()=>{sceneModule=undefined;document.querySelectorAll('.asset-feedback').forEach(panel=>{panel.hidden=false;panel.dataset.state='failed';panel.querySelector('span').textContent='3D could not load. Booking and the map preview still work.';panel.querySelector('progress').hidden=true;panel.querySelector('button').hidden=false})});
+      await sceneModule;
+    }
+    document.addEventListener('campusbook:scene-request',requestScene);
+    document.addEventListener('click',event=>{if(event.target.closest('#retry-room-scene,.retry-floor-scene')&&!sceneModule){try{if(event.target.closest('#retry-room-scene'))sessionStorage.setItem('campusbook.retry3DRoom',document.querySelector('#room-preview-content').dataset.roomId)}catch{}location.reload()}});
+    if(document.body.dataset.screen==='home'||document.querySelector('#booking-screen').dataset.preview==='3d')void requestScene();
   </script>
 </head>
 <body data-screen="landing">
   <a class="skip" href="#main">Skip to content</a>
   <header class="masthead">
     <div class="wrap top">
-      <a class="brand" href="#home" aria-label="Home"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 4v16M4 12h16"/></svg></span><span>CampusBook<small>Pacific American School</small></span></a>
+      <a class="brand" href="#home" aria-label="Home"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 4v16M4 12h16"/></svg></span><span id="brand-label">CampusBook</span></a>
       <div class="header-actions">
         <button type="button" id="install" aria-label="Install CampusBook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M5 16v4h14v-4" /></svg></button>
         <a class="action" href="#requests" id="my-requests" aria-label="My requests"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4" width="12" height="17" rx="3"/><path d="M9 4V2h6v2M9 10h6M9 14h6"/></svg><span id="pending-count" class="nav-count" hidden></span></a>
@@ -36,6 +43,7 @@ import photos from '../room-photos.json';
     </div>
   </header>
   <main id="main" class="wrap" tabindex="-1">
+    <div id="server-connection" class="notice" role="status" hidden><span id="server-status"></span><button type="button" id="retry-server" hidden>Retry connection</button></div>
     <div id="connection" class="notice" role="status" hidden></div>
     <section id="start-screen" aria-labelledby="start-title">
       <div class="start-intro"><span class="school-name">Pacific American School</span><h1 id="start-title" tabindex="-1">Your campus.<br />Your space.</h1><p>Choose how you’d like to find a room.</p></div>
@@ -56,6 +64,8 @@ import photos from '../room-photos.json';
     <section id="floor-home" hidden aria-labelledby="home-title">
       <h1 id="home-title" class="visually-hidden" tabindex="-1">Campus map</h1>
       <p id="floor-status" class="visually-hidden" role="status" aria-live="polite"></p>
+      <div class="map-search"><label for="map-search">Find a room on this floor</label><input id="map-search" type="search" placeholder="Try C120 or art" autocomplete="off" aria-controls="map-results"/><div id="map-results" hidden></div><p id="map-search-status" role="status" aria-live="polite"></p></div>
+      <div class="map-tools" aria-label="Map controls"><button type="button" id="map-zoom-in" aria-label="Zoom in">+</button><button type="button" id="map-zoom-out" aria-label="Zoom out">−</button><span id="map-zoom-value">100%</span></div>
       <button type="button" id="fit-campus" aria-label="Fit campus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4M8 12h8m-4-4v8"/></svg></button>
       <div class="floor-grid">
         <FloorPlan floor={1} />
@@ -64,12 +74,14 @@ import photos from '../room-photos.json';
     </section>
     <section id="booking-screen" hidden aria-labelledby="booking-title">
       <div class="detail-heading">
-        <a id="booking-back" class="round-back" href="#home" aria-label="Home">‹</a>
+        <a id="booking-back" class="round-back" href="#home" aria-label="Home"><span aria-hidden="true">⌂</span><span class="home-word">Home</span></a>
         <div><p class="eyebrow" id="booking-floor"></p><h1 id="booking-title" tabindex="-1"></h1><p id="room-summary"></p><a id="room-context-back" href="#directory">Back to classrooms</a></div>
       </div>
+      <div class="preview-choice"><button type="button" id="toggle-room-3d" aria-pressed="false">View 3D</button><p>Optional illustrative scene. Booking works without it.</p></div>
       <div class="booking-layout">
         <figure id="room-preview" class="room-preview">
           <div id="room-preview-content"></div>
+          <div class="asset-feedback" id="room-asset-feedback" role="status" hidden><span>Loading 3D scene…</span><progress aria-label="3D model download"></progress><button type="button" id="retry-room-scene" hidden>Retry 3D</button></div>
           <div class="room-view-tools" hidden>
             <button type="button" id="room-look-reset" aria-label="Reset room view">↺</button>
             <span>Drag to look around</span>
@@ -95,18 +107,19 @@ import photos from '../room-photos.json';
           <button type="button" id="reset-draft" class="text-button">Start a new draft</button>
           </form>
           <p id="sign-in-required" class="note" hidden><a href="#requests">Sign in</a> to send a prototype request. You can still explore every room.</p>
-          <details class="teacher-help"><summary>Ask a teacher</summary><p>Ask your supervising teacher which space your group may use, its capacity, available times and who should approve the request. This app does not grant PAS access.</p></details>
+          <details class="teacher-help"><summary>Ask a teacher</summary><p>Ask your supervising teacher which space your group may use, its capacity, available times and who should approve the request. This app does not grant PAS access.</p><p><a href="./room-rule-checklist.csv" download>Download the room-rule checklist</a> for your teacher to confirm.</p></details>
           </div>
         </details>
       </div>
     </section>
     <section id="requests-screen" hidden aria-labelledby="requests-title">
-      <div class="detail-heading"><a class="round-back" href="#home" aria-label="Home">‹</a><div><p class="eyebrow">SHARED PROJECT PROTOTYPE</p><h1 id="requests-title" tabindex="-1">My requests</h1><p>Pending is not permission to enter. Approved here means approved in this project prototype, not by PAS.</p></div></div>
+      <div class="detail-heading"><a class="round-back" href="#home" aria-label="Home"><span aria-hidden="true">⌂</span><span class="home-word">Home</span></a><div><p class="eyebrow">SHARED PROJECT PROTOTYPE</p><h1 id="requests-title" tabindex="-1">My requests</h1><p>Pending is not permission to enter. Approved here means approved in this project prototype, not by PAS.</p></div></div>
       <div id="account-panel"></div>
       <p><a href="./evidence.html" class="evidence-link">Project sources, scope &amp; verification</a></p>
       <div id="view"></div>
     </section>
     <script type="application/json" id="room-data" set:html={JSON.stringify(rooms)} />
+    <script type="application/json" id="school-rules" set:html={JSON.stringify(schoolRules)} />
     <script type="application/json" id="photo-data" set:html={JSON.stringify(photos)} />
   </main>
   <dialog id="request-confirmation" aria-labelledby="confirmation-title">

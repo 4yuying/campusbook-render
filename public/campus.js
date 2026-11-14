@@ -1,4 +1,5 @@
 const rooms = new Map(JSON.parse(document.querySelector('#room-data').textContent).map(room => [room.id, room]));
+const schoolRules = JSON.parse(document.querySelector('#school-rules').textContent);
 const photos = JSON.parse(document.querySelector('#photo-data').textContent);
 const home = document.querySelector('#floor-home');
 const start = document.querySelector('#start-screen');
@@ -36,13 +37,16 @@ let navigation = 0;
 let pendingHash;
 
 async function api(path,{method='GET',body,retry}={}) {
-  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),12000);
+  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),method==='GET'?65000:12000);
+  const slow=method==='GET'?setTimeout(()=>setServerState('Connecting to the shared service. The free server may need about a minute to wake up.',false),1500):null;
   try {
     const response=await fetch(`/api/${path}`,{method,credentials:'same-origin',cache:'no-store',signal:controller.signal,headers:{'Content-Type':'application/json','X-CampusBook-Request':'1',...(retry?{'Idempotency-Key':retry}:{})},...(body?{body:JSON.stringify(body)}:{})});
-    const data=await response.json();if(!response.ok){const error=new Error(data.error??'Request failed. Refresh and retry.');error.status=response.status;if(response.status===401&&!['login','register'].includes(path)){authEpoch++;account=null;sharedRecords=[];fresh=false;renderAccount();renderRequests();if(activeRoom)updateBookingAccess()}throw error}return data;
-  } catch(error) {if(!error.status)throw new Error(method==='GET'?'Could not verify the shared records. Reconnect and refresh.':'Submission was not verified. Your draft is retained. Retry unchanged or check My requests before starting another.');throw error}
-  finally{clearTimeout(timer)}
+    const data=await response.json();if(!response.ok){const error=new Error(data.error??'Request failed. Refresh and retry.');error.status=response.status;if(response.status===401&&!['login','register'].includes(path)){authEpoch++;account=null;sharedRecords=[];fresh=false;renderAccount();renderRequests();if(activeRoom)updateBookingAccess()}throw error}if(method==='GET')setServerState('',false);return data;
+  } catch(error) {if(!error.status&&method==='GET')setServerState('Could not verify the connection. Your saved drafts are retained.',true);if(!error.status)throw new Error(method==='GET'?'Could not verify the shared records. Reconnect and refresh.':'Submission was not verified. Your draft is retained. Retry unchanged or check My requests before starting another.');throw error}
+  finally{clearTimeout(timer);clearTimeout(slow)}
 }
+function setServerState(message,retry){document.querySelector('#server-status').textContent=message;document.querySelector('#server-connection').hidden=!message;document.querySelector('#retry-server').hidden=!retry}
+document.querySelector('#retry-server').addEventListener('click',()=>{setServerState('Retrying the shared connection…',false);void restoreAccount()});
 function renderAccount() {
  const panel=document.querySelector('#account-panel');
  panel.innerHTML=account?`<div class="account-row"><p>Signed in as <strong>${escapeHtml(account.username)}</strong> · ${account.role==='reviewer'?'Prototype reviewer':'Student'}</p><button id="sign-out" type="button">Sign out</button></div>`:
@@ -60,7 +64,7 @@ function renderRequests() {
 async function refreshRequests() {
  if(!account)return;const epoch=authEpoch;try {const data=await api('requests');if(epoch!==authEpoch)return;if(data.user&&data.user.id!==account?.id){account=data.user;renderAccount();if(activeRoom)updateBookingAccess()}sharedRecords=data.requests;checkedAt=data.checkedAt;fresh=true;sharedError=''}catch(e){if(epoch!==authEpoch)return;fresh=false;sharedError=e.message;if(e.status===401){account=null;sharedRecords=[];renderAccount()}}renderRequests();
 }
-async function restoreAccount() {const epoch=authEpoch;let user;try{user=(await api('me')).user}catch{user=null}if(epoch!==authEpoch)return;account=user;renderAccount();if(account)await refreshRequests();else renderRequests();if(current==='booking')showBooking(activeRoom)}
+async function restoreAccount() {const epoch=authEpoch;let user;try{user=(await api('me')).user}catch{user=null}if(epoch!==authEpoch)return;account=user;renderAccount();if(account)await refreshRequests();else renderRequests();if(current==='booking')showBooking(activeRoom,true)}
 function updateConnection() {
  connection.hidden=navigator.onLine;connection.textContent=navigator.onLine?'':'Offline: drafts are not submitted; reservation status needs a fresh connection.';
  if(!navigator.onLine){fresh=false;renderRequests()}
@@ -147,7 +151,8 @@ function drawPreview(room, anchor) {
     caption.textContent = 'Floor-plan preview · Room photo coming later';
   }
 }
-function showBooking(room) {
+function showBooking(room,keepPreview=false) {
+  const existingPreview=keepPreview&&activeRoom?.id===room.id?booking.dataset.preview:null;
   activeRoom = room;
   const anchor = roomElement(room.id);
   markRoom(anchor);
@@ -159,7 +164,9 @@ function showBooking(room) {
   document.querySelector('#booking-action-title').textContent = room.requestable ? 'Request this room' : 'Room information';
   document.querySelector('#room-unavailable').hidden = room.requestable;
   updateBookingAccess();
-  document.querySelector('#room-facts').innerHTML = `<p><strong>${escapeHtml(room.code??room.name)} · Floor ${room.floor}</strong></p><p>Room use: ${escapeHtml(room.name)} — project-owner information.</p><p>Capacity: not confirmed. PAS booking eligibility: not confirmed.</p><p class="note">${room.requestable?'Enabled for project prototype requests only.':'Navigation only in this prototype.'} Furnishings are illustrative; ask a teacher about rules and suitability.</p>`;
+  const rule={...schoolRules.defaults,...schoolRules.rooms[room.id]};
+  const pending=value=>value==null?'Awaiting school confirmation':escapeHtml(value);
+  document.querySelector('#room-facts').innerHTML = `<p><strong>${escapeHtml(room.code??room.name)} · Floor ${room.floor}</strong></p><p>Room use: ${escapeHtml(room.name)} — project-owner information.</p><details class="rule-details"><summary>School rules · awaiting confirmation</summary><dl class="rule-facts"><div><dt>School eligibility</dt><dd>${pending(rule.eligibility)}</dd></div><div><dt>Capacity</dt><dd>${pending(rule.capacity)}</dd></div><div><dt>Available hours</dt><dd>${pending(rule.hours)}</dd></div><div><dt>Authorized reviewer</dt><dd>${pending(rule.reviewer)}</dd></div><div><dt>Confirmation source / date</dt><dd>${pending(rule.source)}${rule.confirmedAt?' · '+escapeHtml(rule.confirmedAt):''}</dd></div></dl></details><p class="note">${room.requestable?'Enabled for project prototype requests only.':'Navigation only in this prototype.'} Prototype approval does not grant school access.</p>`;
   document.querySelector('.booking-sheet').open = !room.requestable || bookingOrigin === '#directory';
   document.querySelector('#booking-prompt').textContent = room.requestable ? 'Choose a date and time' : 'Ask a teacher about access';
   form.reset();
@@ -175,8 +182,18 @@ function showBooking(room) {
   }
   drawPreview(room, anchor);
   document.querySelector('#room-preview-content').dataset.roomId = room.id;
-  document.dispatchEvent(new CustomEvent('campusbook:room', { detail: { id: room.id } }));
+  let retry3D=false;try{retry3D=sessionStorage.getItem('campusbook.retry3DRoom')===room.id;sessionStorage.removeItem('campusbook.retry3DRoom')}catch{}
+  setRoomPreview(retry3D||(existingPreview?existingPreview==='3d':bookingOrigin==='#map'));
 }
+function setRoomPreview(use3D){
+ booking.dataset.preview=use3D?'3d':'simple';
+ document.querySelector('.booking-sheet').open=!use3D;
+ const toggle=document.querySelector('#toggle-room-3d');toggle.textContent=use3D?'Use simple view':'View 3D';toggle.setAttribute('aria-pressed',String(use3D));
+ document.querySelector('#room-preview').hidden=!use3D;
+ if(use3D)document.dispatchEvent(new Event('campusbook:scene-request'));
+ document.dispatchEvent(new CustomEvent('campusbook:room',{detail:{id:activeRoom.id}}));
+}
+document.querySelector('#toggle-room-3d').addEventListener('click',()=>setRoomPreview(booking.dataset.preview!=='3d'));
 function selectFloor(floor) {
   activeFloor = floor;
   document.querySelectorAll('.floor-plan').forEach(plan => { plan.hidden = plan.id !== `floor-${floor}`; });
@@ -191,10 +208,11 @@ function updateScreen(route, focus) {
   start.hidden = current !== 'landing';
   directory.hidden = current !== 'directory';
   document.querySelector('.brand').setAttribute('aria-label',current==='landing'?'CampusBook':'Home');
+  document.querySelector('#brand-label').textContent=current==='landing'?'CampusBook':'Home';
   booking.hidden = current !== 'booking';
   requests.hidden = current !== 'requests';
   if (current === 'booking') showBooking(route.room);
-  if (current === 'home') selectFloor(route.stair ? route.floor : activeFloor);
+  if (current === 'home') {selectFloor(route.stair ? route.floor : activeFloor);document.dispatchEvent(new Event('campusbook:scene-request'));document.dispatchEvent(new Event('campusbook:map-visible'));}
   if (current === 'requests') { renderRequests();void refreshRequests(); }
   if (current === 'directory') filterDirectory();
   updateConnection();
@@ -247,7 +265,7 @@ async function routeTo(hash, { push = true, focus = true, stairLink = null } = {
     document.documentElement.style.setProperty('--origin-x', `${rect.width ? rect.x + rect.width/2 : innerWidth/2}px`);
     document.documentElement.style.setProperty('--origin-y', `${rect.height ? rect.y + rect.height/2 : innerHeight/2}px`);
   }
-  if (entering && !reducedMotion.matches) {
+  if (entering && current==='home' && !reducedMotion.matches) {
     const preparation={room:route.room,ready:Promise.resolve()};
     document.dispatchEvent(new CustomEvent('campusbook:prepare-room',{detail:preparation}));
     document.body.classList.add('approaching-room');
@@ -260,7 +278,7 @@ async function routeTo(hash, { push = true, focus = true, stairLink = null } = {
     document.documentElement.style.setProperty('--origin-x',`${rect.x+rect.width/2}px`);
     document.documentElement.style.setProperty('--origin-y',`${rect.y+rect.height/2}px`);
   }
-  document.documentElement.dataset.move = authorized ? (route.floor > activeFloor ? 'upstairs' : 'downstairs') : entering ? 'into-room' : leaving ? 'out-of-room' : 'between';
+  document.documentElement.dataset.move = authorized ? (route.floor > activeFloor ? 'upstairs' : 'downstairs') : entering && current==='home' ? 'into-room' : leaving ? 'out-of-room' : 'between';
   const update = () => {
     if (turn !== navigation) return;
     pendingHash = undefined;

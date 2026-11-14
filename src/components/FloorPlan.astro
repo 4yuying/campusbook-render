@@ -13,6 +13,7 @@ const ordinal = floor === 1 ? 'First' : 'Second';
     <div class="floor-number" aria-hidden="true">{String(floor).padStart(2, '0')}</div>
     <div><h2 id={`floor-title-${floor}`}>{ordinal} floor</h2><p>Tap a room · Use stairs to change floors</p></div>
   </div>
+  <div class="asset-feedback floor-asset-feedback" role="status" hidden><span>Loading campus scene…</span><progress aria-label="Campus model download"></progress><button type="button" class="retry-floor-scene" hidden>Retry 3D</button></div>
   <div class="plan-scroll">
     <svg class="plan-drawing" viewBox={planViewBox} aria-label={`${ordinal} floor plan, ${plan.rooms.length} selectable spaces`}>
       <defs><mask id={`stair-cut-${floor}`} maskUnits="userSpaceOnUse" x="0" y="0" width="860" height="1330"><rect width="860" height="1330" fill="white"/>{(buildingLayout[floor].stairHoles ?? []).map(hole=><rect x={hole.x} y={hole.y} width={hole.width} height={hole.height} fill="black"/>)}</mask></defs>
@@ -47,6 +48,7 @@ const ordinal = floor === 1 ? 'First' : 'Second';
           </a>
         );
       })}
+      <g class="plan-zones" aria-hidden="true">{['M','C','S','A','E'].map(wing=>{const group=plan.rooms.filter(r=>(r.code??'').endsWith(' '+wing));if(!group.length)return null;const x=group.reduce((n,r)=>n+r.labelX,0)/group.length,y=group.reduce((n,r)=>n+r.labelY,0)/group.length;return <g transform={`translate(${x} ${y})`}><rect x="-55" y="-22" width="110" height="44" rx="15"/><text text-anchor="middle" dominant-baseline="central">{wing} wing</text></g>})}</g>
       <g class="plan-staircases">
         {landings.map(stair => <a tabindex="0" class="plan-stair" href={`#floor/${floor === 1 ? 2 : 1}/${stair.id}`} data-stair-id={stair.id} data-x={stair.x} data-y={stair.y} data-angle={stair.angle} data-floor={floor} aria-label={`${floor === 1 ? 'Go upstairs to floor 2' : 'Go downstairs to floor 1'}, ${stair.location}`}>
           <title>{floor === 1 ? 'Up to 2F' : 'Down to 1F'} · {stair.location}</title>

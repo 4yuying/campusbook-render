@@ -9,7 +9,7 @@ const worker = new URL('sw.js', root);
 const paths = (await readdir(root, { recursive: true, withFileTypes: true }))
   .filter(entry => entry.isFile() && entry.name !== 'sw.js')
   .map(entry => relative(fileURLToPath(root), join(entry.parentPath, entry.name)))
-  .filter(path => !path.startsWith('models/') || /^models\/spatial\/campus-floor-[12]-[a-f0-9]+\.glb$/.test(path))
+  .filter(path => !path.startsWith('models/') && !/^_astro\/environment\./.test(path))
   .sort();
 const hash = createHash('sha256');
 for (const path of paths) hash.update(path).update(await readFile(new URL(path, root)));

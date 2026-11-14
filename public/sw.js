@@ -10,7 +10,7 @@ self.addEventListener('fetch',event=>{
   if(event.request.method!=='GET')return;
   if(event.request.mode==='navigate'&&event.request.url.startsWith(self.registration.scope)){
     event.respondWith(fetch(event.request).catch(()=>caches.open(cacheName).then(c=>c.match('./index.html'))));
-  }else if(event.request.url.startsWith(new URL('./models/spatial/room-',self.registration.scope).href)&&new URL(event.request.url).pathname.endsWith('.glb')){
+  }else if((event.request.url.startsWith(new URL('./models/spatial/',self.registration.scope).href)&&new URL(event.request.url).pathname.endsWith('.glb'))||(event.request.url.startsWith(new URL('./_astro/environment.',self.registration.scope).href)&&new URL(event.request.url).pathname.endsWith('.js'))){
     event.respondWith(caches.open(cacheName).then(async c=>{const cached=await c.match(event.request);if(cached)return cached;const response=await fetch(event.request);if(response.ok)await c.put(event.request,response.clone());return response}));
   }else if(urls.has(event.request.url)){
     event.respondWith(caches.open(cacheName).then(async c=>(await c.match(event.request,{ignoreVary:true}))||fetch(event.request)));

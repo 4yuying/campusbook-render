@@ -1,0 +1,12 @@
+{
+  "status": "awaiting-school-confirmation",
+  "defaults": {
+    "eligibility": null,
+    "capacity": null,
+    "hours": null,
+    "reviewer": null,
+    "source": null,
+    "confirmedAt": null
+  },
+  "rooms": {}
+}
