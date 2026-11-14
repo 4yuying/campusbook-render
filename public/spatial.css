@@ -86,3 +86,5 @@ body[data-screen="booking"]:has(#booking-screen[data-preview="simple"]){overflow
 @media(max-width:360px){#booking-screen[data-preview="simple"]{padding:95px 14px 30px}.rule-facts>div{grid-template-columns:1fr;gap:2px}.map-search{left:12px;width:calc(100% - 24px)}.spatial-hint{display:none}.round-back:has(.home-word){min-width:78px;padding-inline:10px}.home-word{font-size:11px!important}}
 #booking-screen[data-preview="simple"],#booking-screen[data-preview="simple"] .booking-layout{position:relative;inset:auto}
 .rule-details{margin:16px 0;border:1px solid #d9e3eb;border-radius:14px;padding:0 12px}.rule-details summary{min-height:44px;display:flex;align-items:center;font-size:12px;color:#365269;cursor:pointer}.rule-details summary::after{content:'+';margin-left:auto;font-size:18px}.rule-details[open] summary::after{content:'−'}.rule-details .rule-facts{margin-top:4px}
+/* Keep the current screen interactive while its transition snapshot fades. */
+::view-transition,::view-transition-group(root),::view-transition-old(root),::view-transition-new(root){pointer-events:none}
