@@ -117,6 +117,10 @@ function drawPreview(room, anchor) {
 
   function renderPlan() {
     const svg = anchor.closest('svg').cloneNode(true);
+    svg.classList.remove('plan-drawing');
+    svg.classList.add('room-plan-preview');
+    svg.querySelectorAll('.room-label,.plaza-label,.stair-text').forEach(label=>label.removeAttribute('transform'));
+    svg.querySelector('.plan-zones')?.remove();
     svg.setAttribute('aria-hidden', 'true');
     const selected = svg.querySelector(`[data-room-id="${CSS.escape(room.id)}"]`);
     const tag = selected.querySelector('.room-tag');

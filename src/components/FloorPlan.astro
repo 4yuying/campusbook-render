@@ -43,8 +43,10 @@ const ordinal = floor === 1 ? 'First' : 'Second';
             <title>{fullLabel}</title>
             {room.footprint && <rect class="room-footprint" x={room.footprint.x} y={room.footprint.y} width={room.footprint.width} height={room.footprint.height} rx="5" />}
             {(room.x !== room.labelX || room.y !== room.labelY) && <path class="room-leader" d={`M${room.x} ${room.y} L${room.labelX} ${room.labelY}`} />}
+            <g class="room-label" data-label-x={room.labelX} data-label-y={room.labelY} data-label-width={w} data-label-height={h}>
             <rect class="room-tag" x={room.labelX-w/2} y={room.labelY-h/2} width={w} height={h} rx="7" />
             <text class="room-text" x={room.labelX} y={room.labelY}>{label}</text>
+            </g>
           </a>
         );
       })}

@@ -8,9 +8,23 @@ export function mountSceneGestures(){
  function searchRooms(){const plan=active();if(!plan)return;const floor=Number(plan.id.slice(-1)),term=normalize(search.value.trim());results.replaceChildren();results.hidden=!term;if(!term){status.textContent='';return}const found=allRooms.filter(r=>r.floor===floor&&matches(r,term));for(const room of found.slice(0,8)){const button=document.createElement('button');button.type='button';button.textContent=`${room.code??room.name} · ${room.name}`;button.addEventListener('click',()=>{states.get(plan).locate(room.id);results.hidden=true;status.textContent=`Located ${room.code??room.name} on floor ${floor}. Tap its label to open.`});results.append(button)}status.textContent=found.length?`${found.length} ${found.length===1?'room':'rooms'} on this floor${found.length>8?' · refine your search':''}`:'No match on this floor. Use the stairs to search the other floor.';}
  for(const plan of document.querySelectorAll('.floor-plan')){
   const surface=plan.querySelector('.plan-scroll'),drawing=plan.querySelector('svg');const state={zoom:1,x:0,y:0};
-  const points=new Map();let drag,pinch,blockUntil=0;
+  const points=new Map();let drag,pinch,blockUntil=0,lastDesktop;
+  function orientLabels(desktop){
+   if(lastDesktop===desktop)return;lastDesktop=desktop;plan.dataset.orientation=desktop?'landscape':'portrait';
+   for(const group of drawing.querySelectorAll('.room-label')){
+    const x=Number(group.dataset.labelX),y=Number(group.dataset.labelY),text=group.querySelector('text'),tag=group.querySelector('rect');
+    const width=desktop?Math.max(32,text.textContent.length*9+12):Number(group.dataset.labelWidth),height=desktop?26:Number(group.dataset.labelHeight);
+    group.setAttribute('transform',desktop?`rotate(90 ${x} ${y})`:'');tag.setAttribute('x',x-width/2);tag.setAttribute('y',y-height/2);tag.setAttribute('width',width);tag.setAttribute('height',height);text.style.fontSize=desktop?'16px':'';
+   }
+   for(const text of drawing.querySelectorAll('.plaza-label,.stair-text')){
+    if(!text.dataset.baseX){text.dataset.baseX=text.getAttribute('x');text.dataset.baseY=text.getAttribute('y')}
+    const stair=text.classList.contains('stair-text'),x=Number(text.dataset.baseX)+(desktop&&stair?43:0),y=Number(text.dataset.baseY)-(desktop&&stair?43:0);
+    text.setAttribute('x',x);text.setAttribute('y',y);text.setAttribute('transform',desktop?`rotate(90 ${x} ${y})`:'');
+   }
+   for(const group of drawing.querySelectorAll('.plan-zones>g')){if(!group.dataset.baseTransform)group.dataset.baseTransform=group.getAttribute('transform');group.setAttribute('transform',group.dataset.baseTransform+(desktop?' rotate(90)':''))}
+  }
   const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
-  function apply(){const mx=Math.max(14,(drawing.clientWidth*state.zoom-innerWidth)/2+24),my=Math.max(25,(drawing.clientHeight*state.zoom-(innerHeight-180))/2+55);state.x=clamp(state.x,-mx,mx);state.y=clamp(state.y,-my,my);plan.style.setProperty('--scene-zoom',String(state.zoom));plan.style.setProperty('--scene-x',state.x+'px');plan.style.setProperty('--scene-y',state.y+'px');plan.dataset.zoom=state.zoom.toFixed(2);plan.dataset.labels=innerWidth<900&&state.zoom<1.6?'overview':'rooms';if(!plan.hidden){document.querySelector('#map-zoom-value').textContent=Math.round(state.zoom*100)+'%';document.querySelector('#map-zoom-in').disabled=state.zoom>=4.5;document.querySelector('#map-zoom-out').disabled=state.zoom<=1}}
+  function apply(){const desktop=innerWidth>=900;orientLabels(desktop);const visualWidth=desktop?drawing.clientHeight:drawing.clientWidth,visualHeight=desktop?drawing.clientWidth:drawing.clientHeight;const mx=Math.max(14,(visualWidth*state.zoom-innerWidth)/2+24),my=Math.max(25,(visualHeight*state.zoom-(innerHeight-180))/2+55);state.x=clamp(state.x,-mx,mx);state.y=clamp(state.y,-my,my);plan.style.setProperty('--scene-zoom',String(state.zoom));plan.style.setProperty('--scene-x',state.x+'px');plan.style.setProperty('--scene-y',state.y+'px');plan.dataset.zoom=state.zoom.toFixed(2);plan.dataset.labels=innerWidth<900&&state.zoom<1.6?'overview':'rooms';if(!plan.hidden){document.querySelector('#map-zoom-value').textContent=Math.round(state.zoom*100)+'%';document.querySelector('#map-zoom-in').disabled=state.zoom>=4.5;document.querySelector('#map-zoom-out').disabled=state.zoom<=1}}
   function zoom(mult){state.zoom=clamp(state.zoom*mult,1,4.5);apply()}
   function locate(id){plan.querySelectorAll('.is-located').forEach(e=>e.classList.remove('is-located'));const anchor=[...plan.querySelectorAll('.plan-room')].find(e=>e.dataset.roomId===id);if(!anchor)return;state.zoom=Math.max(2.5,state.zoom);state.x=state.y=0;anchor.classList.add('is-located');apply();const r=anchor.querySelector('.room-tag').getBoundingClientRect();state.x+=innerWidth/2-(r.left+r.width/2);state.y+=(innerHeight+180)/2-(r.top+r.height/2);apply();anchor.focus({preventScroll:true})}
   states.set(plan,{apply,zoom,locate});
