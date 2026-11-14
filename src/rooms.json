@@ -18,7 +18,7 @@
     "name": "Robotics Workshop",
     "floor": 1,
     "type": "Robotics classroom",
-    "requestable": false,
+    "requestable": true,
     "point": [
       300,
       792
@@ -31,7 +31,7 @@
     "name": "Robotics Workshop",
     "floor": 1,
     "type": "Robotics classroom",
-    "requestable": false,
+    "requestable": true,
     "point": [
       369,
       792
@@ -44,7 +44,7 @@
     "name": "Robotics Workshop",
     "floor": 1,
     "type": "Robotics classroom",
-    "requestable": false,
+    "requestable": true,
     "point": [
       434,
       792
@@ -57,7 +57,7 @@
     "name": "Robotics Workshop",
     "floor": 1,
     "type": "Robotics classroom",
-    "requestable": false,
+    "requestable": true,
     "point": [
       499,
       792
@@ -70,7 +70,7 @@
     "name": "Robotics Workshop",
     "floor": 1,
     "type": "Robotics classroom",
-    "requestable": false,
+    "requestable": true,
     "point": [
       580,
       792
@@ -83,7 +83,7 @@
     "name": "Exam Room",
     "floor": 1,
     "type": "Exam classroom",
-    "requestable": false,
+    "requestable": true,
     "point": [
       415,
       661
@@ -96,7 +96,7 @@
     "name": "Exam Room",
     "floor": 1,
     "type": "Exam classroom",
-    "requestable": false,
+    "requestable": true,
     "point": [
       518,
       661
@@ -109,7 +109,7 @@
     "name": "Exam Room",
     "floor": 1,
     "type": "Exam classroom",
-    "requestable": false,
+    "requestable": true,
     "point": [
       709,
       661
@@ -122,7 +122,7 @@
     "name": "Exam Room",
     "floor": 1,
     "type": "Exam classroom",
-    "requestable": false,
+    "requestable": true,
     "point": [
       812,
       661
@@ -135,7 +135,7 @@
     "name": "Exam Room",
     "floor": 1,
     "type": "Exam classroom",
-    "requestable": false,
+    "requestable": true,
     "point": [
       693,
       792
@@ -148,7 +148,7 @@
     "name": "Exam Room",
     "floor": 1,
     "type": "Exam classroom",
-    "requestable": false,
+    "requestable": true,
     "point": [
       758,
       792
@@ -161,7 +161,7 @@
     "name": "Exam Room",
     "floor": 1,
     "type": "Exam classroom",
-    "requestable": false,
+    "requestable": true,
     "point": [
       825,
       792
@@ -278,7 +278,7 @@
     "name": "Kindergarten Classroom",
     "floor": 1,
     "type": "Kindergarten learning and play",
-    "requestable": false,
+    "requestable": true,
     "point": [
       993,
       397
@@ -291,7 +291,7 @@
     "name": "Kindergarten Classroom",
     "floor": 1,
     "type": "Kindergarten learning and play",
-    "requestable": false,
+    "requestable": true,
     "point": [
       986,
       315
@@ -304,7 +304,7 @@
     "name": "Kindergarten Classroom",
     "floor": 1,
     "type": "Kindergarten learning and play",
-    "requestable": false,
+    "requestable": true,
     "point": [
       985,
       253
@@ -317,7 +317,7 @@
     "name": "Kindergarten Classroom",
     "floor": 1,
     "type": "Kindergarten learning and play",
-    "requestable": false,
+    "requestable": true,
     "point": [
       999,
       179
@@ -330,7 +330,7 @@
     "name": "Kindergarten Classroom",
     "floor": 1,
     "type": "Kindergarten learning and play",
-    "requestable": false,
+    "requestable": true,
     "point": [
       1082,
       179
@@ -343,7 +343,7 @@
     "name": "Kindergarten Classroom",
     "floor": 1,
     "type": "Kindergarten learning and play",
-    "requestable": false,
+    "requestable": true,
     "point": [
       1215,
       179
@@ -356,7 +356,7 @@
     "name": "Kindergarten Classroom",
     "floor": 1,
     "type": "Kindergarten learning and play",
-    "requestable": false,
+    "requestable": true,
     "point": [
       1221,
       278
@@ -369,7 +369,7 @@
     "name": "Kindergarten Classroom",
     "floor": 1,
     "type": "Kindergarten learning and play",
-    "requestable": false,
+    "requestable": true,
     "point": [
       1221,
       321
@@ -408,7 +408,7 @@
     "name": "Music Room",
     "floor": 1,
     "type": "Music classroom",
-    "requestable": false,
+    "requestable": true,
     "point": [
       705,
       278
@@ -421,7 +421,7 @@
     "name": "Dance Room",
     "floor": 1,
     "type": "Dance classroom",
-    "requestable": false,
+    "requestable": true,
     "point": [
       815,
       278
@@ -434,7 +434,7 @@
     "name": "Podcast Studio",
     "floor": 1,
     "type": "Podcast recording studio",
-    "requestable": false,
+    "requestable": true,
     "point": [
       718,
       383
@@ -447,7 +447,7 @@
     "name": "Rock Band Room",
     "floor": 1,
     "type": "Band rehearsal room",
-    "requestable": false,
+    "requestable": true,
     "point": [
       824,
       382
@@ -525,7 +525,7 @@
     "name": "Art Room",
     "floor": 1,
     "type": "Art and exhibition space",
-    "requestable": false,
+    "requestable": true,
     "point": [
       126,
       365
@@ -629,7 +629,7 @@
     "name": "Art Room",
     "floor": 1,
     "type": "Art and exhibition space",
-    "requestable": false,
+    "requestable": true,
     "point": [
       126,
       255
@@ -733,7 +733,7 @@
     "name": "Classroom",
     "floor": 2,
     "type": "Classroom",
-    "requestable": false,
+    "requestable": true,
     "point": [
       302,
       808
@@ -746,7 +746,7 @@
     "name": "Classroom",
     "floor": 2,
     "type": "Classroom",
-    "requestable": false,
+    "requestable": true,
     "point": [
       372,
       808
@@ -759,7 +759,7 @@
     "name": "Classroom",
     "floor": 2,
     "type": "Classroom",
-    "requestable": false,
+    "requestable": true,
     "point": [
       438,
       808
@@ -772,7 +772,7 @@
     "name": "Classroom",
     "floor": 2,
     "type": "Classroom",
-    "requestable": false,
+    "requestable": true,
     "point": [
       506,
       808
@@ -785,7 +785,7 @@
     "name": "Classroom",
     "floor": 2,
     "type": "Classroom",
-    "requestable": false,
+    "requestable": true,
     "point": [
       588,
       808
@@ -798,7 +798,7 @@
     "name": "Large Classroom",
     "floor": 2,
     "type": "Large Classroom",
-    "requestable": false,
+    "requestable": true,
     "point": [
       419,
       674
@@ -811,7 +811,7 @@
     "name": "Large Classroom",
     "floor": 2,
     "type": "Large Classroom",
-    "requestable": false,
+    "requestable": true,
     "point": [
       525,
       674
@@ -824,7 +824,7 @@
     "name": "Large Classroom",
     "floor": 2,
     "type": "Large Classroom",
-    "requestable": false,
+    "requestable": true,
     "point": [
       721,
       674
@@ -837,7 +837,7 @@
     "name": "Large Classroom",
     "floor": 2,
     "type": "Large Classroom",
-    "requestable": false,
+    "requestable": true,
     "point": [
       827,
       674
@@ -850,7 +850,7 @@
     "name": "Classroom",
     "floor": 2,
     "type": "Classroom",
-    "requestable": false,
+    "requestable": true,
     "point": [
       704,
       808
@@ -863,7 +863,7 @@
     "name": "Classroom",
     "floor": 2,
     "type": "Classroom",
-    "requestable": false,
+    "requestable": true,
     "point": [
       771,
       808
@@ -876,7 +876,7 @@
     "name": "Classroom",
     "floor": 2,
     "type": "Classroom",
-    "requestable": false,
+    "requestable": true,
     "point": [
       840,
       808
@@ -889,7 +889,7 @@
     "name": "Large Classroom",
     "floor": 2,
     "type": "Large Classroom",
-    "requestable": false,
+    "requestable": true,
     "point": [
       1019,
       674
@@ -902,7 +902,7 @@
     "name": "Large Classroom",
     "floor": 2,
     "type": "Large Classroom",
-    "requestable": false,
+    "requestable": true,
     "point": [
       1122,
       674
@@ -915,7 +915,7 @@
     "name": "Classroom",
     "floor": 2,
     "type": "Classroom",
-    "requestable": false,
+    "requestable": true,
     "point": [
       955,
       808
@@ -928,7 +928,7 @@
     "name": "Classroom",
     "floor": 2,
     "type": "Classroom",
-    "requestable": false,
+    "requestable": true,
     "point": [
       1038,
       808
@@ -941,7 +941,7 @@
     "name": "Classroom",
     "floor": 2,
     "type": "Classroom",
-    "requestable": false,
+    "requestable": true,
     "point": [
       1103,
       808
@@ -954,7 +954,7 @@
     "name": "Classroom",
     "floor": 2,
     "type": "Classroom",
-    "requestable": false,
+    "requestable": true,
     "point": [
       1172,
       808
@@ -967,7 +967,7 @@
     "name": "Classroom",
     "floor": 2,
     "type": "Classroom",
-    "requestable": false,
+    "requestable": true,
     "point": [
       1239,
       808
@@ -1097,7 +1097,7 @@
     "name": "Elementary Classroom",
     "floor": 2,
     "type": "Elementary Classroom",
-    "requestable": false,
+    "requestable": true,
     "point": [
       1123,
       394
@@ -1110,7 +1110,7 @@
     "name": "Elementary Classroom",
     "floor": 2,
     "type": "Elementary Classroom",
-    "requestable": false,
+    "requestable": true,
     "point": [
       1023,
       394
@@ -1123,7 +1123,7 @@
     "name": "Elementary Classroom",
     "floor": 2,
     "type": "Elementary Classroom",
-    "requestable": false,
+    "requestable": true,
     "point": [
       1007,
       312
@@ -1136,7 +1136,7 @@
     "name": "Elementary Classroom",
     "floor": 2,
     "type": "Elementary Classroom",
-    "requestable": false,
+    "requestable": true,
     "point": [
       1005,
       203
@@ -1149,7 +1149,7 @@
     "name": "Elementary Classroom",
     "floor": 2,
     "type": "Elementary Classroom",
-    "requestable": false,
+    "requestable": true,
     "point": [
       1091,
       194
@@ -1162,7 +1162,7 @@
     "name": "Elementary Classroom",
     "floor": 2,
     "type": "Elementary Classroom",
-    "requestable": false,
+    "requestable": true,
     "point": [
       1256,
       188
@@ -1175,7 +1175,7 @@
     "name": "Elementary Classroom",
     "floor": 2,
     "type": "Elementary Classroom",
-    "requestable": false,
+    "requestable": true,
     "point": [
       1240,
       313
@@ -1188,7 +1188,7 @@
     "name": "Elementary Classroom",
     "floor": 2,
     "type": "Elementary Classroom",
-    "requestable": false,
+    "requestable": true,
     "point": [
       1240,
       394
@@ -1266,7 +1266,7 @@
     "name": "Art Studio",
     "floor": 2,
     "type": "Art Studio",
-    "requestable": false,
+    "requestable": true,
     "point": [
       772,
       363
@@ -1292,7 +1292,7 @@
     "name": "Biology Lab",
     "floor": 2,
     "type": "Biology Lab",
-    "requestable": false,
+    "requestable": true,
     "point": [
       515,
       319
@@ -1305,7 +1305,7 @@
     "name": "Chemistry Lab",
     "floor": 2,
     "type": "Chemistry Lab",
-    "requestable": false,
+    "requestable": true,
     "point": [
       523,
       211
@@ -1318,7 +1318,7 @@
     "name": "Plastic Recycling Workshop",
     "floor": 2,
     "type": "Plastic Recycling Workshop",
-    "requestable": false,
+    "requestable": true,
     "point": [
       424,
       192
@@ -1331,7 +1331,7 @@
     "name": "Physics Lab",
     "floor": 2,
     "type": "Physics Lab",
-    "requestable": false,
+    "requestable": true,
     "point": [
       324,
       208
@@ -1344,7 +1344,7 @@
     "name": "Computer Classroom",
     "floor": 2,
     "type": "Computer Classroom",
-    "requestable": false,
+    "requestable": true,
     "point": [
       330,
       312
@@ -1380,9 +1380,9 @@
   {
     "id": "floor-2-106-209",
     "code": "206 M",
-    "name": "Head of School\u2019s Office",
+    "name": "Head of School’s Office",
     "floor": 2,
-    "type": "Head of School\u2019s Office",
+    "type": "Head of School’s Office",
     "requestable": false,
     "point": [
       106,
@@ -1409,7 +1409,7 @@
     "name": "Meeting Room 4",
     "floor": 2,
     "type": "Meeting Room 4",
-    "requestable": false,
+    "requestable": true,
     "point": [
       119,
       358
@@ -1461,7 +1461,7 @@
     "name": "Floating Box I",
     "floor": 2,
     "type": "Floating Box I",
-    "requestable": false,
+    "requestable": true,
     "point": [
       618,
       876
@@ -1474,7 +1474,7 @@
     "name": "Floating Box II",
     "floor": 2,
     "type": "Floating Box II",
-    "requestable": false,
+    "requestable": true,
     "point": [
       906,
       872

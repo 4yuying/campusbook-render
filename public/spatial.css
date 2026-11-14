@@ -99,3 +99,7 @@ body[data-screen="booking"]:has(#booking-screen[data-preview="simple"]){overflow
 #map-search-panel{top:calc(136px + env(safe-area-inset-top,0px));left:18px;width:min(320px,calc(100% - 36px))}
 @media(min-width:900px){#toggle-map-search{top:88px;left:26px}#map-search-panel{top:88px;left:84px}.floor-plan[data-orientation="landscape"] .room-leader:not(.desktop-label-leader){display:none}.desktop-label-leader{stroke:#6a7d8d;stroke-width:1;opacity:.7}}
 @media(max-width:360px){#toggle-map-search{left:12px}#map-search-panel{left:12px;width:calc(100% - 24px)}}
+
+/* Direct classroom booking stays separate from map search. */
+#direct-booking{display:none}
+@media(min-width:900px){#direct-booking{position:absolute;display:grid;place-items:center;left:26px;top:146px;z-index:8;width:46px;height:46px;padding:12px;border-radius:50%;background:#293f55cb;color:#fff;border:1px solid #ffffff80;box-shadow:0 6px 20px #21384b25;backdrop-filter:blur(20px)}#direct-booking svg{display:block;width:22px;height:22px}#direct-booking:hover{background:#456783;transform:translateY(-2px)}#direct-booking:focus-visible{outline:3px solid #d7a65b;outline-offset:4px}}
