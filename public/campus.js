@@ -24,6 +24,7 @@ const escapeHtml = value => String(value).replace(/[&<>"']/g, char => ({
   '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;',
 }[char]));
 const statuses = { pending: 'Pending', approved: 'Approved', declined: 'Declined', cancelled: 'Cancelled' };
+let schoolAuth={schoolOnly:true,googleReady:false},occupancy=[],occupancyError='',occupancyChecked=null;
 let current = 'landing';
 let activeRoom;
 let lastRoom;
@@ -47,7 +48,12 @@ async function api(path,{method='GET',body,retry}={}) {
 }
 function setServerState(message,retry){document.querySelector('#server-status').textContent=message;document.querySelector('#server-connection').hidden=!message;document.querySelector('#retry-server').hidden=!retry}
 document.querySelector('#retry-server').addEventListener('click',()=>{setServerState('Retrying the shared connection…',false);void restoreAccount()});
+function googleSignInMarkup(){return '<p>Sign in with your <strong>@pacificamerican.org</strong> Google account to book a classroom.</p><button type="button" class="google-start primary">Continue with Google</button><div class="google-button"></div><p class="note"><a href="./privacy.html">Privacy</a></p><p class="google-error error" role="alert"></p>'}
 function renderAccount() {
+ const school=document.querySelector('#school-auth');
+ if(school)school.innerHTML=account?`<p>Signed in as <strong>${escapeHtml(account.email??account.username)}</strong></p><button type="button" id="home-sign-out">Sign out</button>`:googleSignInMarkup();
+ if(schoolAuth.schoolOnly){document.querySelector('#account-panel').innerHTML=account?`<p>Signed in as <strong>${escapeHtml(account.email)}</strong></p><button type="button" id="sign-out">Sign out</button>`:googleSignInMarkup();renderOccupancy();return;}
+
  const panel=document.querySelector('#account-panel');
  panel.innerHTML=account?`<div class="account-row"><p>Signed in as <strong>${escapeHtml(account.username)}</strong> · ${account.role==='reviewer'?'Prototype reviewer':'Student'}</p><button id="sign-out" type="button">Sign out</button></div>`:
  `<form id="account-form" class="account-form"><h2>Sign in to the project prototype</h2><p class="note">Use a separate prototype password. This is not school SSO. New accounts are students; reviewer access is assigned separately.</p><label>Username<input name="username" autocomplete="username" required minlength="3" maxlength="32" pattern="[a-zA-Z0-9_.-]+" /></label><label>Password<input name="password" type="password" autocomplete="current-password" required minlength="12" maxlength="128" /></label><p id="auth-error" role="alert"></p><div class="dialog-actions"><button type="submit" name="action" value="login" class="primary">Sign in</button><button type="submit" name="action" value="register">Create student account</button></div></form>`;
@@ -56,7 +62,7 @@ function renderRequests() {
  const count=document.querySelector('#pending-count');const pending=sharedRecords.filter(r=>r.status==='pending');count.hidden=!account||!pending.length;count.textContent=String(pending.length);
  const view=document.querySelector('#view');
  if(!account){view.innerHTML='<p class="note">Sign in to view your own requests. Shared records are never read from device-only practice data.</p>';return}
- const cards=sharedRecords.map(r=>`<article class="request-row" data-record-id="${escapeHtml(r.id)}"><div><h3>${escapeHtml(rooms.get(r.room)?.name??'Room')} · ${escapeHtml(rooms.get(r.room)?.code??r.room)}</h3><p>${escapeHtml(r.date)} · ${escapeHtml(r.start)}–${escapeHtml(r.end)} · ${escapeHtml(r.size)} people</p>${account.role==='reviewer'?`<p>Requester: ${escapeHtml(r.requester??account.username)}</p>`:''}<p>${escapeHtml(r.purpose)}</p><p class="note">${r.status==='pending'?'Waiting for review. The room is not reserved.':r.status==='approved'?'Approved in this project prototype. Confirm school permission with a teacher before using the space.':r.status==='declined'?'Declined: '+escapeHtml(r.reason):'Cancelled. This request no longer reserves a prototype time.'}</p><p class="note">Request ${escapeHtml(r.id.slice(0,8))} · Updated ${escapeHtml(new Date(r.updated_at).toLocaleString())}</p>
+ const cards=sharedRecords.map(r=>`<article class="request-row" data-record-id="${escapeHtml(r.id)}"><div><h3>${escapeHtml(rooms.get(r.room)?.name??'Room')} · ${escapeHtml(rooms.get(r.room)?.code??r.room)}</h3><p>${escapeHtml(r.date)} · ${escapeHtml(r.start)}–${escapeHtml(r.end)} · ${escapeHtml(r.size)} people</p>${account.role==='reviewer'?`<p>Requester: ${escapeHtml(r.requester??account.username)}</p>`:''}<p>${escapeHtml(r.purpose)}</p><p class="note">${r.status==='pending'?'Time held pending review. This is not permission to enter.':r.status==='approved'?'Approved in this project prototype. Confirm school permission with a teacher before using the space.':r.status==='declined'?'Declined: '+escapeHtml(r.reason):'Cancelled. This request no longer reserves a prototype time.'}</p><p class="note">Request ${escapeHtml(r.id.slice(0,8))} · Updated ${escapeHtml(new Date(r.updated_at).toLocaleString())}</p>
  ${fresh&&navigator.onLine&&account.role==='reviewer'&&r.status==='pending'?`<div class="review-actions"><label>Reason if declining<textarea data-reason maxlength="300" rows="2"></textarea></label><button type="button" data-action="approve" data-id="${escapeHtml(r.id)}" data-version="${r.version}">Approve</button><button type="button" data-action="decline" data-id="${escapeHtml(r.id)}" data-version="${r.version}">Decline</button></div>`:''}
  ${fresh&&navigator.onLine&&r.canCancel?`<button type="button" data-action="cancel" data-id="${escapeHtml(r.id)}" data-version="${r.version}">Cancel my request</button>`:''}</div><span class="badge ${escapeHtml(r.status)}">${fresh?'':'Last known '}${statuses[r.status]??'Unknown'}</span></article>`).join('');
  view.innerHTML=`${receipt?`<p class="inline-message" role="status">${escapeHtml(receipt)}</p>`:''}<div class="request-tools"><p class="note">${fresh?'Checked against shared records at '+escapeHtml(new Date(checkedAt).toLocaleTimeString()):'Not freshly verified. Cached status is not a current confirmation.'}</p><button type="button" id="refresh-requests">Refresh status</button></div>${sharedError?`<p class="error" role="alert">${escapeHtml(sharedError)}</p>`:''}${cards?`<div class="request-list">${cards}</div>`:'<p>No shared requests yet. <a href="#directory">Choose a room</a>.</p>'}`;
@@ -64,10 +70,33 @@ function renderRequests() {
 async function refreshRequests() {
  if(!account)return;const epoch=authEpoch;try {const data=await api('requests');if(epoch!==authEpoch)return;if(data.user&&data.user.id!==account?.id){account=data.user;renderAccount();if(activeRoom)updateBookingAccess()}sharedRecords=data.requests;checkedAt=data.checkedAt;fresh=true;sharedError=''}catch(e){if(epoch!==authEpoch)return;fresh=false;sharedError=e.message;if(e.status===401){account=null;sharedRecords=[];renderAccount()}}renderRequests();
 }
-async function restoreAccount() {const epoch=authEpoch;let user;try{user=(await api('me')).user}catch{user=null}if(epoch!==authEpoch)return;account=user;renderAccount();if(account)await refreshRequests();else renderRequests();if(current==='booking')showBooking(activeRoom,true)}
+let gisScript;
+async function beginGoogle(button){
+ const container=button.parentElement,error=container.querySelector('.google-error');button.disabled=true;error.textContent='';
+ try{
+  const {clientId,nonce}=await api('auth/google/start',{method:'POST',body:{}});
+  if(!gisScript)gisScript=new Promise((resolve,reject)=>{const s=document.createElement('script');s.src='https://accounts.google.com/gsi/client';s.async=true;s.onload=resolve;s.onerror=()=>{gisScript=null;s.remove();reject(new Error('Google sign-in could not load. Check your connection and try again.'))};document.head.append(s)});
+  await gisScript;
+  google.accounts.id.initialize({client_id:clientId,nonce,hd:'pacificamerican.org',auto_select:false,callback:async response=>{
+   try{const result=await api('auth/google',{method:'POST',body:{credential:response.credential}});account=result.user;authEpoch++;sharedRecords=[];renderAccount();await refreshRequests();await refreshOccupancy();if(activeRoom)updateBookingAccess()}
+   catch(e){error.textContent=e.message;button.hidden=false;button.disabled=false;container.querySelector('.google-button').replaceChildren()}
+  }});
+  google.accounts.id.renderButton(container.querySelector('.google-button'),{theme:'outline',size:'large',text:'signin_with',width:280});button.hidden=true;
+ }catch(e){error.textContent=e.message;button.disabled=false}
+}
+function renderOccupancy(){
+ for(const [id,room]of [['shared-availability',null],['room-availability',activeRoom?.id]]){
+  const panel=document.querySelector('#'+id);if(!panel)continue;
+  if(!account){panel.innerHTML='<p class="note">School Google sign-in is required to view shared booking times.</p>';continue}
+  const records=occupancy.filter(r=>!room||r.room===room);
+  panel.innerHTML=`<h2>${room?'Room schedule':'Shared room schedule'}</h2><button class="refresh-availability" type="button">Refresh schedule</button><p class="note">${occupancyError?escapeHtml(occupancyError):occupancyChecked?'Checked at '+escapeHtml(new Date(occupancyChecked).toLocaleTimeString()):'Checking shared availability…'} Pending requests hold the time until reviewed or cancelled.</p>${occupancyChecked&&!occupancyError?(records.length?'<ul>'+records.map(r=>`<li><strong>${escapeHtml(rooms.get(r.room)?.code??r.room)}</strong> · ${escapeHtml(r.date)} · ${escapeHtml(r.start)}–${escapeHtml(r.end)} · ${r.status==='pending'?'Requested — awaiting review':'Approved'}${r.mine?' · Yours':''}</li>`).join('')+'</ul>':'<p>No active requests found. Your time is checked again when you submit.</p>'):''}`;
+ }
+}
+async function refreshOccupancy(){if(!account){occupancy=[];occupancyChecked=null;renderOccupancy();return}const epoch=authEpoch;try{const data=await api('availability');if(epoch!==authEpoch)return;occupancy=data.reservations;occupancyChecked=data.checkedAt;occupancyError=''}catch(e){if(epoch!==authEpoch)return;occupancyError='Shared availability could not be refreshed. Reconnect before booking.';occupancyChecked=null}renderOccupancy()}
+async function restoreAccount() {const epoch=authEpoch;let user;try{user=(await api('me')).user}catch{user=null}if(epoch!==authEpoch)return;account=user;renderAccount();if(account)await refreshRequests();else renderRequests();if(current==='booking')showBooking(activeRoom,true);await refreshOccupancy()}
 function updateConnection() {
  connection.hidden=navigator.onLine;connection.textContent=navigator.onLine?'':'Offline: drafts are not submitted; reservation status needs a fresh connection.';
- if(!navigator.onLine){fresh=false;renderRequests()}
+ if(!navigator.onLine){fresh=false;occupancyError='Offline — shared availability is not current.';occupancyChecked=null;renderRequests();renderOccupancy()}
  submit.disabled=!navigator.onLine||busy;
  document.querySelector('#confirm-request').disabled=!navigator.onLine||busy;
 }
@@ -160,7 +189,7 @@ function showBooking(room,keepPreview=false) {
   activeRoom = room;
   const anchor = roomElement(room.id);
   markRoom(anchor);
-  document.querySelector('#booking-title').textContent = room.name;
+  document.querySelector('#booking-title').textContent = room.name;renderOccupancy();void refreshOccupancy();
   const contextBack=document.querySelector('#room-context-back');
   contextBack.href=bookingOrigin;contextBack.textContent=bookingOrigin==='#map'?'Back to campus map':'Back to classrooms';
   document.querySelector('#booking-floor').textContent = `FLOOR ${String(room.floor).padStart(2,'0')}`;
@@ -218,7 +247,7 @@ function updateScreen(route, focus) {
   if (current === 'booking') showBooking(route.room);
   if (current === 'home') {selectFloor(route.stair ? route.floor : activeFloor);document.dispatchEvent(new Event('campusbook:scene-request'));document.dispatchEvent(new Event('campusbook:map-visible'));}
   if (current === 'requests') { renderRequests();void refreshRequests(); }
-  if (current === 'directory') filterDirectory();
+  if (current === 'directory') {filterDirectory();void refreshOccupancy();}
   updateConnection();
   if (current !== 'home') scrollTo(0, 0);
   else if (route.stair) {
@@ -304,12 +333,14 @@ document.addEventListener('click', async event => {
     if (hash === '#map' && wasHome && current === 'home' && !transition) scrollTo(0, 0);
     return;
   }
-  if(event.target.closest('#sign-out')) {try{await api('logout',{method:'POST',body:{}});authEpoch++;account=null;sharedRecords=[];fresh=false;receipt='';renderAccount();renderRequests()}catch(e){sharedError=e.message;renderRequests()}return}
+  if(event.target.closest('.google-start')){void beginGoogle(event.target.closest('.google-start'));return}
+ if(event.target.closest('.refresh-availability')){void refreshOccupancy();return}
+ if(event.target.closest('#sign-out,#home-sign-out')) {try{await api('logout',{method:'POST',body:{}});authEpoch++;account=null;sharedRecords=[];fresh=false;receipt='';occupancy=[];occupancyChecked=null;renderAccount();renderRequests();renderOccupancy();if(activeRoom)updateBookingAccess()}catch(e){sharedError=e.message;renderRequests()}return}
   if(event.target.closest('#refresh-requests')) {await refreshRequests();return}
   const button=event.target.closest('button[data-action]');if(!button||busy)return;
   const reason=button.closest('article').querySelector('[data-reason]')?.value??'';
   busy=true;button.disabled=true;receipt='';
-  try {await api('requests/'+button.dataset.id,{method:'PATCH',body:{action:button.dataset.action,version:Number(button.dataset.version),reason}});receipt=button.dataset.action==='cancel'?'Your request was cancelled.':'Decision saved to the shared prototype.';await refreshRequests()}
+  try {await api('requests/'+button.dataset.id,{method:'PATCH',body:{action:button.dataset.action,version:Number(button.dataset.version),reason}});receipt=button.dataset.action==='cancel'?'Your request was cancelled.':'Decision saved to the shared prototype.';await refreshRequests();await refreshOccupancy()}
   catch(e){sharedError=e.message;renderRequests()}finally{busy=false}
 });
 window.addEventListener('popstate', () => routeTo(location.hash, { push:false }));
@@ -342,8 +373,8 @@ document.querySelector('#confirm-request').addEventListener('click',async()=>{
  try{const data=await api('requests',{method:'POST',body:payload,retry:sendingKey});
   try{localStorage.removeItem(savedDraftKey)}catch{}
   if(account?.id!==senderId)return;
-  receipt=`Request ${data.request.id.slice(0,8)} saved to shared records. Status: ${statuses[data.request.status]}. ${data.request.status==='pending'?'Waiting for review; the room is not reserved.':'This is a project prototype outcome.'}`;
-  document.querySelector('#request-confirmation').close();preparedRequest=null;await refreshRequests();routeTo('#requests');
+  receipt=`Request ${data.request.id.slice(0,8)} saved to shared records. Status: ${statuses[data.request.status]}. ${data.request.status==='pending'?'Time held pending review; this is not permission to enter.':'This is a project prototype outcome.'}`;
+  document.querySelector('#request-confirmation').close();preparedRequest=null;await refreshRequests();await refreshOccupancy();routeTo('#requests');
  }catch(e){document.querySelector('#request-confirmation').close();error.textContent=e.message}
  finally{busy=false;updateConnection()}
 });
@@ -374,4 +405,6 @@ for(const id of ['room-search','directory-floor','requestable-only'])document.qu
 document.querySelector('#clear-room-filters').addEventListener('click',()=>{document.querySelector('#room-search').value='';document.querySelector('#directory-floor').value='all';document.querySelector('#requestable-only').checked=false;filterDirectory();document.querySelector('#room-search').focus()});
 renderAccount();renderRequests();
 updateScreen(getRoute(), false);
-void restoreAccount();
+void api('auth/config').then(config=>{schoolAuth=config;return restoreAccount()}).catch(()=>{renderAccount()});
+
+setInterval(()=>{if(account&&!document.hidden&&['directory','booking','home'].includes(current))void refreshOccupancy()},15000);

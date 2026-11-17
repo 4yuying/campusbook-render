@@ -4,8 +4,8 @@ import {mkdirSync,chmodSync} from 'node:fs';
 import {dirname} from 'node:path';
 export class AppError extends Error {constructor(status,message){super(message);this.status=status}}
 export const digest=value=>createHash('sha256').update(value).digest('hex');
-const safeUser=u=>u?{id:u.id,username:u.username,role:u.role}:null;
-export function openStore(path,rooms){
+const safeUser=u=>u?{id:u.id,username:u.username,role:u.role,...(u.username.startsWith('google:')&&u.password_hash?.startsWith('google:')?{provider:'google',email:u.password_hash.slice(7)}:{})}:null;
+export function openStore(path,rooms,{exclusivePending=false}={}){
  if(path!==':memory:'){mkdirSync(dirname(path),{recursive:true,mode:0o700});chmodSync(dirname(path),0o700)}
  const db=new DatabaseSync(path);db.exec(`PRAGMA foreign_keys=ON; PRAGMA journal_mode=WAL; PRAGMA busy_timeout=5000;
  CREATE TABLE IF NOT EXISTS users(id TEXT PRIMARY KEY,username TEXT NOT NULL UNIQUE,password_hash TEXT NOT NULL,role TEXT NOT NULL CHECK(role IN ('student','reviewer')));
@@ -26,6 +26,7 @@ export function openStore(path,rooms){
   return user;
  }
  function login(username,password){
+  if(String(username).startsWith('google:'))throw new AppError(401,'Use school Google sign-in.');
   const u=db.prepare('SELECT * FROM users WHERE username=?').get(String(username).toLowerCase());
   const [salt,hash]=(u?.password_hash??`${'0'.repeat(32)}:${'0'.repeat(128)}`).split(':');
   const given=scryptSync(typeof password==='string'&&password.length<=128?password:'',salt,64);
@@ -50,7 +51,7 @@ export function openStore(path,rooms){
    if(existing){if(existing.fingerprint!==fingerprint)throw new AppError(409,'This retry key belongs to different details. Review your saved request before starting another.');return {request:clean(existing),replayed:true}}
    if(!room?.requestable)throw new AppError(403,'This room is not enabled for prototype requests. Ask a teacher about access.');
    if(`${date}T${start}`<=taipei())throw new AppError(400,'Choose a future time (Taipei time).');
-   if(db.prepare("SELECT id FROM requests WHERE room=? AND date=? AND status='approved' AND start<? AND ?<end").get(room.id,date,end,start))throw new AppError(409,'An approved reservation overlaps this time. Choose another time.');
+   if(db.prepare(`SELECT id FROM requests WHERE room=? AND date=? AND status IN ('approved',${exclusivePending?"'pending'":"'approved'"}) AND start<? AND ?<end`).get(room.id,date,end,start))throw new AppError(409,'This room already has an active request for that time. Choose another time.');
    const id=randomUUID(),at=new Date().toISOString();db.prepare("INSERT INTO requests(id,user_id,room,date,start,end,size,purpose,status,created_at,updated_at,retry_key,fingerprint) VALUES(?,?,?,?,?,?,?,?,'pending',?,?,?,?)").run(id,user.id,room.id,date,start,end,size,purpose,at,at,retry,fingerprint);
    db.prepare('INSERT INTO events VALUES(?,?,?,?,?)').run(randomUUID(),id,user.id,'pending',at);
    return {request:clean(db.prepare('SELECT * FROM requests WHERE id=?').get(id)),replayed:false};
@@ -72,5 +73,10 @@ export function openStore(path,rooms){
   db.prepare('INSERT INTO events VALUES(?,?,?,?,?)').run(randomUUID(),id,user.id,status,at);
   return clean(db.prepare('SELECT * FROM requests WHERE id=?').get(id));
  })}
- return {db,createUser,login,session,me,list,submit,change,logout:token=>db.prepare('DELETE FROM sessions WHERE token_hash=?').run(digest(token??'')),close:()=>db.close()};
+ function googleUser(identity){
+  const username='google:'+identity.sub;db.prepare("INSERT INTO users(id,username,password_hash,role) VALUES(?,?,?,'student') ON CONFLICT(username) DO NOTHING").run(randomUUID(),username,'google:'+identity.email);
+  return safeUser(db.prepare('SELECT * FROM users WHERE username=?').get(username));
+ }
+ function availability(user){requireUser(user);return db.prepare("SELECT room,date,start,end,status,(user_id=?) mine FROM requests WHERE status IN ('pending','approved') AND date>=? ORDER BY date,start").all(user.id,taipei().slice(0,10)).map(r=>({...r,mine:Boolean(r.mine)}))}
+ return {googleUser,availability,db,createUser,login,session,me,list,submit,change,logout:token=>db.prepare('DELETE FROM sessions WHERE token_hash=?').run(digest(token??'')),close:()=>db.close()};
 }

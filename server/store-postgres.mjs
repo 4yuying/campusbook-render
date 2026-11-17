@@ -2,12 +2,12 @@ import pg from 'pg';
 import {readFileSync} from 'node:fs';
 import {randomBytes,randomUUID,scryptSync,timingSafeEqual} from 'node:crypto';
 import {AppError,digest} from './store.mjs';
-const safeUser=u=>u?{id:u.id,username:u.username,role:u.role}:null;
+const safeUser=u=>u?{id:u.id,username:u.username,role:u.role,...(u.username.startsWith('google:')&&u.password_hash?.startsWith('google:')?{provider:'google',email:u.password_hash.slice(7)}:{})}:null;
 const clean=row=>{if(!row)return null;const {retry_key,fingerprint,user_id,...rest}=row;return rest};
 const taipei=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Taipei',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date()).replace(' ','T');
 const requireUser=u=>{if(!u)throw new AppError(401,'Sign in before sending or reviewing a request.')};
 const fields=`id,user_id,room,date::text,to_char(start,'HH24:MI') start,to_char("end",'HH24:MI') "end",size,purpose,status,reason,version,created_at,updated_at,retry_key,fingerprint`;
-export async function openPostgresStore(connectionString,rooms){
+export async function openPostgresStore(connectionString,rooms,{exclusivePending=false}={}){
  // No URL SSL parameters may override certificate and hostname verification.
  const parsed=new URL(connectionString);
  for(const key of ['sslmode','sslcert','sslkey','sslrootcert'])if(parsed.searchParams.has(key))throw new Error('Configure TLS using the bundled CA, without URL SSL overrides.');
@@ -25,6 +25,7 @@ export async function openPostgresStore(connectionString,rooms){
   try{await query('INSERT INTO campusbook.users VALUES($1,$2,$3,$4)',[user.id,user.username,`${salt}:${hash}`,role])}catch(e){if(e.code==='23505')throw new AppError(409,'That username is already registered. Sign in or choose another.');throw e}return user;
  }
  async function login(username,password){
+  if(String(username).startsWith('google:'))throw new AppError(401,'Use school Google sign-in.');
   const u=await one(pool,'SELECT * FROM campusbook.users WHERE username=$1',[String(username).toLowerCase()]);
   const [salt,hash]=(u?.password_hash??`${'0'.repeat(32)}:${'0'.repeat(128)}`).split(':');
   const given=scryptSync(typeof password==='string'&&password.length<=128?password:'',salt,64);
@@ -48,7 +49,7 @@ export async function openPostgresStore(connectionString,rooms){
    if(`${date}T${start}`<=taipei())throw new AppError(400,'Choose a future time (Taipei time).');
    // Shared per-room/day transaction lock also serializes submit against approval.
    await c.query('SELECT pg_advisory_xact_lock(hashtextextended($1,0))',[`${room.id}:${date}`]);
-   if(await one(c,`SELECT id FROM campusbook.requests WHERE room=$1 AND date=$2 AND status='approved' AND start<$3 AND $4<"end"`,[room.id,date,end,start]))throw new AppError(409,'An approved reservation overlaps this time. Choose another time.');
+   if(await one(c,`SELECT id FROM campusbook.requests WHERE room=$1 AND date=$2 AND status IN ('approved',${exclusivePending?"'pending'":"'approved'"}) AND start<$3 AND $4<"end"`,[room.id,date,end,start]))throw new AppError(409,'This room already has an active request for that time. Choose another time.');
    const id=randomUUID(),at=new Date().toISOString();
    await c.query(`INSERT INTO campusbook.requests(id,user_id,room,date,start,"end",size,purpose,status,created_at,updated_at,retry_key,fingerprint) VALUES($1,$2,$3,$4,$5,$6,$7,$8,'pending',$9,$9,$10,$11)`,[id,user.id,room.id,date,start,end,size,purpose,at,retry,fingerprint]);
    await c.query('INSERT INTO campusbook.events VALUES($1,$2,$3,$4,$5)',[randomUUID(),id,user.id,'pending',at]);
@@ -72,5 +73,11 @@ export async function openPostgresStore(connectionString,rooms){
   await c.query('INSERT INTO campusbook.events VALUES($1,$2,$3,$4,$5)',[randomUUID(),id,user.id,status,at]);
   return clean(await one(c,`SELECT ${fields} FROM campusbook.requests WHERE id=$1`,[id]));
  })}
- return {createUser,login,session,me,list,submit,change,logout:token=>query('DELETE FROM campusbook.sessions WHERE token_hash=$1',[digest(token??'')]),health:()=>query('SELECT 1'),hasReviewer:async()=>Boolean(await one(pool,"SELECT id FROM campusbook.users WHERE role='reviewer' LIMIT 1")),close:()=>pool.end()};
+ async function googleUser(identity){
+  const username='google:'+identity.sub,id=randomUUID();
+  await query("INSERT INTO campusbook.users(id,username,password_hash,role) VALUES($1,$2,$3,'student') ON CONFLICT(username) DO NOTHING",[id,username,'google:'+identity.email]);
+  return safeUser(await one(pool,'SELECT * FROM campusbook.users WHERE username=$1',[username]));
+ }
+ async function availability(user){requireUser(user);return (await query(`SELECT room,date::text,to_char(start,'HH24:MI') start,to_char("end",'HH24:MI') "end",status,(user_id=$1) mine FROM campusbook.requests WHERE status IN ('pending','approved') AND date>=$2::date ORDER BY date,start`,[user.id,taipei().slice(0,10)])).rows}
+ return {googleUser,availability,createUser,login,session,me,list,submit,change,logout:token=>query('DELETE FROM campusbook.sessions WHERE token_hash=$1',[digest(token??'')]),health:()=>query('SELECT 1'),hasReviewer:async()=>Boolean(await one(pool,"SELECT id FROM campusbook.users WHERE role='reviewer' LIMIT 1")),close:()=>pool.end()};
 }
