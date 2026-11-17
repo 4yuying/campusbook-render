@@ -48,10 +48,16 @@ async function api(path,{method='GET',body,retry}={}) {
 }
 function setServerState(message,retry){document.querySelector('#server-status').textContent=message;document.querySelector('#server-connection').hidden=!message;document.querySelector('#retry-server').hidden=!retry}
 document.querySelector('#retry-server').addEventListener('click',()=>{setServerState('Retrying the shared connection…',false);void restoreAccount()});
-function googleSignInMarkup(){return '<p>Sign in with your <strong>@pacificamerican.org</strong> Google account to book a classroom.</p><button type="button" class="google-start primary">Continue with Google</button><div class="google-button"></div><p class="note"><a href="./privacy.html">Privacy</a></p><p class="google-error error" role="alert"></p>'}
+function googleSignInMarkup(entry=false){
+ const controls='<button type="button" class="google-start primary" aria-label="Continue with Google"><span class="entry-google-mark" aria-hidden="true">G</span><span>Google 登入</span></button><div class="google-button"></div><p class="google-error error" role="alert"></p>';
+ if(!entry)return '<p>Sign in with your <strong>@pacificamerican.org</strong> Google account to book a classroom.</p>'+controls+'<p class="note"><a href="./privacy.html">Privacy</a></p>';
+ return `<div class="entry-windowbar"><span class="entry-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="entry-windowname">campusbook</span></div><p class="entry-school">Pacific American School</p><h2 id="school-entry-title"><span class="entry-prompt" aria-hidden="true">›</span> CampusBook<span class="entry-cursor" aria-hidden="true"></span></h2><p class="entry-caption">你的校園，你的空間。</p><p class="entry-domain">使用 <strong>@pacificamerican.org</strong> 校內帳號預約教室</p><div class="entry-actions"><div class="entry-google">${controls}</div><a class="entry-guest" href="#directory"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="9" cy="7" r="3"/><path d="M3 20v-3a6 6 0 0 1 10-4m3 0c2-3 6 0 3 3l-3 3-3-3c-3-3 1-6 3-3Z"/></svg>先看教室</a></div><div class="entry-footer"><a href="#map">查看校園地圖 ↗</a><a href="./privacy.html">隱私權</a></div>`;
+}
 function renderAccount() {
+ document.body.dataset.auth=account?'signed-in':'signed-out';
+ start.setAttribute('aria-labelledby',account?'start-title':'school-entry-title');
  const school=document.querySelector('#school-auth');
- if(school)school.innerHTML=account?`<p>Signed in as <strong>${escapeHtml(account.email??account.username)}</strong></p><button type="button" id="home-sign-out">Sign out</button>`:googleSignInMarkup();
+ if(school)school.innerHTML=account?`<p>Signed in as <strong>${escapeHtml(account.email??account.username)}</strong></p><button type="button" id="home-sign-out">Sign out</button>`:googleSignInMarkup(true);
  if(schoolAuth.schoolOnly){document.querySelector('#account-panel').innerHTML=account?`<p>Signed in as <strong>${escapeHtml(account.email)}</strong></p><button type="button" id="sign-out">Sign out</button>`:googleSignInMarkup();renderOccupancy();return;}
 
  const panel=document.querySelector('#account-panel');
@@ -81,7 +87,7 @@ async function beginGoogle(button){
    try{const result=await api('auth/google',{method:'POST',body:{credential:response.credential}});account=result.user;authEpoch++;sharedRecords=[];renderAccount();await refreshRequests();await refreshOccupancy();if(activeRoom)updateBookingAccess()}
    catch(e){error.textContent=e.message;button.hidden=false;button.disabled=false;container.querySelector('.google-button').replaceChildren()}
   }});
-  google.accounts.id.renderButton(container.querySelector('.google-button'),{theme:'outline',size:'large',text:'signin_with',width:280});button.hidden=true;
+  const buttonWidth=Math.min(260,Math.max(200,Math.floor(container.getBoundingClientRect().width)));google.accounts.id.renderButton(container.querySelector('.google-button'),{theme:'outline',size:'large',text:'signin_with',width:buttonWidth});button.hidden=true;
  }catch(e){error.textContent=e.message;button.disabled=false}
 }
 function renderOccupancy(){
@@ -335,7 +341,7 @@ document.addEventListener('click', async event => {
   }
   if(event.target.closest('.google-start')){void beginGoogle(event.target.closest('.google-start'));return}
  if(event.target.closest('.refresh-availability')){void refreshOccupancy();return}
- if(event.target.closest('#sign-out,#home-sign-out')) {try{await api('logout',{method:'POST',body:{}});authEpoch++;account=null;sharedRecords=[];fresh=false;receipt='';occupancy=[];occupancyChecked=null;renderAccount();renderRequests();renderOccupancy();if(activeRoom)updateBookingAccess()}catch(e){sharedError=e.message;renderRequests()}return}
+ if(event.target.closest('#sign-out,#home-sign-out')) {try{await api('logout',{method:'POST',body:{}});authEpoch++;account=null;sharedRecords=[];fresh=false;receipt='';occupancy=[];occupancyChecked=null;renderAccount();renderRequests();renderOccupancy();if(activeRoom)updateBookingAccess();routeTo('#home')}catch(e){sharedError=e.message;renderRequests()}return}
   if(event.target.closest('#refresh-requests')) {await refreshRequests();return}
   const button=event.target.closest('button[data-action]');if(!button||busy)return;
   const reason=button.closest('article').querySelector('[data-reason]')?.value??'';

@@ -3,6 +3,7 @@ import FloorPlan from '../components/FloorPlan.astro';
 import rooms from '../rooms.json';
 import photos from '../room-photos.json';
 import schoolRules from '../school-rules.json';
+import '@fontsource/cascadia-code/latin-700.css';
 ---
 <!doctype html>
 <html lang="en">
@@ -31,7 +32,7 @@ import schoolRules from '../school-rules.json';
     if(document.body.dataset.screen==='home'||document.querySelector('#booking-screen').dataset.preview==='3d')void requestScene();
   </script>
 </head>
-<body data-screen="landing">
+<body data-screen="landing" data-auth="signed-out">
   <a class="skip" href="#main">Skip to content</a>
   <header class="masthead">
     <div class="wrap top">

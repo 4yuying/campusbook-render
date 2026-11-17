@@ -1,0 +1,36 @@
+# School Google login and shared occupancy
+
+Implemented locally on 17 November 2026. Not yet deployed: Google Cloud setup and a real school-account sign-in remain required.
+
+The production entry point always enables school-only authentication and exclusive pending/approved time slots. Google Identity Services supplies an ID token; google-auth-library verifies its signature, issuer, audience and expiry. The server additionally requires an exact verified pacificamerican.org email and hosted-domain claim, plus a short-lived single-use nonce bound to an HttpOnly same-site cookie. Client-provided email fields are not trusted. Legacy password login, registration and old non-Google sessions cannot authorize school bookings.
+
+Google subject IDs identify accounts, stored using the existing unique username namespace `google:<subject>`. The existing password-hash field for these accounts contains provider/email metadata prefixed `google:`; it is not a password. Password login for that namespace is explicitly rejected. No new schema, public grants or elevated database role is required. Existing records remain stored; prior prototype usernames are not silently linked to a Google account. No reviewer is automatically assigned.
+
+Two separate authenticated APIs serve private own requests and minimal shared occupancy. Shared data contains room, date, start/end, status and an own-request boolean; no applicant email, purpose or private request ID is exposed. The UI refreshes on entry, manually and every 15 seconds while visible. Offline/failure states do not imply fresh availability. Pending holds the time until reviewed/cancelled, but is not school approval. Server transactions serialize room/day submissions (PostgreSQL advisory locks or SQLite immediate transactions), check overlapping active intervals, and preserve idempotency, ownership and approval protections. Adjacent intervals are allowed. Existing PostgreSQL approved-overlap exclusion remains in place.
+
+Setup:
+1. Google Cloud project CampusBook: crafty-progress-515005-f7, created without billing activation. Finish Google Auth Platform branding/consent setup. No changes to other projects.
+2. Create an OAuth client of type Web application named CampusBook Web.
+3. Authorized JavaScript origin: https://campusbook-render.onrender.com (no hash/path). This implementation uses a JavaScript credential callback, so it does not require a redirect URI or client secret.
+4. Save the public client ID in Render as GOOGLE_CLIENT_ID on the existing CampusBook Free service.
+5. If the OAuth app remains in Testing, add authorized test accounts before testing. School-wide use requires the appropriate publication/admin approval. The server domain check remains mandatory regardless of Google audience settings.
+6. Deploy prepared code and test with a real pacificamerican.org account. Do not label synthetic tests as a real Google sign-in.
+
+Observed local tests: signed synthetic RSA JWTs exercise Google's verification library and domain/nonce/replay logic; general Gmail, lookalike/subdomains, unverified emails, wrong hd/audience/nonce, expired/tampered tokens, legacy sessions and unauthenticated calls are denied. Two distinct accounts concurrently requesting the same interval yield one Pending and one 409. Cancellation releases the interval; private request ownership and minimal shared fields are asserted. Browser tests at mobile/desktop complete a real UI-to-local-server submission, show the shared slot to the second user, reject conflicting UI submission and release it after cancellation. Missing configuration produces a clear setup message. Real Google consent, Cloud client configuration, deployed PostgreSQL behavior and school-account login are not yet verified.
+
+Official references:
+- https://developers.google.com/identity/openid-connect/openid-connect
+- https://developers.google.com/identity/gsi/web/guides/get-google-api-clientid
+
+ChatGPT supplied a requirements outline with explicit connector/source-inspection errors. The conversation then reached its context limit; source verification is based on local inspection/tests, not an independent ChatGPT source review. Execution metadata and test output were recorded under campusbook_school_google.
+
+User confirmed granting clarklo@pacificamerican.org the OAuth Config Editor role on CampusBook. Google Cloud reported the IAM policy updated. School support email is clarklo@pacificamerican.org. The school-account sign-in is currently waiting for the user to enter their Google password/verification in the browser; no credentials were read or handled by the agent. Resume the existing Cloud tab, finish branding, then create the web client with the production origin and configure only its public client ID on Render. Prepared release commit c5d7079 remains local in /tmp/campusbook-render-release and has not been pushed/deployed. Production remains b0c38f2.
+
+School account login completed by the user. The school user selected clarklo@pacificamerican.org as support/contact email and completed the Google data-policy consent; Google reported OAuth configuration created. The school role lacks unrelated service-usage/service-account list permissions required by some Cloud console pages, so client preparation continued using the existing project owner, without adding broader roles. CampusBook Web is prepared as a Web application with only https://campusbook-render.onrender.com in JavaScript origins, no redirect URI, and the AI-agent checkbox left off. Waiting for the user to confirm/create this new authentication client. No client secret is needed by the application.
+
+Google Web client was created with user approval: public ID 1064974645876-6pnucl6u6akhfc6n2qgmiul1p5lg4c9f.apps.googleusercontent.com. Saved as GOOGLE_CLIENT_ID on the existing Render Free service. Release c5d7079 was pushed and Render reported Live on 17 November 2026 at 14:15 Taipei time. Homepage and privacy URL were saved in branding; Google audience now reports In production. Server school-only domain enforcement stays active regardless of Google external audience. Guest requests/availability return 401, legacy registration returns 403, public auth config correctly reports schoolOnly=true/googleReady=true. Google sign-in button loaded successfully and selected the school account. Current remaining human step: Google first-use consent to share basic account identity with CampusBook; no real Google sign-in success is claimed yet.
+
+
+## Verified live login and Kano Shelf entry revision — 2026-11-17
+The school Google account signed in successfully on Render. A clearly labeled verification request for C120 on November 19, 16:00–16:15 was saved Pending, appeared in shared occupancy, and was immediately cancelled. No classroom use was approved.
+The signed-out home now follows the existing Kano Shelf direct-login card: pastel blue/pink background, window dots, centered glass card and compact actions. Reference: album-carousel/login-interface/src/components/AuditedEntryScene.astro. No private artwork was copied. Original pre-AI brainstorming is not claimed. Responsive checks at 320/390/768/1440, guest directory access, authenticated mobile/desktop requests, shared conflict rejection and cancellation passed. Independent ChatGPT source review remains unavailable as documented above.
