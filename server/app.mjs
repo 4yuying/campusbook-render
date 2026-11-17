@@ -3,8 +3,8 @@ import {readFile,stat,realpath} from 'node:fs/promises';
 import {resolve,sep,extname} from 'node:path';
 import {createGoogleAuth,schoolDomain} from './google-auth.mjs';
 import {AppError} from './store.mjs';
-export function createApp(store,{dist,origin:configuredOrigin,schoolOnly=false,googleClientId,googleVerify}){
- const google=createGoogleAuth(googleClientId,{verify:googleVerify});
+export function createApp(store,{dist,origin:configuredOrigin,schoolOnly=false,googleClientId,googleVerify,googleVerifyAccess}){
+ const google=createGoogleAuth(googleClientId,{verify:googleVerify,verifyAccess:googleVerifyAccess});
  const attempts=new Map(),authWindow=[];
  const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json','.webmanifest':'application/manifest+json','.svg':'image/svg+xml','.png':'image/png','.webp':'image/webp','.glb':'model/gltf-binary','.csv':'text/csv; charset=utf-8'};
  function json(res,status,value){res.writeHead(status,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store'});res.end(JSON.stringify(value))}
@@ -30,7 +30,7 @@ export function createApp(store,{dist,origin:configuredOrigin,schoolOnly=false,g
     }
     if(req.method==='POST'&&url.pathname==='/api/auth/google'){
      const csrf=(req.headers.cookie??'').split(';').map(x=>x.trim()).find(x=>x.startsWith('campusbook_google='))?.slice(18);
-     const input=await body(req),identity=await google.finish(csrf,input.credential),account=await store.googleUser(identity);
+     const input=await body(req),identity=await google.finish(csrf,input.credential,input.accessToken),account=await store.googleUser(identity);
      if(token)await store.logout(token);res.setHeader('Set-Cookie',[`campusbook_google=; HttpOnly; SameSite=Strict; Path=/api/auth/google; Max-Age=0${origin.startsWith('https:')?'; Secure':''}`,`campusbook_session=${await store.session(account)}; HttpOnly; SameSite=Strict; Path=/; Max-Age=28800${origin.startsWith('https:')?'; Secure':''}`]);return json(res,200,{user:account});
     }
     if(req.method==='GET'&&url.pathname==='/api/availability')return json(res,200,{reservations:await store.availability(user),checkedAt:new Date().toISOString()});

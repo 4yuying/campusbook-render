@@ -55,6 +55,7 @@ function googleSignInMarkup(entry=false){
 }
 function renderAccount() {
  document.body.dataset.auth=account?'signed-in':'signed-out';
+ if(!account&&schoolAuth.schoolOnly&&schoolAuth.googleReady)void prepareGoogle().catch(()=>{});
  start.setAttribute('aria-labelledby',account?'start-title':'school-entry-title');
  const school=document.querySelector('#school-auth');
  if(school)school.innerHTML=account?`<p>Signed in as <strong>${escapeHtml(account.email??account.username)}</strong></p><button type="button" id="home-sign-out">Sign out</button>`:googleSignInMarkup(true);
@@ -76,18 +77,31 @@ function renderRequests() {
 async function refreshRequests() {
  if(!account)return;const epoch=authEpoch;try {const data=await api('requests');if(epoch!==authEpoch)return;if(data.user&&data.user.id!==account?.id){account=data.user;renderAccount();if(activeRoom)updateBookingAccess()}sharedRecords=data.requests;checkedAt=data.checkedAt;fresh=true;sharedError=''}catch(e){if(epoch!==authEpoch)return;fresh=false;sharedError=e.message;if(e.status===401){account=null;sharedRecords=[];renderAccount()}}renderRequests();
 }
-let gisScript;
-async function beginGoogle(button){
- const container=button.parentElement,error=container.querySelector('.google-error');button.disabled=true;error.textContent='';
- try{
-  const {clientId,nonce}=await api('auth/google/start',{method:'POST',body:{}});
-  if(!gisScript)gisScript=new Promise((resolve,reject)=>{const s=document.createElement('script');s.src='https://accounts.google.com/gsi/client';s.async=true;s.onload=resolve;s.onerror=()=>{gisScript=null;s.remove();reject(new Error('Google sign-in could not load. Check your connection and try again.'))};document.head.append(s)});
+let gisScript,googleReady,googleFlow,googleError;
+function prepareGoogle(){
+ if(googleReady)return googleReady;
+ googleReady=(async()=>{
+  const {clientId}=await api('auth/google/start',{method:'POST',body:{}});
+  if(!gisScript)gisScript=new Promise((resolve,reject)=>{const script=document.createElement('script');script.src='https://accounts.google.com/gsi/client';script.async=true;script.onload=resolve;script.onerror=()=>{gisScript=null;script.remove();reject(new Error('Google 登入載入失敗，請檢查網路後再試。'))};document.head.append(script)});
   await gisScript;
-  google.accounts.id.initialize({client_id:clientId,nonce,hd:'pacificamerican.org',auto_select:false,callback:async response=>{
-   try{const result=await api('auth/google',{method:'POST',body:{credential:response.credential}});account=result.user;authEpoch++;sharedRecords=[];renderAccount();await refreshRequests();await refreshOccupancy();if(activeRoom)updateBookingAccess()}
-   catch(e){error.textContent=e.message;button.hidden=false;button.disabled=false;container.querySelector('.google-button').replaceChildren()}
-  }});
-  const buttonWidth=Math.min(260,Math.max(200,Math.floor(container.getBoundingClientRect().width)));google.accounts.id.renderButton(container.querySelector('.google-button'),{theme:'outline',size:'large',text:'signin_with',width:buttonWidth});button.hidden=true;
+  googleFlow=google.accounts.oauth2.initTokenClient({client_id:clientId,scope:'openid email profile',hd:'pacificamerican.org',include_granted_scopes:false,callback:()=>{},error_callback:()=>googleError?.()});
+ })().catch(e=>{googleReady=null;throw e});
+ return googleReady;
+}
+async function beginGoogle(button){
+ const container=button.parentElement,error=container.querySelector('.google-error');error.textContent='';
+ try{
+  if(!googleFlow){await prepareGoogle()}
+  button.disabled=true;
+  googleFlow.callback=async response=>{
+   try{
+    if(response.error||!response.access_token)throw new Error('Google 登入已取消，請再試一次。');
+    const result=await api('auth/google',{method:'POST',body:{accessToken:response.access_token}});
+    account=result.user;authEpoch++;sharedRecords=[];googleFlow=null;googleReady=null;renderAccount();await refreshRequests();await refreshOccupancy();if(activeRoom)updateBookingAccess();
+   }catch(e){error.textContent=e.message;button.disabled=false;googleFlow=null;googleReady=null;void prepareGoogle().catch(()=>{})}
+  };
+  googleError=()=>{button.disabled=false;error.textContent='登入視窗已關閉或被瀏覽器阻擋，請再試一次。'};
+  googleFlow.requestAccessToken({prompt:'select_account'});
  }catch(e){error.textContent=e.message;button.disabled=false}
 }
 function renderOccupancy(){
