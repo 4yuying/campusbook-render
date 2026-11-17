@@ -58,7 +58,7 @@ function renderAccount() {
  if(!account&&schoolAuth.schoolOnly&&schoolAuth.googleReady)void prepareGoogle().catch(()=>{});
  start.setAttribute('aria-labelledby',account?'start-title':'school-entry-title');
  const school=document.querySelector('#school-auth');
- if(school)school.innerHTML=account?`<p>Signed in as <strong>${escapeHtml(account.email??account.username)}</strong></p><button type="button" id="home-sign-out">Sign out</button>`:googleSignInMarkup(true);
+ if(school)school.innerHTML=account?`<p><span class="member-status">Signed in</span><strong>${escapeHtml(account.email??account.username)}</strong></p><button type="button" id="home-sign-out">Sign out</button>`:googleSignInMarkup(true);
  if(schoolAuth.schoolOnly){document.querySelector('#account-panel').innerHTML=account?`<p>Signed in as <strong>${escapeHtml(account.email)}</strong></p><button type="button" id="sign-out">Sign out</button>`:googleSignInMarkup();renderOccupancy();return;}
 
  const panel=document.querySelector('#account-panel');
