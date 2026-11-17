@@ -131,3 +131,11 @@ body[data-screen="landing"][data-auth="signed-out"] #server-connection:not([hidd
 @media(max-width:600px){body[data-screen="landing"][data-auth="signed-out"] #start-screen{padding:28px 20px}body[data-screen="landing"][data-auth="signed-out"] #school-auth{padding:22px 20px}.entry-school{font-size:10px;margin-bottom:22px}.entry-windowname{font-size:11px}#school-entry-title{font-size:20px}.entry-domain{font-size:11px}.entry-actions{gap:8px}.entry-actions .google-start,.entry-guest{font-size:13px;padding:9px 12px}.entry-footer{font-size:10px}}
 @media(max-width:359px){body[data-screen="landing"][data-auth="signed-out"] #start-screen{padding-inline:16px}body[data-screen="landing"][data-auth="signed-out"] #school-auth{padding:20px 16px}.entry-windowname{font-size:10px}}
 @media(prefers-reduced-motion:reduce){body[data-screen="landing"][data-auth="signed-out"] #school-auth{animation:none}.entry-cursor{animation:none}.entry-actions :is(button,a){transition:none}}
+
+/* Keep the custom sign-in control legible in every interaction state. */
+#school-auth .google-start{appearance:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;border:1px solid #c9dceb;border-radius:10px;background:#edf5fc;color:#3e6585;box-shadow:none;font:700 14px/1.4 system-ui,sans-serif;transform:none;cursor:pointer}
+#school-auth .google-start:hover{background:#e2eef9;color:#345a79;transform:translateY(-1px)}
+#school-auth .google-start:active{background:#d9e8f5;color:#345a79;transform:translateY(0)}
+#school-auth .google-start:disabled{background:#edf5fc;color:#526d85;opacity:.75;cursor:wait;transform:none}
+#school-auth .google-start:focus{outline:none}
+#school-auth .google-start:focus-visible{outline:2px solid #779dbe;outline-offset:3px}

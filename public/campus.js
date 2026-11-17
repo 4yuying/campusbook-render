@@ -49,9 +49,9 @@ async function api(path,{method='GET',body,retry}={}) {
 function setServerState(message,retry){document.querySelector('#server-status').textContent=message;document.querySelector('#server-connection').hidden=!message;document.querySelector('#retry-server').hidden=!retry}
 document.querySelector('#retry-server').addEventListener('click',()=>{setServerState('Retrying the shared connection…',false);void restoreAccount()});
 function googleSignInMarkup(entry=false){
- const controls='<button type="button" class="google-start primary" aria-label="Continue with Google"><span class="entry-google-mark" aria-hidden="true">G</span><span>Google 登入</span></button><div class="google-button"></div><p class="google-error error" role="alert"></p>';
+ const controls='<button type="button" class="google-start" aria-label="Continue with Google"><span class="entry-google-mark" aria-hidden="true">G</span><span>Sign in with Google</span></button><div class="google-button"></div><p class="google-error error" role="alert"></p>';
  if(!entry)return '<p>Sign in with your <strong>@pacificamerican.org</strong> Google account to book a classroom.</p>'+controls+'<p class="note"><a href="./privacy.html">Privacy</a></p>';
- return `<div class="entry-windowbar"><span class="entry-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="entry-windowname">campusbook</span></div><p class="entry-school">Pacific American School</p><h2 id="school-entry-title"><span class="entry-prompt" aria-hidden="true">›</span> CampusBook<span class="entry-cursor" aria-hidden="true"></span></h2><p class="entry-caption">你的校園，你的空間。</p><p class="entry-domain">使用 <strong>@pacificamerican.org</strong> 校內帳號預約教室</p><div class="entry-actions"><div class="entry-google">${controls}</div><a class="entry-guest" href="#directory"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="9" cy="7" r="3"/><path d="M3 20v-3a6 6 0 0 1 10-4m3 0c2-3 6 0 3 3l-3 3-3-3c-3-3 1-6 3-3Z"/></svg>先看教室</a></div><div class="entry-footer"><a href="#map">查看校園地圖 ↗</a><a href="./privacy.html">隱私權</a></div>`;
+ return `<div class="entry-windowbar"><span class="entry-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="entry-windowname">campusbook</span></div><p class="entry-school">Pacific American School</p><h2 id="school-entry-title"><span class="entry-prompt" aria-hidden="true">›</span> CampusBook<span class="entry-cursor" aria-hidden="true"></span></h2><p class="entry-caption">Your campus. Your space.</p><p class="entry-domain">Book classrooms with your <strong>@pacificamerican.org</strong> account.</p><div class="entry-actions"><div class="entry-google">${controls}</div><a class="entry-guest" href="#directory"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="9" cy="7" r="3"/><path d="M3 20v-3a6 6 0 0 1 10-4m3 0c2-3 6 0 3 3l-3 3-3-3c-3-3 1-6 3-3Z"/></svg>Browse classrooms</a></div><div class="entry-footer"><a href="#map">Explore campus ↗</a><a href="./privacy.html">Privacy</a></div>`;
 }
 function renderAccount() {
  document.body.dataset.auth=account?'signed-in':'signed-out';
@@ -82,7 +82,7 @@ function prepareGoogle(){
  if(googleReady)return googleReady;
  googleReady=(async()=>{
   const {clientId}=await api('auth/google/start',{method:'POST',body:{}});
-  if(!gisScript)gisScript=new Promise((resolve,reject)=>{const script=document.createElement('script');script.src='https://accounts.google.com/gsi/client';script.async=true;script.onload=resolve;script.onerror=()=>{gisScript=null;script.remove();reject(new Error('Google 登入載入失敗，請檢查網路後再試。'))};document.head.append(script)});
+  if(!gisScript)gisScript=new Promise((resolve,reject)=>{const script=document.createElement('script');script.src='https://accounts.google.com/gsi/client';script.async=true;script.onload=resolve;script.onerror=()=>{gisScript=null;script.remove();reject(new Error('Sign in with Google載入失敗，請檢查網路後再試。'))};document.head.append(script)});
   await gisScript;
   googleFlow=google.accounts.oauth2.initTokenClient({client_id:clientId,scope:'openid email profile',hd:'pacificamerican.org',include_granted_scopes:false,callback:()=>{},error_callback:()=>googleError?.()});
  })().catch(e=>{googleReady=null;throw e});
@@ -95,12 +95,12 @@ async function beginGoogle(button){
   button.disabled=true;
   googleFlow.callback=async response=>{
    try{
-    if(response.error||!response.access_token)throw new Error('Google 登入已取消，請再試一次。');
+    if(response.error||!response.access_token)throw new Error('Sign in with Google已取消，請再試一次。');
     const result=await api('auth/google',{method:'POST',body:{accessToken:response.access_token}});
     account=result.user;authEpoch++;sharedRecords=[];googleFlow=null;googleReady=null;renderAccount();await refreshRequests();await refreshOccupancy();if(activeRoom)updateBookingAccess();
    }catch(e){error.textContent=e.message;button.disabled=false;googleFlow=null;googleReady=null;void prepareGoogle().catch(()=>{})}
   };
-  googleError=()=>{button.disabled=false;error.textContent='登入視窗已關閉或被瀏覽器阻擋，請再試一次。'};
+  googleError=()=>{button.disabled=false;error.textContent='The sign-in window was closed or blocked. Please try again.'};
   googleFlow.requestAccessToken({prompt:'select_account'});
  }catch(e){error.textContent=e.message;button.disabled=false}
 }
