@@ -103,3 +103,26 @@ h1[tabindex="-1"]:focus{outline:none}
 #account-panel:has(>p){display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding:14px;background:#f3f8fd;border:1px solid #e0eaf3;border-radius:11px}
 #account-panel:has(>p)>p{flex:1;min-width:180px;margin:0}
 #view>p{padding:24px 18px;border-radius:12px;background:#f1f7fc;font-size:13px;line-height:1.8;color:#60758a}
+
+/* Soft daylight around the Blender-authored pastel campus. */
+#floor-home{background:radial-gradient(ellipse at 18% 15%,#f5faff 0%,#dfebf6 46%,#d8dce9 100%)}
+body[data-screen="home"]{background:#e6eef8}
+body[data-screen="booking"]:has(#booking-screen[data-preview="3d"]){background:#e6eef8}
+.room-preview{background:#e8f0f9}
+.room-tag,.bookable-room .room-tag{fill:#f7fbfff0;stroke:#b8cfe2;stroke-width:1;filter:drop-shadow(0 2px 2px #46678118)}
+.room-text{fill:#355874}
+.plan-room:is(:hover,:focus-visible,.is-hovered,.is-selected) .room-tag{fill:#d8e9f8;stroke:#668eaf}
+.plan-room:is(:hover,:focus-visible,.is-hovered,.is-selected) .room-text{fill:#294f6d}
+.plan-stair .stair-hit{fill:#f7fbff88;stroke:#6b8eac;stroke-width:1.6}
+.plan-stair:is(:hover,:focus-visible) .stair-hit{fill:#f8eaf3d9;stroke:#aa7997}
+.stair-text{fill:#365d7b;stroke:#eff6fc;stroke-width:3px}
+.plaza-label{fill:#5f7d96;stroke:#edf4fb}
+#booking-screen[data-preview="3d"]>.detail-heading>div{background:#f7fbffed;border:1px solid #d6e4f0;color:#3e6685;box-shadow:0 6px 20px #4867801a}
+#booking-screen[data-preview="3d"] #room-summary{color:#5d7790}
+#booking-screen[data-preview="3d"] #room-context-back{color:#537b9c}
+.room-view-tools button,.room-view-tools span{background:#f7fbffed;color:#466985;border:1px solid #d6e4f0;box-shadow:0 5px 18px #4867801a}
+.room-preview figcaption{background:#f7fbffe8;color:#5d7790;border-radius:8px;padding:5px 9px}
+.map-tools{background:none;border:0;box-shadow:none}
+.map-tools button,#fit-campus,#toggle-map-search,#direct-booking{background:#f7fbffed;color:#466985;border:1px solid #c9ddeb;box-shadow:0 5px 18px #48678018;backdrop-filter:blur(16px)}
+.map-tools button:not(:disabled):hover,#fit-campus:hover,#toggle-map-search:hover,#direct-booking:hover,#toggle-map-search[aria-expanded="true"]{background:#f7eaf3;color:#815d79;border-color:#dbc4d7}
+.map-tools button:disabled{background:#edf3f9;color:#7b94a9;opacity:.6}

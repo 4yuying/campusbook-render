@@ -1,0 +1,9 @@
+# Pastel Blender scenes — November 17, 2026
+
+All 116 interior spaces and both campus-floor scenes were rebuilt/exported in Blender 4.5.3 LTS using the existing semantic transforms. Editable sources remain in model/PAS-CampusBook-Spatial-Interiors.blend and model/PAS-CampusBook-Spatial-Floor-{1,2}.blend. The web loads their content-hashed GLBs, with no browser-authored replacement geometry.
+
+Finishes now use mist-blue seating, blush accents, pale wood, cool white walls and sage planting. Blender-authored shell materials, corridors, courtyards, planters, stairs and window frames share that palette. Three.js provides softer daylight, a blue/pink hemisphere fill and the interactive camera; it does not recolor or construct replacement model geometry. Map controls, labels and room overlays use the existing pastel UI language.
+
+Verified: all 118 GLBs identify Blender as generator; mesh counts/bounds and window policy metadata match the saved pre-change baseline; interior/floor asset budgets remain below 2/6MiB. Room IDs, uses, positions, stair endpoints, windows and upper-floor elevation policies are unchanged. Browser scene checks passed at 320/390/1280px: both floors load, stairs switch floors, scrolling does not, room clicks enter booking and load Blender interiors, C120 retains its right window, keyboard look works, no overflow or script errors. Room-button checks passed at 390/768/1440px for all 116 labels and the desktop booking shortcut. Authenticated reservation/conflict/cancellation UI tests also passed.
+
+An older broad spatial check timed out on offline reload; offline 3D replay is not claimed by this visual revision. The dedicated scene regression suite blocks service workers and verifies current online assets. Furniture, finishes and dimensions remain illustrative until real room photographs are supplied.

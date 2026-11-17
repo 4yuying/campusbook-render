@@ -23,9 +23,9 @@ function acquireAsset(path,onProgress){
 let prepared;
 function cancelPrepared(){prepared?.lease.release();prepared=undefined}
 function createEnvironment(build){
- const scene=new Scene();scene.add(new AmbientLight('#e8eef4',.55));scene.add(new HemisphereLight('#e5edf6','#617381',1.7));
- const sun=new DirectionalLight('#fff2dd',3.2);sun.castShadow=true;sun.shadow.mapSize.set(innerWidth>=900?2048:1024,innerWidth>=900?2048:1024);sun.shadow.normalBias=.04;scene.add(sun);
- let renderer;try{renderer=new WebGLRenderer({antialias:true,alpha:true,powerPreference:'low-power'});renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.outputColorSpace='srgb';renderer.shadowMap.enabled=true;renderer.shadowMap.type=PCFSoftShadowMap;renderer.toneMapping=ACESFilmicToneMapping;renderer.toneMappingExposure=1;renderer.domElement.setAttribute('aria-hidden','true');return build({scene,sun,dispose:()=>scene.clear()},renderer)}catch(e){renderer?.dispose();throw e}
+ const scene=new Scene();scene.add(new AmbientLight('#edf3fb',.7));scene.add(new HemisphereLight('#edf4ff','#c5b9c8',1.65));
+ const sun=new DirectionalLight('#fff6ee',2.6);sun.castShadow=true;sun.shadow.mapSize.set(innerWidth>=900?2048:1024,innerWidth>=900?2048:1024);sun.shadow.normalBias=.04;scene.add(sun);
+ let renderer;try{renderer=new WebGLRenderer({antialias:true,alpha:true,powerPreference:'low-power'});renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.outputColorSpace='srgb';renderer.shadowMap.enabled=true;renderer.shadowMap.type=PCFSoftShadowMap;renderer.toneMapping=ACESFilmicToneMapping;renderer.toneMappingExposure=1.02;renderer.domElement.setAttribute('aria-hidden','true');return build({scene,sun,dispose:()=>scene.clear()},renderer)}catch(e){renderer?.dispose();throw e}
 }
 function makeFloor(plan){return createEnvironment((world,renderer)=>{
  const {scene,sun}=world,viewport=plan.querySelector('.plan-scroll'),drawing=viewport.querySelector('svg');
@@ -34,7 +34,7 @@ function makeFloor(plan){return createEnvironment((world,renderer)=>{
  const canvas=renderer.domElement;canvas.className='floor-environment';viewport.prepend(canvas);
  viewport.classList.remove('environment-ready','building-ready');
  const path=assets.floors[Number(plan.id.slice(-1))].file;plan.dataset.building='loading';plan.dataset.modelSource=path;
- const hover=new PointLight('#fff1d6',350,210,1);scene.add(hover);hover.visible=false;
+ const hover=new PointLight('#f5d8e8',250,210,1);scene.add(hover);hover.visible=false;
  let alive=true,model,frame=0,selected;
  function render(){frame=0;if(!alive||plan.hidden||document.hidden||document.body.dataset.screen!=='home')return;if(!drawing.clientWidth||!drawing.clientHeight)return;renderer.setSize(drawing.clientWidth,drawing.clientHeight,false);renderer.render(scene,camera)}
  const queue=()=>{if(!frame)frame=requestAnimationFrame(render)};
@@ -49,7 +49,7 @@ function makeFloor(plan){return createEnvironment((world,renderer)=>{
 })}
 function makeInterior(content,room){return createEnvironment((world,renderer)=>{
  const {scene,sun}=world,asset=assets.rooms[room.id],windowPolicy=asset.view,kind=asset.kind;
- const camera=new PerspectiveCamera(63,1,.05,100);scene.background=new Color('#b6c5d5');sun.intensity=3.2;
+ const camera=new PerspectiveCamera(63,1,.05,100);scene.background=new Color('#e9f1fa');sun.intensity=2.6;
  const angle={right:0,left:Math.PI,back:Math.PI/2,front:-Math.PI/2}[windowPolicy.side]??0;sun.position.set(15*Math.cos(angle)-4*Math.sin(angle),6,-15*Math.sin(angle)-4*Math.cos(angle));Object.assign(sun.shadow.camera,{left:-16,right:16,top:16,bottom:-16,far:70});sun.shadow.camera.updateProjectionMatrix();
  const view=renderer.domElement;view.className='interior-canvas';view.dataset.windowSide=windowPolicy.side??'none';view.dataset.windowView=windowPolicy.view;view.dataset.floorElevation=String(windowPolicy.elevation);view.dataset.groundY=String(windowPolicy.groundY);view.dataset.modelSource=asset.file;view.tabIndex=0;view.setAttribute('role','img');view.removeAttribute('aria-hidden');view.setAttribute('aria-label',`Illustrative ${room.name} interior. Drag or use arrow keys to look around.`);content.append(view);
  let model,alive=true;

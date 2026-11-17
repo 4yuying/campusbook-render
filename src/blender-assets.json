@@ -1,10 +1,11 @@
 {
-  "authoringTool": "Blender 4.5.15 LTS",
+  "authoringTool": "Blender 4.5.3 LTS",
   "source": "model/PAS-CampusBook-Spatial-Interiors.blend",
   "illustrative": true,
+  "finish": "pastel-window-2026-11",
   "rooms": {
     "101 M": {
-      "file": "./models/spatial/room-42e8badddb-b2be470067d4.glb",
+      "file": "./models/spatial/room-42e8badddb-7c359b9ba484.glb",
       "kind": "lecture",
       "view": {
         "floor": 1,
@@ -16,11 +17,11 @@
         "evidence": "schematic"
       },
       "meshCount": 24,
-      "bytes": 658724,
-      "sha256": "b2be470067d4"
+      "bytes": 660548,
+      "sha256": "7c359b9ba484"
     },
     "floor-1-300-792": {
-      "file": "./models/spatial/room-510fb86077-4f0f56241c67.glb",
+      "file": "./models/spatial/room-510fb86077-43ad68a529c2.glb",
       "kind": "robotics",
       "view": {
         "floor": 1,
@@ -33,11 +34,11 @@
         "heading": "plan-down"
       },
       "meshCount": 27,
-      "bytes": 544752,
-      "sha256": "4f0f56241c67"
+      "bytes": 546816,
+      "sha256": "43ad68a529c2"
     },
     "floor-1-369-792": {
-      "file": "./models/spatial/room-c6000a2d2c-346209112ddc.glb",
+      "file": "./models/spatial/room-c6000a2d2c-f6ef3dfb00f8.glb",
       "kind": "robotics",
       "view": {
         "floor": 1,
@@ -50,11 +51,11 @@
         "heading": "plan-down"
       },
       "meshCount": 27,
-      "bytes": 545100,
-      "sha256": "346209112ddc"
+      "bytes": 547160,
+      "sha256": "f6ef3dfb00f8"
     },
     "floor-1-434-792": {
-      "file": "./models/spatial/room-69035dc896-d21dc5088a4f.glb",
+      "file": "./models/spatial/room-69035dc896-125b8a5c241d.glb",
       "kind": "robotics",
       "view": {
         "floor": 1,
@@ -67,11 +68,11 @@
         "heading": "plan-down"
       },
       "meshCount": 27,
-      "bytes": 545380,
-      "sha256": "d21dc5088a4f"
+      "bytes": 547444,
+      "sha256": "125b8a5c241d"
     },
     "floor-1-499-792": {
-      "file": "./models/spatial/room-6f884b8d31-c4fff72a463b.glb",
+      "file": "./models/spatial/room-6f884b8d31-c7d5155962be.glb",
       "kind": "robotics",
       "view": {
         "floor": 1,
@@ -84,11 +85,11 @@
         "heading": "plan-down"
       },
       "meshCount": 27,
-      "bytes": 545664,
-      "sha256": "c4fff72a463b"
+      "bytes": 547724,
+      "sha256": "c7d5155962be"
     },
     "floor-1-580-792": {
-      "file": "./models/spatial/room-9f4fc09d7f-9c5b220d397c.glb",
+      "file": "./models/spatial/room-9f4fc09d7f-92688327fb0a.glb",
       "kind": "robotics",
       "view": {
         "floor": 1,
@@ -101,11 +102,11 @@
         "heading": "plan-down"
       },
       "meshCount": 27,
-      "bytes": 545944,
-      "sha256": "9c5b220d397c"
+      "bytes": 548008,
+      "sha256": "92688327fb0a"
     },
     "floor-1-415-661": {
-      "file": "./models/spatial/room-bba568c3f2-f0de2146c4af.glb",
+      "file": "./models/spatial/room-bba568c3f2-e67ac537cf40.glb",
       "kind": "exam",
       "view": {
         "floor": 1,
@@ -118,11 +119,11 @@
         "heading": "plan-up"
       },
       "meshCount": 26,
-      "bytes": 528196,
-      "sha256": "f0de2146c4af"
+      "bytes": 530180,
+      "sha256": "e67ac537cf40"
     },
     "floor-1-518-661": {
-      "file": "./models/spatial/room-0c79d41189-d1740d782f01.glb",
+      "file": "./models/spatial/room-0c79d41189-a0692ce3cabb.glb",
       "kind": "exam",
       "view": {
         "floor": 1,
@@ -135,11 +136,11 @@
         "heading": "plan-up"
       },
       "meshCount": 26,
-      "bytes": 528520,
-      "sha256": "d1740d782f01"
+      "bytes": 530508,
+      "sha256": "a0692ce3cabb"
     },
     "floor-1-709-661": {
-      "file": "./models/spatial/room-866b9d738d-81a689b49219.glb",
+      "file": "./models/spatial/room-866b9d738d-06b01b50fa6b.glb",
       "kind": "exam",
       "view": {
         "floor": 1,
@@ -152,11 +153,11 @@
         "heading": "plan-up"
       },
       "meshCount": 26,
-      "bytes": 528800,
-      "sha256": "81a689b49219"
+      "bytes": 530784,
+      "sha256": "06b01b50fa6b"
     },
     "floor-1-812-661": {
-      "file": "./models/spatial/room-68edd9381a-a29d1f3f3f5d.glb",
+      "file": "./models/spatial/room-68edd9381a-66dee22856e5.glb",
       "kind": "exam",
       "view": {
         "floor": 1,
@@ -169,11 +170,11 @@
         "heading": "plan-up"
       },
       "meshCount": 26,
-      "bytes": 529076,
-      "sha256": "a29d1f3f3f5d"
+      "bytes": 531064,
+      "sha256": "66dee22856e5"
     },
     "floor-1-693-792": {
-      "file": "./models/spatial/room-9b8877dc1c-b0cf6d622e16.glb",
+      "file": "./models/spatial/room-9b8877dc1c-e77ec02386cf.glb",
       "kind": "exam",
       "view": {
         "floor": 1,
@@ -186,11 +187,11 @@
         "heading": "plan-down"
       },
       "meshCount": 24,
-      "bytes": 566660,
-      "sha256": "b0cf6d622e16"
+      "bytes": 568484,
+      "sha256": "e77ec02386cf"
     },
     "floor-1-758-792": {
-      "file": "./models/spatial/room-3ef31e6eb9-e4b24e1e3bbb.glb",
+      "file": "./models/spatial/room-3ef31e6eb9-b4598b7daa76.glb",
       "kind": "exam",
       "view": {
         "floor": 1,
@@ -203,11 +204,11 @@
         "heading": "plan-down"
       },
       "meshCount": 24,
-      "bytes": 566936,
-      "sha256": "e4b24e1e3bbb"
+      "bytes": 568764,
+      "sha256": "b4598b7daa76"
     },
     "floor-1-825-792": {
-      "file": "./models/spatial/room-b63e212ca2-08d55a5599af.glb",
+      "file": "./models/spatial/room-b63e212ca2-c667f2bf7cf1.glb",
       "kind": "exam",
       "view": {
         "floor": 1,
@@ -220,11 +221,11 @@
         "heading": "plan-down"
       },
       "meshCount": 24,
-      "bytes": 567216,
-      "sha256": "08d55a5599af"
+      "bytes": 569040,
+      "sha256": "c667f2bf7cf1"
     },
     "floor-1-1000-661": {
-      "file": "./models/spatial/room-7747f9dc28-f852482594a4.glb",
+      "file": "./models/spatial/room-7747f9dc28-7468c6d03dde.glb",
       "kind": "storage",
       "view": {
         "floor": 1,
@@ -236,11 +237,11 @@
         "evidence": "schematic"
       },
       "meshCount": 16,
-      "bytes": 108340,
-      "sha256": "f852482594a4"
+      "bytes": 109612,
+      "sha256": "7468c6d03dde"
     },
     "floor-1-1101-661": {
-      "file": "./models/spatial/room-b661e4b555-9f4d942f385d.glb",
+      "file": "./models/spatial/room-b661e4b555-b93cadf37ae1.glb",
       "kind": "storage",
       "view": {
         "floor": 1,
@@ -252,11 +253,11 @@
         "evidence": "schematic"
       },
       "meshCount": 16,
-      "bytes": 108616,
-      "sha256": "9f4d942f385d"
+      "bytes": 109888,
+      "sha256": "b93cadf37ae1"
     },
     "floor-1-938-792": {
-      "file": "./models/spatial/room-a7760dc677-7bd61bd561ce.glb",
+      "file": "./models/spatial/room-a7760dc677-ad26b50ad0e9.glb",
       "kind": "storage",
       "view": {
         "floor": 1,
@@ -268,11 +269,11 @@
         "evidence": "schematic"
       },
       "meshCount": 16,
-      "bytes": 108852,
-      "sha256": "7bd61bd561ce"
+      "bytes": 110124,
+      "sha256": "ad26b50ad0e9"
     },
     "floor-1-1019-792": {
-      "file": "./models/spatial/room-f0b51e0776-6a4701c35f40.glb",
+      "file": "./models/spatial/room-f0b51e0776-567071a83b55.glb",
       "kind": "storage",
       "view": {
         "floor": 1,
@@ -284,11 +285,11 @@
         "evidence": "schematic"
       },
       "meshCount": 16,
-      "bytes": 109088,
-      "sha256": "6a4701c35f40"
+      "bytes": 110360,
+      "sha256": "567071a83b55"
     },
     "floor-1-1082-792": {
-      "file": "./models/spatial/room-9a45009812-e7fd7eaf2ae0.glb",
+      "file": "./models/spatial/room-9a45009812-cffe1e86ce35.glb",
       "kind": "storage",
       "view": {
         "floor": 1,
@@ -300,11 +301,11 @@
         "evidence": "schematic"
       },
       "meshCount": 16,
-      "bytes": 109324,
-      "sha256": "e7fd7eaf2ae0"
+      "bytes": 110596,
+      "sha256": "cffe1e86ce35"
     },
     "floor-1-1149-792": {
-      "file": "./models/spatial/room-5eae32c6b8-1f6fa08b898b.glb",
+      "file": "./models/spatial/room-5eae32c6b8-2f863b7de864.glb",
       "kind": "storage",
       "view": {
         "floor": 1,
@@ -316,11 +317,11 @@
         "evidence": "schematic"
       },
       "meshCount": 16,
-      "bytes": 109560,
-      "sha256": "1f6fa08b898b"
+      "bytes": 110832,
+      "sha256": "2f863b7de864"
     },
     "floor-1-1215-792": {
-      "file": "./models/spatial/room-b89c1eb58e-078acd143421.glb",
+      "file": "./models/spatial/room-b89c1eb58e-11e18a488ada.glb",
       "kind": "storage",
       "view": {
         "floor": 1,
@@ -332,11 +333,11 @@
         "evidence": "schematic"
       },
       "meshCount": 16,
-      "bytes": 109796,
-      "sha256": "078acd143421"
+      "bytes": 111068,
+      "sha256": "11e18a488ada"
     },
     "floor-1-1065-397": {
-      "file": "./models/spatial/room-ab437e56c1-f8e3d6818352.glb",
+      "file": "./models/spatial/room-ab437e56c1-34dd24832fe6.glb",
       "kind": "clinic",
       "view": {
         "floor": 1,
@@ -348,11 +349,11 @@
         "evidence": "schematic"
       },
       "meshCount": 27,
-      "bytes": 135672,
-      "sha256": "f8e3d6818352"
+      "bytes": 137820,
+      "sha256": "34dd24832fe6"
     },
     "floor-1-993-397": {
-      "file": "./models/spatial/room-4dca0be36f-7c11d830e2a7.glb",
+      "file": "./models/spatial/room-4dca0be36f-6b8ad711de7c.glb",
       "kind": "kindergarten",
       "view": {
         "floor": 1,
@@ -364,11 +365,11 @@
         "evidence": "schematic"
       },
       "meshCount": 34,
-      "bytes": 208680,
-      "sha256": "7c11d830e2a7"
+      "bytes": 211380,
+      "sha256": "6b8ad711de7c"
     },
     "floor-1-986-315": {
-      "file": "./models/spatial/room-6e162e5190-b9b3807959eb.glb",
+      "file": "./models/spatial/room-6e162e5190-b6aadc951fe9.glb",
       "kind": "kindergarten",
       "view": {
         "floor": 1,
@@ -380,11 +381,11 @@
         "evidence": "schematic"
       },
       "meshCount": 32,
-      "bytes": 245640,
-      "sha256": "b9b3807959eb"
+      "bytes": 248180,
+      "sha256": "b6aadc951fe9"
     },
     "floor-1-985-253": {
-      "file": "./models/spatial/room-9f7790d74e-a7de345c7f2b.glb",
+      "file": "./models/spatial/room-9f7790d74e-7a43bc588cb5.glb",
       "kind": "kindergarten",
       "view": {
         "floor": 1,
@@ -396,11 +397,11 @@
         "evidence": "schematic"
       },
       "meshCount": 32,
-      "bytes": 245900,
-      "sha256": "a7de345c7f2b"
+      "bytes": 248440,
+      "sha256": "7a43bc588cb5"
     },
     "floor-1-999-179": {
-      "file": "./models/spatial/room-129f364613-2ae3b16e0e4e.glb",
+      "file": "./models/spatial/room-129f364613-b39d0c53c304.glb",
       "kind": "kindergarten",
       "view": {
         "floor": 1,
@@ -412,11 +413,11 @@
         "evidence": "schematic"
       },
       "meshCount": 32,
-      "bytes": 246160,
-      "sha256": "2ae3b16e0e4e"
+      "bytes": 248700,
+      "sha256": "b39d0c53c304"
     },
     "floor-1-1082-179": {
-      "file": "./models/spatial/room-8065e408a1-2fd24277e6e2.glb",
+      "file": "./models/spatial/room-8065e408a1-1f4dcdea1f95.glb",
       "kind": "kindergarten",
       "view": {
         "floor": 1,
@@ -428,11 +429,11 @@
         "evidence": "schematic"
       },
       "meshCount": 32,
-      "bytes": 246420,
-      "sha256": "2fd24277e6e2"
+      "bytes": 248960,
+      "sha256": "1f4dcdea1f95"
     },
     "floor-1-1215-179": {
-      "file": "./models/spatial/room-f8b633647d-84462859c9cb.glb",
+      "file": "./models/spatial/room-f8b633647d-8085192c7688.glb",
       "kind": "kindergarten",
       "view": {
         "floor": 1,
@@ -445,11 +446,11 @@
         "heading": "plan-right"
       },
       "meshCount": 32,
-      "bytes": 246708,
-      "sha256": "84462859c9cb"
+      "bytes": 249248,
+      "sha256": "8085192c7688"
     },
     "floor-1-1221-278": {
-      "file": "./models/spatial/room-2adee2152b-bb3e42300cc1.glb",
+      "file": "./models/spatial/room-2adee2152b-263d8e95c5c6.glb",
       "kind": "kindergarten",
       "view": {
         "floor": 1,
@@ -462,11 +463,11 @@
         "heading": "plan-right"
       },
       "meshCount": 32,
-      "bytes": 246996,
-      "sha256": "bb3e42300cc1"
+      "bytes": 249536,
+      "sha256": "263d8e95c5c6"
     },
     "floor-1-1221-321": {
-      "file": "./models/spatial/room-3648737ba5-3ba15889783d.glb",
+      "file": "./models/spatial/room-3648737ba5-17a5124064d1.glb",
       "kind": "kindergarten",
       "view": {
         "floor": 1,
@@ -478,11 +479,11 @@
         "evidence": "schematic"
       },
       "meshCount": 34,
-      "bytes": 210608,
-      "sha256": "3ba15889783d"
+      "bytes": 213312,
+      "sha256": "17a5124064d1"
     },
     "floor-1-1199-384": {
-      "file": "./models/spatial/room-c61a244c34-5b23c7dfd916.glb",
+      "file": "./models/spatial/room-c61a244c34-d77dfd38620b.glb",
       "kind": "office",
       "view": {
         "floor": 1,
@@ -494,11 +495,11 @@
         "evidence": "schematic"
       },
       "meshCount": 26,
-      "bytes": 177356,
-      "sha256": "5b23c7dfd916"
+      "bytes": 179424,
+      "sha256": "d77dfd38620b"
     },
     "103 A": {
-      "file": "./models/spatial/room-4a3cdcc735-f37787c87b4b.glb",
+      "file": "./models/spatial/room-4a3cdcc735-35a58013a44e.glb",
       "kind": "library",
       "view": {
         "floor": 1,
@@ -510,11 +511,11 @@
         "evidence": "schematic"
       },
       "meshCount": 27,
-      "bytes": 360076,
-      "sha256": "f37787c87b4b"
+      "bytes": 362216,
+      "sha256": "35a58013a44e"
     },
     "floor-1-705-278": {
-      "file": "./models/spatial/room-cb60f74c1c-2970541b6178.glb",
+      "file": "./models/spatial/room-cb60f74c1c-dddfa5f54ce6.glb",
       "kind": "music",
       "view": {
         "floor": 1,
@@ -526,11 +527,11 @@
         "evidence": "schematic"
       },
       "meshCount": 31,
-      "bytes": 182456,
-      "sha256": "2970541b6178"
+      "bytes": 184928,
+      "sha256": "dddfa5f54ce6"
     },
     "floor-1-815-278": {
-      "file": "./models/spatial/room-03bcb6b168-f91e0b2e0796.glb",
+      "file": "./models/spatial/room-03bcb6b168-e329cd5e098e.glb",
       "kind": "dance",
       "view": {
         "floor": 1,
@@ -542,11 +543,11 @@
         "evidence": "schematic"
       },
       "meshCount": 25,
-      "bytes": 126968,
-      "sha256": "f91e0b2e0796"
+      "bytes": 128960,
+      "sha256": "e329cd5e098e"
     },
     "floor-1-718-383": {
-      "file": "./models/spatial/room-d36a0f4596-210c46d735ea.glb",
+      "file": "./models/spatial/room-d36a0f4596-8b63d0f5f7b3.glb",
       "kind": "podcast",
       "view": {
         "floor": 1,
@@ -558,11 +559,11 @@
         "evidence": "schematic"
       },
       "meshCount": 30,
-      "bytes": 228212,
-      "sha256": "210c46d735ea"
+      "bytes": 230600,
+      "sha256": "8b63d0f5f7b3"
     },
     "floor-1-824-382": {
-      "file": "./models/spatial/room-a71f5d7e1e-039fac93d13b.glb",
+      "file": "./models/spatial/room-a71f5d7e1e-120d26cba925.glb",
       "kind": "band",
       "view": {
         "floor": 1,
@@ -574,11 +575,11 @@
         "evidence": "schematic"
       },
       "meshCount": 32,
-      "bytes": 165612,
-      "sha256": "039fac93d13b"
+      "bytes": 168168,
+      "sha256": "120d26cba925"
     },
     "floor-1-1264-669": {
-      "file": "./models/spatial/room-227a732e5f-3cc75c8045c8.glb",
+      "file": "./models/spatial/room-227a732e5f-b5d89a70f3e5.glb",
       "kind": "mechanical",
       "view": {
         "floor": 1,
@@ -590,11 +591,11 @@
         "evidence": "schematic"
       },
       "meshCount": 12,
-      "bytes": 59260,
-      "sha256": "3cc75c8045c8"
+      "bytes": 60216,
+      "sha256": "b5d89a70f3e5"
     },
     "floor-1-1204-670": {
-      "file": "./models/spatial/room-2d8b693a3d-6a90aa85af4c.glb",
+      "file": "./models/spatial/room-2d8b693a3d-77318c81f5af.glb",
       "kind": "utility",
       "view": {
         "floor": 1,
@@ -606,11 +607,11 @@
         "evidence": "schematic"
       },
       "meshCount": 13,
-      "bytes": 50504,
-      "sha256": "6a90aa85af4c"
+      "bytes": 51536,
+      "sha256": "77318c81f5af"
     },
     "floor-1-1182-628": {
-      "file": "./models/spatial/room-42216129f9-cd869286ebae.glb",
+      "file": "./models/spatial/room-42216129f9-7a1d1993f792.glb",
       "kind": "bathroom",
       "view": {
         "floor": 1,
@@ -622,11 +623,11 @@
         "evidence": "schematic"
       },
       "meshCount": 13,
-      "bytes": 71092,
-      "sha256": "cd869286ebae"
+      "bytes": 72128,
+      "sha256": "7a1d1993f792"
     },
     "floor-1-1183-694": {
-      "file": "./models/spatial/room-ec2ed31c0e-6557f9c5f392.glb",
+      "file": "./models/spatial/room-ec2ed31c0e-683387be7177.glb",
       "kind": "bathroom",
       "view": {
         "floor": 1,
@@ -638,11 +639,11 @@
         "evidence": "schematic"
       },
       "meshCount": 13,
-      "bytes": 71372,
-      "sha256": "6557f9c5f392"
+      "bytes": 72408,
+      "sha256": "683387be7177"
     },
     "floor-1-1181-583": {
-      "file": "./models/spatial/room-d55ec92fa0-ca3b561523ab.glb",
+      "file": "./models/spatial/room-d55ec92fa0-6843cea81126.glb",
       "kind": "mechanical",
       "view": {
         "floor": 1,
@@ -654,11 +655,11 @@
         "evidence": "schematic"
       },
       "meshCount": 12,
-      "bytes": 60284,
-      "sha256": "ca3b561523ab"
+      "bytes": 61240,
+      "sha256": "6843cea81126"
     },
     "floor-1-126-365": {
-      "file": "./models/spatial/room-8f5a953104-9d76786c0bf7.glb",
+      "file": "./models/spatial/room-8f5a953104-88514151614d.glb",
       "kind": "gallery",
       "view": {
         "floor": 1,
@@ -671,11 +672,11 @@
         "heading": "plan-left"
       },
       "meshCount": 29,
-      "bytes": 180564,
-      "sha256": "9d76786c0bf7"
+      "bytes": 182876,
+      "sha256": "88514151614d"
     },
     "floor-1-193-274": {
-      "file": "./models/spatial/room-71b24a225e-ec6fab9a1226.glb",
+      "file": "./models/spatial/room-71b24a225e-d67f3b71e57e.glb",
       "kind": "mechanical",
       "view": {
         "floor": 1,
@@ -687,11 +688,11 @@
         "evidence": "schematic"
       },
       "meshCount": 12,
-      "bytes": 60812,
-      "sha256": "ec6fab9a1226"
+      "bytes": 61768,
+      "sha256": "d67f3b71e57e"
     },
     "floor-1-213-315": {
-      "file": "./models/spatial/room-2fb7c68808-987e49a1b57e.glb",
+      "file": "./models/spatial/room-2fb7c68808-5586f51b785f.glb",
       "kind": "bathroom",
       "view": {
         "floor": 1,
@@ -703,11 +704,11 @@
         "evidence": "schematic"
       },
       "meshCount": 13,
-      "bytes": 72396,
-      "sha256": "987e49a1b57e"
+      "bytes": 73432,
+      "sha256": "5586f51b785f"
     },
     "floor-1-416-301": {
-      "file": "./models/spatial/room-b634fb56f2-259fec11c48f.glb",
+      "file": "./models/spatial/room-b634fb56f2-a6f85d786bd3.glb",
       "kind": "cafeteria",
       "view": {
         "floor": 1,
@@ -720,11 +721,11 @@
         "heading": "plan-left"
       },
       "meshCount": 24,
-      "bytes": 401680,
-      "sha256": "259fec11c48f"
+      "bytes": 403584,
+      "sha256": "a6f85d786bd3"
     },
     "floor-1-619-261": {
-      "file": "./models/spatial/room-8a5b151cd2-7867a1e0956e.glb",
+      "file": "./models/spatial/room-8a5b151cd2-33b6410b3d1e.glb",
       "kind": "recycling",
       "view": {
         "floor": 1,
@@ -736,11 +737,11 @@
         "evidence": "schematic"
       },
       "meshCount": 14,
-      "bytes": 50204,
-      "sha256": "7867a1e0956e"
+      "bytes": 51320,
+      "sha256": "33b6410b3d1e"
     },
     "floor-1-603-321": {
-      "file": "./models/spatial/room-08d0c513c0-825c7dbeba09.glb",
+      "file": "./models/spatial/room-08d0c513c0-a43150645145.glb",
       "kind": "bathroom",
       "view": {
         "floor": 1,
@@ -752,11 +753,11 @@
         "evidence": "schematic"
       },
       "meshCount": 13,
-      "bytes": 73160,
-      "sha256": "825c7dbeba09"
+      "bytes": 74196,
+      "sha256": "a43150645145"
     },
     "floor-1-628-387": {
-      "file": "./models/spatial/room-813824b55c-ad775e7871f9.glb",
+      "file": "./models/spatial/room-813824b55c-571476a39b62.glb",
       "kind": "bathroom",
       "view": {
         "floor": 1,
@@ -768,11 +769,11 @@
         "evidence": "schematic"
       },
       "meshCount": 13,
-      "bytes": 73408,
-      "sha256": "ad775e7871f9"
+      "bytes": 74440,
+      "sha256": "571476a39b62"
     },
     "floor-1-129-525": {
-      "file": "./models/spatial/room-2538efebe6-005fb3c363bd.glb",
+      "file": "./models/spatial/room-2538efebe6-2c84bd09aa74.glb",
       "kind": "entrance",
       "view": {
         "floor": 1,
@@ -785,11 +786,11 @@
         "heading": "plan-right"
       },
       "meshCount": 19,
-      "bytes": 163572,
-      "sha256": "005fb3c363bd"
+      "bytes": 165084,
+      "sha256": "2c84bd09aa74"
     },
     "floor-1-126-255": {
-      "file": "./models/spatial/room-db5563705e-acf8aca37230.glb",
+      "file": "./models/spatial/room-db5563705e-8a14fef2bc14.glb",
       "kind": "gallery",
       "view": {
         "floor": 1,
@@ -802,11 +803,11 @@
         "heading": "plan-left"
       },
       "meshCount": 29,
-      "bytes": 182716,
-      "sha256": "acf8aca37230"
+      "bytes": 185028,
+      "sha256": "8a14fef2bc14"
     },
     "floor-1-303-697": {
-      "file": "./models/spatial/room-367c360e8b-572a2c2c749e.glb",
+      "file": "./models/spatial/room-367c360e8b-85fafe848757.glb",
       "kind": "bathroom",
       "view": {
         "floor": 1,
@@ -818,11 +819,11 @@
         "evidence": "schematic"
       },
       "meshCount": 13,
-      "bytes": 74216,
-      "sha256": "572a2c2c749e"
+      "bytes": 75248,
+      "sha256": "85fafe848757"
     },
     "floor-1-297-670": {
-      "file": "./models/spatial/room-88db8d3351-18c7fff8d4b0.glb",
+      "file": "./models/spatial/room-88db8d3351-ce36d04d88b5.glb",
       "kind": "accessible-bathroom",
       "view": {
         "floor": 1,
@@ -834,11 +835,11 @@
         "evidence": "schematic"
       },
       "meshCount": 14,
-      "bytes": 63760,
-      "sha256": "18c7fff8d4b0"
+      "bytes": 64876,
+      "sha256": "ce36d04d88b5"
     },
     "floor-1-307-633": {
-      "file": "./models/spatial/room-0fdaf20e90-d777218f9bb9.glb",
+      "file": "./models/spatial/room-0fdaf20e90-587e0f89c17a.glb",
       "kind": "bathroom",
       "view": {
         "floor": 1,
@@ -850,11 +851,11 @@
         "evidence": "schematic"
       },
       "meshCount": 13,
-      "bytes": 74708,
-      "sha256": "d777218f9bb9"
+      "bytes": 75744,
+      "sha256": "587e0f89c17a"
     },
     "160 E": {
-      "file": "./models/spatial/room-d6fda7ab21-c344b3272545.glb",
+      "file": "./models/spatial/room-d6fda7ab21-c0f39834b2fd.glb",
       "kind": "kindergarten-library",
       "view": {
         "floor": 1,
@@ -866,11 +867,11 @@
         "evidence": "schematic"
       },
       "meshCount": 29,
-      "bytes": 251868,
-      "sha256": "c344b3272545"
+      "bytes": 254176,
+      "sha256": "c0f39834b2fd"
     },
     "floor-1-1272-221": {
-      "file": "./models/spatial/room-5abaf026b0-0b8eb8220f57.glb",
+      "file": "./models/spatial/room-5abaf026b0-d94024087ffc.glb",
       "kind": "bathroom",
       "view": {
         "floor": 1,
@@ -882,11 +883,11 @@
         "evidence": "schematic"
       },
       "meshCount": 13,
-      "bytes": 75212,
-      "sha256": "0b8eb8220f57"
+      "bytes": 76248,
+      "sha256": "d94024087ffc"
     },
     "floor-1-1170-169": {
-      "file": "./models/spatial/room-2e8bb4498a-2da384299818.glb",
+      "file": "./models/spatial/room-2e8bb4498a-3afc93b4dbc0.glb",
       "kind": "bathroom",
       "view": {
         "floor": 1,
@@ -898,11 +899,11 @@
         "evidence": "schematic"
       },
       "meshCount": 13,
-      "bytes": 75460,
-      "sha256": "2da384299818"
+      "bytes": 76496,
+      "sha256": "3afc93b4dbc0"
     },
     "floor-1-1168-217": {
-      "file": "./models/spatial/room-4b5055e357-8a2b5a0947f3.glb",
+      "file": "./models/spatial/room-4b5055e357-fd7f58ff2735.glb",
       "kind": "bathroom",
       "view": {
         "floor": 1,
@@ -914,11 +915,11 @@
         "evidence": "schematic"
       },
       "meshCount": 13,
-      "bytes": 75708,
-      "sha256": "8a2b5a0947f3"
+      "bytes": 76744,
+      "sha256": "fd7f58ff2735"
     },
     "floor-2-302-808": {
-      "file": "./models/spatial/room-91f01adaed-eb98574d303b.glb",
+      "file": "./models/spatial/room-91f01adaed-aa4828e9c100.glb",
       "kind": "classroom",
       "view": {
         "floor": 2,
@@ -931,11 +932,11 @@
         "heading": "plan-down"
       },
       "meshCount": 24,
-      "bytes": 608700,
-      "sha256": "eb98574d303b"
+      "bytes": 610528,
+      "sha256": "aa4828e9c100"
     },
     "floor-2-372-808": {
-      "file": "./models/spatial/room-1583c54c8e-88cacf782a5e.glb",
+      "file": "./models/spatial/room-1583c54c8e-ea54f1c9a6ab.glb",
       "kind": "classroom",
       "view": {
         "floor": 2,
@@ -948,11 +949,11 @@
         "heading": "plan-down"
       },
       "meshCount": 24,
-      "bytes": 608984,
-      "sha256": "88cacf782a5e"
+      "bytes": 610812,
+      "sha256": "ea54f1c9a6ab"
     },
     "floor-2-438-808": {
-      "file": "./models/spatial/room-283b9eba5f-9c6c9ad4f9ee.glb",
+      "file": "./models/spatial/room-283b9eba5f-1e8a0e88d3c9.glb",
       "kind": "classroom",
       "view": {
         "floor": 2,
@@ -965,11 +966,11 @@
         "heading": "plan-down"
       },
       "meshCount": 24,
-      "bytes": 609272,
-      "sha256": "9c6c9ad4f9ee"
+      "bytes": 611096,
+      "sha256": "1e8a0e88d3c9"
     },
     "floor-2-506-808": {
-      "file": "./models/spatial/room-e880ad9ca2-c4cda83a83c2.glb",
+      "file": "./models/spatial/room-e880ad9ca2-ec1ea032b5bc.glb",
       "kind": "classroom",
       "view": {
         "floor": 2,
@@ -982,11 +983,11 @@
         "heading": "plan-down"
       },
       "meshCount": 24,
-      "bytes": 609556,
-      "sha256": "c4cda83a83c2"
+      "bytes": 611380,
+      "sha256": "ec1ea032b5bc"
     },
     "floor-2-588-808": {
-      "file": "./models/spatial/room-76579135fa-46daf96f7c0e.glb",
+      "file": "./models/spatial/room-76579135fa-1c6b64ec49ad.glb",
       "kind": "classroom",
       "view": {
         "floor": 2,
@@ -999,11 +1000,11 @@
         "heading": "plan-down"
       },
       "meshCount": 24,
-      "bytes": 609840,
-      "sha256": "46daf96f7c0e"
+      "bytes": 611668,
+      "sha256": "1c6b64ec49ad"
     },
     "floor-2-419-674": {
-      "file": "./models/spatial/room-9df6e79b51-e7e1dbb4537f.glb",
+      "file": "./models/spatial/room-9df6e79b51-96e636eeefac.glb",
       "kind": "large-classroom",
       "view": {
         "floor": 2,
@@ -1016,11 +1017,11 @@
         "heading": "plan-up"
       },
       "meshCount": 29,
-      "bytes": 778284,
-      "sha256": "e7e1dbb4537f"
+      "bytes": 780508,
+      "sha256": "96e636eeefac"
     },
     "floor-2-525-674": {
-      "file": "./models/spatial/room-a84ef0fa6e-eeec39347ff7.glb",
+      "file": "./models/spatial/room-a84ef0fa6e-64742f210036.glb",
       "kind": "large-classroom",
       "view": {
         "floor": 2,
@@ -1033,11 +1034,11 @@
         "heading": "plan-up"
       },
       "meshCount": 29,
-      "bytes": 778576,
-      "sha256": "eeec39347ff7"
+      "bytes": 780800,
+      "sha256": "64742f210036"
     },
     "floor-2-721-674": {
-      "file": "./models/spatial/room-2e6bd316db-58d24fc8be6e.glb",
+      "file": "./models/spatial/room-2e6bd316db-9248ea990891.glb",
       "kind": "large-classroom",
       "view": {
         "floor": 2,
@@ -1050,11 +1051,11 @@
         "heading": "plan-up"
       },
       "meshCount": 29,
-      "bytes": 778864,
-      "sha256": "58d24fc8be6e"
+      "bytes": 781092,
+      "sha256": "9248ea990891"
     },
     "floor-2-827-674": {
-      "file": "./models/spatial/room-04ee8f8666-6b201b8be18b.glb",
+      "file": "./models/spatial/room-04ee8f8666-96c2243d8796.glb",
       "kind": "large-classroom",
       "view": {
         "floor": 2,
@@ -1067,11 +1068,11 @@
         "heading": "plan-up"
       },
       "meshCount": 29,
-      "bytes": 779156,
-      "sha256": "6b201b8be18b"
+      "bytes": 781380,
+      "sha256": "96c2243d8796"
     },
     "floor-2-704-808": {
-      "file": "./models/spatial/room-b46305f7cd-73bc35bf5373.glb",
+      "file": "./models/spatial/room-b46305f7cd-8acb1a8a280c.glb",
       "kind": "classroom",
       "view": {
         "floor": 2,
@@ -1084,11 +1085,11 @@
         "heading": "plan-down"
       },
       "meshCount": 24,
-      "bytes": 611288,
-      "sha256": "73bc35bf5373"
+      "bytes": 613116,
+      "sha256": "8acb1a8a280c"
     },
     "floor-2-771-808": {
-      "file": "./models/spatial/room-39413eac6f-0efb1c8cc455.glb",
+      "file": "./models/spatial/room-39413eac6f-bb0e9d51c413.glb",
       "kind": "classroom",
       "view": {
         "floor": 2,
@@ -1101,11 +1102,11 @@
         "heading": "plan-down"
       },
       "meshCount": 24,
-      "bytes": 611576,
-      "sha256": "0efb1c8cc455"
+      "bytes": 613400,
+      "sha256": "bb0e9d51c413"
     },
     "floor-2-840-808": {
-      "file": "./models/spatial/room-95142fd208-09c9cb298154.glb",
+      "file": "./models/spatial/room-95142fd208-e059402e7912.glb",
       "kind": "classroom",
       "view": {
         "floor": 2,
@@ -1118,11 +1119,11 @@
         "heading": "plan-down"
       },
       "meshCount": 24,
-      "bytes": 611860,
-      "sha256": "09c9cb298154"
+      "bytes": 613684,
+      "sha256": "e059402e7912"
     },
     "floor-2-1019-674": {
-      "file": "./models/spatial/room-caeb1709de-8bfa4484795e.glb",
+      "file": "./models/spatial/room-caeb1709de-cf7a30714481.glb",
       "kind": "large-classroom",
       "view": {
         "floor": 2,
@@ -1135,11 +1136,11 @@
         "heading": "plan-up"
       },
       "meshCount": 29,
-      "bytes": 780304,
-      "sha256": "8bfa4484795e"
+      "bytes": 782528,
+      "sha256": "cf7a30714481"
     },
     "floor-2-1122-674": {
-      "file": "./models/spatial/room-f72e388499-20817500c630.glb",
+      "file": "./models/spatial/room-f72e388499-cca288a6bb19.glb",
       "kind": "large-classroom",
       "view": {
         "floor": 2,
@@ -1152,11 +1153,11 @@
         "heading": "plan-up"
       },
       "meshCount": 29,
-      "bytes": 780596,
-      "sha256": "20817500c630"
+      "bytes": 782820,
+      "sha256": "cca288a6bb19"
     },
     "floor-2-955-808": {
-      "file": "./models/spatial/room-e24f5887ef-cb39bfaa66de.glb",
+      "file": "./models/spatial/room-e24f5887ef-9c2bb304e88a.glb",
       "kind": "classroom",
       "view": {
         "floor": 2,
@@ -1169,11 +1170,11 @@
         "heading": "plan-down"
       },
       "meshCount": 24,
-      "bytes": 612728,
-      "sha256": "cb39bfaa66de"
+      "bytes": 614556,
+      "sha256": "9c2bb304e88a"
     },
     "floor-2-1038-808": {
-      "file": "./models/spatial/room-28a5151299-238b8eb9c9d8.glb",
+      "file": "./models/spatial/room-28a5151299-94ab870048e8.glb",
       "kind": "classroom",
       "view": {
         "floor": 2,
@@ -1186,11 +1187,11 @@
         "heading": "plan-down"
       },
       "meshCount": 24,
-      "bytes": 613016,
-      "sha256": "238b8eb9c9d8"
+      "bytes": 614840,
+      "sha256": "94ab870048e8"
     },
     "floor-2-1103-808": {
-      "file": "./models/spatial/room-d2b07167c5-3cf618124fc0.glb",
+      "file": "./models/spatial/room-d2b07167c5-5b280e7a3ee8.glb",
       "kind": "classroom",
       "view": {
         "floor": 2,
@@ -1203,11 +1204,11 @@
         "heading": "plan-down"
       },
       "meshCount": 24,
-      "bytes": 613300,
-      "sha256": "3cf618124fc0"
+      "bytes": 615128,
+      "sha256": "5b280e7a3ee8"
     },
     "floor-2-1172-808": {
-      "file": "./models/spatial/room-da5ada8cad-eb89c573d4ad.glb",
+      "file": "./models/spatial/room-da5ada8cad-c31c841d6518.glb",
       "kind": "classroom",
       "view": {
         "floor": 2,
@@ -1220,11 +1221,11 @@
         "heading": "plan-down"
       },
       "meshCount": 24,
-      "bytes": 613588,
-      "sha256": "eb89c573d4ad"
+      "bytes": 615412,
+      "sha256": "c31c841d6518"
     },
     "floor-2-1239-808": {
-      "file": "./models/spatial/room-1e7ecf8ad2-1bd3983b76cd.glb",
+      "file": "./models/spatial/room-1e7ecf8ad2-7bea6efa331c.glb",
       "kind": "classroom",
       "view": {
         "floor": 2,
@@ -1237,11 +1238,11 @@
         "heading": "plan-down"
       },
       "meshCount": 24,
-      "bytes": 613872,
-      "sha256": "1bd3983b76cd"
+      "bytes": 615700,
+      "sha256": "7bea6efa331c"
     },
     "floor-2-1289-682": {
-      "file": "./models/spatial/room-c6b895eede-49e05574852a.glb",
+      "file": "./models/spatial/room-c6b895eede-e205c829cbda.glb",
       "kind": "mechanical",
       "view": {
         "floor": 2,
@@ -1253,11 +1254,11 @@
         "evidence": "schematic"
       },
       "meshCount": 12,
-      "bytes": 70080,
-      "sha256": "49e05574852a"
+      "bytes": 71032,
+      "sha256": "e205c829cbda"
     },
     "floor-2-1228-684": {
-      "file": "./models/spatial/room-8a4d882c13-9dc5032ef23c.glb",
+      "file": "./models/spatial/room-8a4d882c13-d4f05995191a.glb",
       "kind": "utility",
       "view": {
         "floor": 2,
@@ -1269,11 +1270,11 @@
         "evidence": "schematic"
       },
       "meshCount": 13,
-      "bytes": 61324,
-      "sha256": "9dc5032ef23c"
+      "bytes": 62356,
+      "sha256": "d4f05995191a"
     },
     "floor-2-1206-641": {
-      "file": "./models/spatial/room-ddd428047b-7aada1d76bdc.glb",
+      "file": "./models/spatial/room-ddd428047b-72bdd7406f22.glb",
       "kind": "bathroom",
       "view": {
         "floor": 2,
@@ -1285,11 +1286,11 @@
         "evidence": "schematic"
       },
       "meshCount": 13,
-      "bytes": 81916,
-      "sha256": "7aada1d76bdc"
+      "bytes": 82952,
+      "sha256": "72bdd7406f22"
     },
     "floor-2-1207-708": {
-      "file": "./models/spatial/room-b1f4497bcc-f8b8cfd36757.glb",
+      "file": "./models/spatial/room-b1f4497bcc-bcd25097846c.glb",
       "kind": "bathroom",
       "view": {
         "floor": 2,
@@ -1301,11 +1302,11 @@
         "evidence": "schematic"
       },
       "meshCount": 13,
-      "bytes": 82164,
-      "sha256": "f8b8cfd36757"
+      "bytes": 83200,
+      "sha256": "bcd25097846c"
     },
     "floor-2-612-326": {
-      "file": "./models/spatial/room-642a2fc147-db79635144ff.glb",
+      "file": "./models/spatial/room-642a2fc147-5bd28ae7a3f4.glb",
       "kind": "bathroom",
       "view": {
         "floor": 2,
@@ -1317,11 +1318,11 @@
         "evidence": "schematic"
       },
       "meshCount": 13,
-      "bytes": 82412,
-      "sha256": "db79635144ff"
+      "bytes": 83448,
+      "sha256": "5bd28ae7a3f4"
     },
     "floor-2-637-393": {
-      "file": "./models/spatial/room-879864deb9-86fe5273b1a8.glb",
+      "file": "./models/spatial/room-879864deb9-c11ee1139c8b.glb",
       "kind": "bathroom",
       "view": {
         "floor": 2,
@@ -1333,11 +1334,11 @@
         "evidence": "schematic"
       },
       "meshCount": 13,
-      "bytes": 82660,
-      "sha256": "86fe5273b1a8"
+      "bytes": 83696,
+      "sha256": "c11ee1139c8b"
     },
     "floor-2-305-712": {
-      "file": "./models/spatial/room-d023cf7be9-1fd76c96396c.glb",
+      "file": "./models/spatial/room-d023cf7be9-f97597af8f52.glb",
       "kind": "bathroom",
       "view": {
         "floor": 2,
@@ -1349,11 +1350,11 @@
         "evidence": "schematic"
       },
       "meshCount": 13,
-      "bytes": 82908,
-      "sha256": "1fd76c96396c"
+      "bytes": 83944,
+      "sha256": "f97597af8f52"
     },
     "floor-2-298-684": {
-      "file": "./models/spatial/room-c8c7c07a0c-129d5611d9d3.glb",
+      "file": "./models/spatial/room-c8c7c07a0c-9ac2b55f4e6b.glb",
       "kind": "accessible-bathroom",
       "view": {
         "floor": 2,
@@ -1365,11 +1366,11 @@
         "evidence": "schematic"
       },
       "meshCount": 14,
-      "bytes": 72464,
-      "sha256": "129d5611d9d3"
+      "bytes": 73580,
+      "sha256": "9ac2b55f4e6b"
     },
     "floor-2-309-646": {
-      "file": "./models/spatial/room-c1c25bdb6e-ab6ac29e76b1.glb",
+      "file": "./models/spatial/room-c1c25bdb6e-a0ecdc2cfab0.glb",
       "kind": "bathroom",
       "view": {
         "floor": 2,
@@ -1381,11 +1382,11 @@
         "evidence": "schematic"
       },
       "meshCount": 13,
-      "bytes": 83408,
-      "sha256": "ab6ac29e76b1"
+      "bytes": 84440,
+      "sha256": "a0ecdc2cfab0"
     },
     "floor-2-1123-394": {
-      "file": "./models/spatial/room-5ae4c29333-d8d1d84faf8b.glb",
+      "file": "./models/spatial/room-5ae4c29333-c869f0e57a64.glb",
       "kind": "elementary",
       "view": {
         "floor": 2,
@@ -1397,11 +1398,11 @@
         "evidence": "schematic"
       },
       "meshCount": 29,
-      "bytes": 693064,
-      "sha256": "d8d1d84faf8b"
+      "bytes": 695292,
+      "sha256": "c869f0e57a64"
     },
     "floor-2-1023-394": {
-      "file": "./models/spatial/room-806829a684-a4ff6dd01869.glb",
+      "file": "./models/spatial/room-806829a684-7d8ae1e0974b.glb",
       "kind": "elementary",
       "view": {
         "floor": 2,
@@ -1413,11 +1414,11 @@
         "evidence": "schematic"
       },
       "meshCount": 29,
-      "bytes": 693324,
-      "sha256": "a4ff6dd01869"
+      "bytes": 695548,
+      "sha256": "7d8ae1e0974b"
     },
     "floor-2-1007-312": {
-      "file": "./models/spatial/room-8e12db30d5-d220b5efa8de.glb",
+      "file": "./models/spatial/room-8e12db30d5-db7fc678431f.glb",
       "kind": "elementary",
       "view": {
         "floor": 2,
@@ -1429,11 +1430,11 @@
         "evidence": "schematic"
       },
       "meshCount": 24,
-      "bytes": 720004,
-      "sha256": "d220b5efa8de"
+      "bytes": 721828,
+      "sha256": "db7fc678431f"
     },
     "floor-2-1005-203": {
-      "file": "./models/spatial/room-2c6e445b7e-2ecde94d8082.glb",
+      "file": "./models/spatial/room-2c6e445b7e-207476a5070a.glb",
       "kind": "elementary",
       "view": {
         "floor": 2,
@@ -1445,11 +1446,11 @@
         "evidence": "schematic"
       },
       "meshCount": 24,
-      "bytes": 720264,
-      "sha256": "2ecde94d8082"
+      "bytes": 722088,
+      "sha256": "207476a5070a"
     },
     "floor-2-1091-194": {
-      "file": "./models/spatial/room-9bcaa72c2f-df20ea17e96b.glb",
+      "file": "./models/spatial/room-9bcaa72c2f-c822a34c1b7f.glb",
       "kind": "elementary",
       "view": {
         "floor": 2,
@@ -1461,11 +1462,11 @@
         "evidence": "schematic"
       },
       "meshCount": 24,
-      "bytes": 720524,
-      "sha256": "df20ea17e96b"
+      "bytes": 722348,
+      "sha256": "c822a34c1b7f"
     },
     "floor-2-1256-188": {
-      "file": "./models/spatial/room-bc806a2180-718cde1f28fa.glb",
+      "file": "./models/spatial/room-bc806a2180-23ac6a647f99.glb",
       "kind": "elementary",
       "view": {
         "floor": 2,
@@ -1477,11 +1478,11 @@
         "evidence": "schematic"
       },
       "meshCount": 24,
-      "bytes": 720784,
-      "sha256": "718cde1f28fa"
+      "bytes": 722608,
+      "sha256": "23ac6a647f99"
     },
     "floor-2-1240-313": {
-      "file": "./models/spatial/room-3f99b391fc-5f5854c1112c.glb",
+      "file": "./models/spatial/room-3f99b391fc-c691a626487d.glb",
       "kind": "elementary",
       "view": {
         "floor": 2,
@@ -1494,11 +1495,11 @@
         "heading": "plan-right"
       },
       "meshCount": 24,
-      "bytes": 721072,
-      "sha256": "5f5854c1112c"
+      "bytes": 722896,
+      "sha256": "c691a626487d"
     },
     "floor-2-1240-394": {
-      "file": "./models/spatial/room-03548da21e-2949d90925da.glb",
+      "file": "./models/spatial/room-03548da21e-c38e95dff59e.glb",
       "kind": "elementary",
       "view": {
         "floor": 2,
@@ -1510,11 +1511,11 @@
         "evidence": "schematic"
       },
       "meshCount": 29,
-      "bytes": 694912,
-      "sha256": "2949d90925da"
+      "bytes": 697136,
+      "sha256": "c38e95dff59e"
     },
     "floor-2-1186-219": {
-      "file": "./models/spatial/room-c7e7fc719c-5e7dc92e260d.glb",
+      "file": "./models/spatial/room-c7e7fc719c-0186b3e5fd4a.glb",
       "kind": "bathroom",
       "view": {
         "floor": 2,
@@ -1526,11 +1527,11 @@
         "evidence": "schematic"
       },
       "meshCount": 13,
-      "bytes": 85760,
-      "sha256": "5e7dc92e260d"
+      "bytes": 86796,
+      "sha256": "0186b3e5fd4a"
     },
     "floor-2-1189-175": {
-      "file": "./models/spatial/room-043c568cfd-988ff11001cf.glb",
+      "file": "./models/spatial/room-043c568cfd-d53e2a46e9ab.glb",
       "kind": "bathroom",
       "view": {
         "floor": 2,
@@ -1542,11 +1543,11 @@
         "evidence": "schematic"
       },
       "meshCount": 13,
-      "bytes": 86012,
-      "sha256": "988ff11001cf"
+      "bytes": 87048,
+      "sha256": "d53e2a46e9ab"
     },
     "floor-2-896-398": {
-      "file": "./models/spatial/room-8868b3b15d-d1b94c5f5f09.glb",
+      "file": "./models/spatial/room-8868b3b15d-5b7f13946f83.glb",
       "kind": "mechanical",
       "view": {
         "floor": 2,
@@ -1558,11 +1559,11 @@
         "evidence": "schematic"
       },
       "meshCount": 12,
-      "bytes": 74924,
-      "sha256": "d1b94c5f5f09"
+      "bytes": 75880,
+      "sha256": "5b7f13946f83"
     },
     "floor-2-918-350": {
-      "file": "./models/spatial/room-22e9205564-acd8efbc480f.glb",
+      "file": "./models/spatial/room-22e9205564-a6be62e1784f.glb",
       "kind": "bathroom",
       "view": {
         "floor": 2,
@@ -1574,11 +1575,11 @@
         "evidence": "schematic"
       },
       "meshCount": 13,
-      "bytes": 86508,
-      "sha256": "acd8efbc480f"
+      "bytes": 87544,
+      "sha256": "a6be62e1784f"
     },
     "floor-2-929-314": {
-      "file": "./models/spatial/room-d102dd850b-e4d44075952b.glb",
+      "file": "./models/spatial/room-d102dd850b-e354edb30a22.glb",
       "kind": "bathroom",
       "view": {
         "floor": 2,
@@ -1590,11 +1591,11 @@
         "evidence": "schematic"
       },
       "meshCount": 13,
-      "bytes": 86756,
-      "sha256": "e4d44075952b"
+      "bytes": 87792,
+      "sha256": "e354edb30a22"
     },
     "floor-2-772-363": {
-      "file": "./models/spatial/room-1fae6698e1-78413d88a950.glb",
+      "file": "./models/spatial/room-1fae6698e1-d1452e63f4ba.glb",
       "kind": "art-studio",
       "view": {
         "floor": 2,
@@ -1606,11 +1607,11 @@
         "evidence": "schematic"
       },
       "meshCount": 27,
-      "bytes": 282660,
-      "sha256": "78413d88a950"
+      "bytes": 284804,
+      "sha256": "d1452e63f4ba"
     },
     "floor-2-520-391": {
-      "file": "./models/spatial/room-47a608fe80-23b90f96d7ac.glb",
+      "file": "./models/spatial/room-47a608fe80-b1f07a05ba50.glb",
       "kind": "science-storage",
       "view": {
         "floor": 2,
@@ -1622,11 +1623,11 @@
         "evidence": "schematic"
       },
       "meshCount": 14,
-      "bytes": 122108,
-      "sha256": "23b90f96d7ac"
+      "bytes": 123224,
+      "sha256": "b1f07a05ba50"
     },
     "floor-2-515-319": {
-      "file": "./models/spatial/room-4dd716b7a1-605b95f98ec8.glb",
+      "file": "./models/spatial/room-4dd716b7a1-b1a3479ce5d5.glb",
       "kind": "biology",
       "view": {
         "floor": 2,
@@ -1638,11 +1639,11 @@
         "evidence": "schematic"
       },
       "meshCount": 26,
-      "bytes": 339764,
-      "sha256": "605b95f98ec8"
+      "bytes": 341748,
+      "sha256": "b1a3479ce5d5"
     },
     "floor-2-523-211": {
-      "file": "./models/spatial/room-081ce02ba7-47701d22f955.glb",
+      "file": "./models/spatial/room-081ce02ba7-027b81ee1cbe.glb",
       "kind": "chemistry",
       "view": {
         "floor": 2,
@@ -1654,11 +1655,11 @@
         "evidence": "schematic"
       },
       "meshCount": 28,
-      "bytes": 435584,
-      "sha256": "47701d22f955"
+      "bytes": 437728,
+      "sha256": "027b81ee1cbe"
     },
     "floor-2-424-192": {
-      "file": "./models/spatial/room-5c3d12cd00-eb21165cb9d0.glb",
+      "file": "./models/spatial/room-5c3d12cd00-c84a35397d81.glb",
       "kind": "plastic-workshop",
       "view": {
         "floor": 2,
@@ -1670,11 +1671,11 @@
         "evidence": "schematic"
       },
       "meshCount": 24,
-      "bytes": 268764,
-      "sha256": "eb21165cb9d0"
+      "bytes": 270672,
+      "sha256": "c84a35397d81"
     },
     "floor-2-324-208": {
-      "file": "./models/spatial/room-db7e43aed6-e9b970888ca9.glb",
+      "file": "./models/spatial/room-db7e43aed6-6f29d9b405fe.glb",
       "kind": "physics",
       "view": {
         "floor": 2,
@@ -1687,11 +1688,11 @@
         "heading": "plan-left"
       },
       "meshCount": 27,
-      "bytes": 420624,
-      "sha256": "e9b970888ca9"
+      "bytes": 422688,
+      "sha256": "6f29d9b405fe"
     },
     "floor-2-330-312": {
-      "file": "./models/spatial/room-3283328b27-fff71005ff8d.glb",
+      "file": "./models/spatial/room-3283328b27-a19afb7aea41.glb",
       "kind": "computer",
       "view": {
         "floor": 2,
@@ -1704,11 +1705,11 @@
         "heading": "plan-left"
       },
       "meshCount": 27,
-      "bytes": 654716,
-      "sha256": "fff71005ff8d"
+      "bytes": 656784,
+      "sha256": "a19afb7aea41"
     },
     "floor-2-330-391": {
-      "file": "./models/spatial/room-22eb30918c-85e9308fd2da.glb",
+      "file": "./models/spatial/room-22eb30918c-7df0051fb1f0.glb",
       "kind": "storage",
       "view": {
         "floor": 2,
@@ -1720,11 +1721,11 @@
         "evidence": "schematic"
       },
       "meshCount": 16,
-      "bytes": 132132,
-      "sha256": "85e9308fd2da"
+      "bytes": 133404,
+      "sha256": "7df0051fb1f0"
     },
     "260 E": {
-      "file": "./models/spatial/room-e72cc9ceb2-46d171319978.glb",
+      "file": "./models/spatial/room-e72cc9ceb2-1d52251144d5.glb",
       "kind": "elementary-plaza",
       "view": {
         "floor": 2,
@@ -1736,11 +1737,11 @@
         "evidence": "schematic"
       },
       "meshCount": 23,
-      "bytes": 154084,
-      "sha256": "46d171319978"
+      "bytes": 155916,
+      "sha256": "1d52251144d5"
     },
     "floor-2-106-209": {
-      "file": "./models/spatial/room-fc359810e5-28290180cebb.glb",
+      "file": "./models/spatial/room-fc359810e5-8379b6d725a3.glb",
       "kind": "office",
       "view": {
         "floor": 2,
@@ -1752,11 +1753,11 @@
         "evidence": "schematic"
       },
       "meshCount": 24,
-      "bytes": 233800,
-      "sha256": "28290180cebb"
+      "bytes": 235708,
+      "sha256": "8379b6d725a3"
     },
     "floor-2-167-142": {
-      "file": "./models/spatial/room-0124c5256e-1c67bfdd5c0a.glb",
+      "file": "./models/spatial/room-0124c5256e-0c3f167a5d86.glb",
       "kind": "bathroom",
       "view": {
         "floor": 2,
@@ -1768,11 +1769,11 @@
         "evidence": "schematic"
       },
       "meshCount": 13,
-      "bytes": 89596,
-      "sha256": "1c67bfdd5c0a"
+      "bytes": 90632,
+      "sha256": "0c3f167a5d86"
     },
     "floor-2-119-358": {
-      "file": "./models/spatial/room-fc0a198bc0-cbbb5f95231d.glb",
+      "file": "./models/spatial/room-fc0a198bc0-9e1e5287b0aa.glb",
       "kind": "meeting",
       "view": {
         "floor": 2,
@@ -1785,11 +1786,11 @@
         "heading": "plan-left"
       },
       "meshCount": 22,
-      "bytes": 288624,
-      "sha256": "cbbb5f95231d"
+      "bytes": 290372,
+      "sha256": "9e1e5287b0aa"
     },
     "202 M": {
-      "file": "./models/spatial/room-da60957ad3-310d41d68659.glb",
+      "file": "./models/spatial/room-da60957ad3-770c9df829cd.glb",
       "kind": "meeting",
       "view": {
         "floor": 2,
@@ -1801,11 +1802,11 @@
         "evidence": "schematic"
       },
       "meshCount": 21,
-      "bytes": 208300,
-      "sha256": "310d41d68659"
+      "bytes": 209968,
+      "sha256": "770c9df829cd"
     },
     "floor-2-152-756": {
-      "file": "./models/spatial/room-3b47292344-84e37b81c05b.glb",
+      "file": "./models/spatial/room-3b47292344-cb37ab8dc8cc.glb",
       "kind": "office",
       "view": {
         "floor": 2,
@@ -1817,11 +1818,11 @@
         "evidence": "schematic"
       },
       "meshCount": 24,
-      "bytes": 234840,
-      "sha256": "84e37b81c05b"
+      "bytes": 236748,
+      "sha256": "cb37ab8dc8cc"
     },
     "floor-2-222-396": {
-      "file": "./models/spatial/room-3a1b189f1f-2a3d39bc9d2a.glb",
+      "file": "./models/spatial/room-3a1b189f1f-40ccecdbdf97.glb",
       "kind": "mechanical",
       "view": {
         "floor": 2,
@@ -1833,11 +1834,11 @@
         "evidence": "schematic"
       },
       "meshCount": 12,
-      "bytes": 79288,
-      "sha256": "2a3d39bc9d2a"
+      "bytes": 80240,
+      "sha256": "40ccecdbdf97"
     },
     "floor-2-618-876": {
-      "file": "./models/spatial/room-e2d9d66a30-7ed6667e8cc1.glb",
+      "file": "./models/spatial/room-e2d9d66a30-ebe69eeaa6b0.glb",
       "kind": "classroom",
       "view": {
         "floor": 2,
@@ -1849,11 +1850,11 @@
         "evidence": "schematic"
       },
       "meshCount": 29,
-      "bytes": 601884,
-      "sha256": "7ed6667e8cc1"
+      "bytes": 604108,
+      "sha256": "ebe69eeaa6b0"
     },
     "floor-2-906-872": {
-      "file": "./models/spatial/room-300b2464cb-7595ab46fbfe.glb",
+      "file": "./models/spatial/room-300b2464cb-1aaa734a4fa6.glb",
       "kind": "classroom",
       "view": {
         "floor": 2,
@@ -1865,11 +1866,11 @@
         "evidence": "schematic"
       },
       "meshCount": 29,
-      "bytes": 602788,
-      "sha256": "7595ab46fbfe"
+      "bytes": 605016,
+      "sha256": "1aaa734a4fa6"
     },
     "204 M": {
-      "file": "./models/spatial/room-d5d013c1da-01d2ed7756eb.glb",
+      "file": "./models/spatial/room-d5d013c1da-69e4a67d27a8.glb",
       "kind": "meeting",
       "view": {
         "floor": 2,
@@ -1881,11 +1882,11 @@
         "evidence": "schematic"
       },
       "meshCount": 21,
-      "bytes": 209564,
-      "sha256": "01d2ed7756eb"
+      "bytes": 211232,
+      "sha256": "69e4a67d27a8"
     },
     "203 M": {
-      "file": "./models/spatial/room-cd03505755-b91f4678bc41.glb",
+      "file": "./models/spatial/room-cd03505755-c9b858cb3dda.glb",
       "kind": "meeting",
       "view": {
         "floor": 2,
@@ -1897,24 +1898,24 @@
         "evidence": "schematic"
       },
       "meshCount": 21,
-      "bytes": 209808,
-      "sha256": "b91f4678bc41"
+      "bytes": 211476,
+      "sha256": "c9b858cb3dda"
     }
   },
   "floors": {
     "1": {
-      "file": "./models/spatial/campus-floor-1-7421488e1fd1.glb",
+      "file": "./models/spatial/campus-floor-1-2dc2234abadb.glb",
       "source": "model/PAS-CampusBook-Spatial-Floor-1.blend",
       "meshCount": 87,
-      "bytes": 4534636,
-      "sha256": "7421488e1fd1"
+      "bytes": 4541108,
+      "sha256": "2dc2234abadb"
     },
     "2": {
-      "file": "./models/spatial/campus-floor-2-e7b57486f9df.glb",
+      "file": "./models/spatial/campus-floor-2-279915674ef5.glb",
       "source": "model/PAS-CampusBook-Spatial-Floor-2.blend",
       "meshCount": 74,
-      "bytes": 5262180,
-      "sha256": "e7b57486f9df"
+      "bytes": 5267452,
+      "sha256": "279915674ef5"
     }
   }
 }
