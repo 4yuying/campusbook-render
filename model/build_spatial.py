@@ -31,9 +31,23 @@ PALETTE={
  '#c78c4e':'#cfa0b6','#a18b66':'#c5b09a','#34433e':'#526f75','#2c3636':'#4b6376',
  '#fff0cd':'#fff4e8'}
 def linear(c):return c/12.92 if c<=.04045 else ((c+.055)/1.055)**2.4
+# Packed tangent-space surface detail; glTF exports these Blender-authored normal maps.
+def surface_normal(name,fabric=False):
+ n=128;im=bpy.data.images.new(name,n,n);im.colorspace_settings.name='Non-Color';pixels=[]
+ def height(x,y):
+  if fabric:return .012*math.sin(x*math.pi/2)*math.sin(y*math.pi/2)
+  return .018*math.sin(y*.65+math.sin(x*.07)*1.7)+.004*math.sin(y*2.3+x*.09)
+ for y in range(n):
+  for x in range(n):
+   dx=(height((x+1)%n,y)-height((x-1)%n,y))*.5;dy=(height(x,(y+1)%n)-height(x,(y-1)%n))*.5
+   normal=Vector((-dx,-dy,1)).normalized();pixels.extend((normal.x*.5+.5,normal.y*.5+.5,normal.z*.5+.5,1))
+ im.pixels=pixels;im.pack();return im
+wood_normal=surface_normal('CampusBook satin wood grain')
+fabric_normal=surface_normal('CampusBook woven seat fabric',True)
 materials={}
-def mat(color):
- if color in materials:return materials[color]
+def mat(color,detail=True):
+ key=(color,detail)
+ if key in materials:return materials[key]
  m=bpy.data.materials.new('PAS material '+color);m.use_nodes=True
  finish=PALETTE.get(color,color)
  rgb=tuple(int(finish[i:i+2],16)/255 for i in (1,3,5))
@@ -45,11 +59,20 @@ def mat(color):
   t=m.node_tree.nodes.new('ShaderNodeTexImage');t.image=image
   # Solid dyed upholstery keeps the exported PBR base color stable in all WebGL clients.
   p.inputs['Base Color'].default_value=(*rgb,1)
+ wood=color in ['#bca17c','#c8b9a2','#bb9a75','#cfbd9e','#c7b392','#d4c3a5','#cbbb9c']
+ fabric=color in ['#2e4159','#394a5a']
+ if detail and (wood or fabric):
+  tex=m.node_tree.nodes.new('ShaderNodeTexImage');tex.image=fabric_normal if fabric else wood_normal
+  normal=m.node_tree.nodes.new('ShaderNodeNormalMap');normal.inputs['Strength'].default_value=.38 if fabric else .55
+  m.node_tree.links.new(tex.outputs['Color'],normal.inputs['Color']);m.node_tree.links.new(normal.outputs['Normal'],p.inputs['Normal'])
+  p.inputs['Roughness'].default_value=.78 if fabric else .46
+  if wood:
+   p.inputs['Coat Weight'].default_value=.06;p.inputs['Coat Roughness'].default_value=.6
  if color in ['#9da6ae','#a6aaa5','#8e9c96','#667d69']:
   p.inputs['Metallic'].default_value=.28;p.inputs['Roughness'].default_value=.48
  if color=='#fff0cd':
   p.inputs['Emission Color'].default_value=(1,.82,.53,1);p.inputs['Emission Strength'].default_value=.7
- materials[color]=m;return m
+ materials[key]=m;return m
 units={}
 def unit(shape,rounded):
  key=(shape,rounded)
@@ -66,32 +89,59 @@ def unit(shape,rounded):
  vertices=[tuple(v.co) for v in o.data.vertices];faces=[list(p.vertices) for p in o.data.polygons]
  data=(vertices,faces);units[key]=data;bpy.data.objects.remove(o,do_unlink=True);return data
 
-def author(records):
+def author(records,detail=True):
+ refined=[]
+ for record in records:
+  d=dict(record);m=d['matrix'];sx=Vector(m[0:3]).length;sy=Vector(m[4:7]).length;sz=Vector(m[8:11]).length
+  if detail and d['color'] in ['#cfbd9e','#c7b392','#d4c3a5','#cbbb9c'] and sy<.03 and sz>5:
+   base=Matrix([[m[col*4+row] for col in range(4)] for row in range(4)])
+   # Stagger board joints and leave a fine expansion gap between lengths.
+   shift=(int(abs(m[12])*10)%3)*.08;cuts=[-.5,-.18+shift,.16+shift,.5]
+   for lo,hi in zip(cuts,cuts[1:]):
+    transform=base@Matrix.Translation((0,0,(lo+hi)/2))@Matrix.Diagonal((1,1,max(.01,hi-lo-.001),1));r=dict(d);r['matrix']=[transform[row][col] for col in range(4) for row in range(4)];refined.append(r)
+  else:refined.append(d)
  batches={}
- for d in records:
-  shape=d['shape'];rounded=d.get('rounded',False);verts,faces=unit(shape,rounded)
+ for d in refined:
+  shape=d['shape'];rounded=d.get('rounded',False)
+  # Furniture tube legs are authored as round metal, rather than square blocks.
+  mx=d['matrix'];sx=Vector(mx[0:3]).length;sy=Vector(mx[4:7]).length;sz=Vector(mx[8:11]).length
+  if detail and shape=='box' and d['color']=='#9da6ae' and max(sx,sz)<.1 and sy>.15:shape='cylinder'
+  verts,faces=unit(shape,rounded)
   m=d['matrix'];M=C@Matrix([[m[col*4+row] for col in range(4)] for row in range(4)])
   batch=batches.setdefault(d['color'],{'v':[],'f':[],'smooth':[]});offset=len(batch['v'])
   batch['v'].extend(tuple(M@Vector(v)) for v in verts)
   batch['f'].extend(tuple(offset+i for i in f) for f in faces)
   batch['smooth'].extend([rounded or shape!='box']*len(faces))
+   # A subtle stitched lip follows the seat edge, without changing its footprint.
+  if detail and d['color']=='#2e4159' and .1<sy<.2 and .4<sx<.8:
+   stitch=batches.setdefault('#91aec3',{'v':[],'f':[],'smooth':[]})
+   sv,sf=unit('box',True)
+   for x,z,w,dep in [(-.45,0,.012,.84),(.45,0,.012,.84),(0,-.42,.9,.012),(0,.42,.9,.012)]:
+    T=M@Matrix.Translation((x,.32,z))@Matrix.Diagonal((w,.025,dep,1));start=len(stitch['v']);stitch['v'].extend(tuple(T@Vector(v)) for v in sv);stitch['f'].extend(tuple(start+i for i in f) for f in sf);stitch['smooth'].extend([True]*len(sf))
  for color,b in batches.items():
   mesh=bpy.data.meshes.new('Blender merged '+color);mesh.from_pydata(b['v'],[],b['f']);mesh.update()
   for p,s in zip(mesh.polygons,b['smooth']):p.use_smooth=s
-  obj=bpy.data.objects.new('Blender authored '+color,mesh);bpy.context.collection.objects.link(obj);obj.data.materials.append(mat(color));obj['authoring_tool']='Blender 4.5';obj['purpose']='CampusBook schematic space'
-  if color in ['#2e4159','#394a5a']:
-   uv=mesh.uv_layers.new(name='Upholstery weave')
+  obj=bpy.data.objects.new('Blender authored '+color,mesh);bpy.context.collection.objects.link(obj);obj.data.materials.append(mat(color,detail));obj['authoring_tool']='Blender 4.5';obj['purpose']='CampusBook schematic space'
+  # Dominant-face UV projection keeps grain in physical scale on tops and side faces.
+  if detail and color in ['#2e4159','#394a5a','#bca17c','#c8b9a2','#bb9a75','#cfbd9e','#c7b392','#d4c3a5','#cbbb9c']:
+   uv=mesh.uv_layers.new(name='Blender surface scale')
    for poly in mesh.polygons:
+    axis=max(range(3),key=lambda i:abs(poly.normal[i]));axes=[i for i in range(3) if i!=axis]
+    scale=10 if color in ['#2e4159','#394a5a'] else .7
     for li in poly.loop_indices:
-     v=mesh.vertices[mesh.loops[li].vertex_index].co
-     uv.data[li].uv=(v.x*2,v.z*2)
+     v=mesh.vertices[mesh.loops[li].vertex_index].co;uv.data[li].uv=(v[axes[0]]*scale,v[axes[1]]*scale)
+  if detail and any(b['smooth']):
+   modifier=obj.modifiers.new('Manufactured surface normals','WEIGHTED_NORMAL');modifier.keep_sharp=True;modifier.weight=40
+   bpy.context.view_layer.objects.active=obj
+   try:bpy.ops.object.modifier_apply(modifier=modifier.name)
+   except RuntimeError:obj.modifiers.remove(modifier)
 
 def export(path):
  for o in bpy.context.scene.objects:o.select_set(o.type=='MESH')
  bpy.ops.export_scene.gltf(filepath=str(path),export_format='GLB',use_selection=True,export_yup=True,export_extras=True,export_materials='EXPORT',export_cameras=False,export_lights=False)
  for o in bpy.context.scene.objects:o.select_set(False)
 
-manifest={'authoringTool':'Blender '+bpy.app.version_string,'source':'model/PAS-CampusBook-Spatial-Interiors.blend','illustrative':True,'finish':'pastel-window-2026-11','rooms':{},'floors':{}}
+manifest={'authoringTool':'Blender '+bpy.app.version_string,'source':'model/PAS-CampusBook-Spatial-Interiors.blend','illustrative':True,'finish':'pastel-crafted-2026-11','rooms':{},'floors':{}}
 for i,r in enumerate(spec['interiors']):
  scene=bpy.data.scenes.new('Room '+(r.get('code') or r['id']));bpy.context.window.scene=scene
  author(r['objects']);scene['room_id']=r['id'];scene['window_policy']=json.dumps(r['view']);scene['kind']=r['kind']
@@ -111,7 +161,7 @@ for floor in [1,2]:
    if base in shell_finishes:
     c=shell_finishes[base];rgb=tuple(linear(int(c[i:i+2],16)/255) for i in (1,3,5));p=m.node_tree.nodes.get('Principled BSDF');p.inputs['Base Color'].default_value=(*rgb,1);p.inputs['Roughness'].default_value=.72;m['campusbook_finish']='pastel-window-2026-11'
 
- author([{**d,'rounded':False} for d in spec['floors'][str(floor)]['objects']])
+ author([{**d,'rounded':False} for d in spec['floors'][str(floor)]['objects']],detail=False)
  path=OUT/f'campus-floor-{floor}.glb';export(path)
  source=f'model/PAS-CampusBook-Spatial-Floor-{floor}.blend';bpy.data.libraries.write(str(ROOT/source),{scene})
  manifest['floors'][floor]={'file':'./models/spatial/'+path.name,'source':source,'meshCount':len(scene.objects)}
