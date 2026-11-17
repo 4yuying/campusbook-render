@@ -16,7 +16,7 @@ for (const path of paths) hash.update(path).update(await readFile(new URL(path, 
 const version = hash.digest('hex').slice(0, 12);
 const cache = `campusbook-shell-${version}`;
 const page = new URL('index.html', root);
-const assets = new Set(['campus.css', 'spatial.css', 'campus.js']);
+const assets = new Set(['campus.css', 'spatial.css', 'refined.css', 'campus.js']);
 const assetUrl = path => `./${path}?v=${version}`;
 // An older worker may still control an open PWA window during an update.
 // Use new URLs so the new page cannot receive its old styles or scripts.
